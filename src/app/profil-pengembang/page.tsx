@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowDown,
-  ArrowUpRight,
   Github,
   Globe,
   Mail,
@@ -14,10 +13,7 @@ import {
   Linkedin,
   Scale,
   GraduationCap,
-  Wrench,
   Lightbulb,
-  ShieldCheck,
-  Rocket,
   Sparkles,
   ChevronDown,
   EqualNot,
@@ -90,37 +86,6 @@ const MODULES = [
     title: "Panel Analitik Guru",
     icon: LayoutDashboard,
     line: "Peta miskonsepsi kelas, ketuntasan, dan intensitas scaffolding siswa.",
-  },
-] as const;
-
-const CONTRIBUTIONS = [
-  {
-    icon: Scale,
-    chipBg: "#FEF3C7",
-    chipInk: "#B45309",
-    title: "Desain Pembelajaran",
-    body: "Alur visual-simbolik berbasis kesetaraan ruas; LKPD inkuiri 3 LKS dengan scaffolding 3 level — dari konkret-piktorial ke simbolik (Anghileri, 2006; van de Pol et al., 2010).",
-  },
-  {
-    icon: Wrench,
-    chipBg: "#DBEAFE",
-    chipInk: "#1D4ED8",
-    title: "Full-Stack Development",
-    body: "Next.js 15 App Router + TypeScript + Tailwind; mesin PLSV/PtLSV dengan aritmetika rasional eksak; Supabase (Auth, Postgres, RLS, Realtime) untuk login, LKPD, evaluasi, kuis & diskusi kelas.",
-  },
-  {
-    icon: ShieldCheck,
-    chipBg: "#DCFCE7",
-    chipInk: "#047857",
-    title: "Keamanan & Kualitas",
-    body: "Row Level Security ketat (eskalasi role diblok trigger database), kode guru diverifikasi server-side, 48 tes Vitest hijau, typecheck strict, dan build produksi terverifikasi.",
-  },
-  {
-    icon: Rocket,
-    chipBg: "#F3E8FF",
-    chipInk: "#7C3AED",
-    title: "Deploy & Akses Publik",
-    body: "Dual-hosting Vercel + Netlify agar situs tetap terbuka dari jaringan kampus, autentikasi demo 1-klik untuk penilai, dan Supabase Auth dengan auto-confirm untuk uji coba langsung.",
   },
 ] as const;
 
@@ -401,31 +366,6 @@ export default function ProfilPengembangPage() {
           </div>
         </div>
 
-        {/* CTA dosen (bagian dari seksi media) */}
-        <div className="overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#1D4ED8] via-[#1E40AF] to-[#0B1B33] px-6 py-8 text-white sm:px-10">
-          <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
-            <div className="flex items-start gap-4">
-              <GraduationCap className="mt-1 h-7 w-7 shrink-0 text-amber-300" strokeWidth={1.6} />
-              <div>
-                <p className="font-display text-xl font-extrabold leading-snug">
-                  Untuk dosen &amp; penilai:
-                </p>
-                <p className="mt-1 max-w-md text-sm leading-relaxed text-blue-100">
-                  gunakan tombol Demo di halaman masuk untuk menguji peran
-                  Siswa dan Guru tanpa registrasi — semua progres tersimpan di
-                  Supabase.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/masuk"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#1D4ED8] shadow-lg transition hover:bg-amber-300 hover:text-[#0B1B33]"
-            >
-              Coba Mode Demo
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
       </section>
 
       {/* ============ #3 · TENTANG SAYA (sebagai pengembang) ============ */}
@@ -469,45 +409,6 @@ export default function ProfilPengembangPage() {
                 Digital Pembelajaran Matematika (TDPM 2026).
               </p>
             </div>
-          </div>
-        </div>
-
-        {/* Peran & Kontribusi */}
-        <div>
-          <div className="flex flex-col gap-2 px-1 lg:flex-row lg:items-end lg:justify-between">
-            <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0B1B33] sm:text-3xl">
-              Satu proyek, <span className="text-[#1D4ED8]">empat topi sekaligus.</span>
-            </h3>
-            <p className="max-w-sm text-xs leading-relaxed text-[#5B6B86]">
-              Seluruh rancangan, kode, konten, dan deployment dikerjakan satu
-              orang dalam satu semester TDPM 2026.
-            </p>
-          </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {CONTRIBUTIONS.map((c) => {
-              const Icon = c.icon;
-              return (
-                <article
-                  key={c.title}
-                  className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5 transition hover:-translate-y-0.5 hover:border-[#9CC8F5] hover:shadow-lg hover:shadow-[#1D4ED8]/5"
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="flex h-10 w-10 items-center justify-center rounded-xl"
-                      style={{ backgroundColor: c.chipBg, color: c.chipInk }}
-                    >
-                      <Icon className="h-5 w-5" strokeWidth={1.8} />
-                    </span>
-                    <h4 className="font-display text-base font-bold text-[#0B1B33]">
-                      {c.title}
-                    </h4>
-                  </div>
-                  <p className="mt-3 text-[13px] leading-relaxed text-[#3B4A63]">
-                    {c.body}
-                  </p>
-                </article>
-              );
-            })}
           </div>
         </div>
 
