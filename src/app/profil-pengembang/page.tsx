@@ -28,10 +28,10 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { value: "6", label: "Modul Interaktif", dot: "#F59E0B" },
+  { value: "7", label: "Modul Interaktif", dot: "#F59E0B" },
   { value: "3", label: "LKS Inkuiri", dot: "#22C55E" },
   { value: "14", label: "Butir Evaluasi", dot: "#3B82F6" },
-  { value: "26", label: "Tes Otomatis", dot: "#A855F7" },
+  { value: "48", label: "Tes Otomatis", dot: "#A855F7" },
 ] as const;
 
 const CONTRIBUTIONS = [
@@ -54,7 +54,7 @@ const CONTRIBUTIONS = [
     chipBg: "#DCFCE7",
     chipInk: "#047857",
     title: "Keamanan & Kualitas",
-    body: "Row Level Security ketat (eskalasi role diblok trigger database), kode guru diverifikasi server-side, 26 tes Vitest hijau, typecheck strict, dan build produksi terverifikasi.",
+    body: "Row Level Security ketat (eskalasi role diblok trigger database), kode guru diverifikasi server-side, 48 tes Vitest hijau, typecheck strict, dan build produksi terverifikasi.",
   },
   {
     icon: Rocket,

@@ -26,6 +26,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/pertidaksamaan" className="hover:text-[var(--cobalt)]">
+                  Lab Pertidaksamaan (PtLSV)
+                </Link>
+              </li>
+              <li>
                 <Link href="/lkpd" className="hover:text-[var(--cobalt)]">
                   LKPD Digital Interaktif
                 </Link>

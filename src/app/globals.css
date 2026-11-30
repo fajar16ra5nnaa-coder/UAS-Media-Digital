@@ -148,3 +148,20 @@ h3,
 html {
   scroll-behavior: smooth;
 }
+
+/* PtLSV: paget ulang (refleksi terhadap 0) saat tanda BERBALIK karena ×/÷ bilangan negatif */
+@keyframes rs-flip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  45% {
+    transform: rotateX(180deg);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+.animate-rs-flip {
+  animation: rs-flip 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}

@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   LayoutDashboard,
   MessageSquare,
+  EqualNot,
   Scale,
   Trophy,
   XCircle,
@@ -25,6 +26,15 @@ const MODULES = [
   },
   {
     code: "02",
+    href: "/pertidaksamaan",
+    title: "Lab Pertidaksamaan (PtLSV)",
+    tag: "Pertidaksamaan · Visual-Simbolik",
+    icon: EqualNot,
+    description:
+      "Timbangan pertidaksamaan dengan aturan tanda berbalik otomatis (×/÷ negatif), garis bilangan interaktif, dan latihan 10 soal.",
+  },
+  {
+    code: "03",
     href: "/lkpd",
     title: "LKPD Digital 3 LKS",
     tag: "PLSV & PtLSV · Scaffolding",
@@ -33,7 +43,7 @@ const MODULES = [
       "LKS 1 (Konsep PLSV & Neraca), LKS 2 (Penyelesaian PLSV & Konsep PtLSV + Garis Bilangan), dan LKS 3 (Menyelesaikan PtLSV).",
   },
   {
-    code: "03",
+    code: "04",
     href: "/evaluasi",
     title: "Evaluasi & Diagnostik",
     tag: "Berpikir Kreatif + 2-Tier",
@@ -42,7 +52,7 @@ const MODULES = [
       "4 soal uraian open-ended PLSV & PtLSV dengan feedback kunci multi-alternatif, dilengkapi tab diagnostik 2-tier 10 soal.",
   },
   {
-    code: "04",
+    code: "05",
     href: "/kuis",
     title: "Kuis & Papan Peringkat",
     tag: "Kompetitif & Latihan",
@@ -51,7 +61,7 @@ const MODULES = [
       "Uji ketangkasan PLSV dalam Mode Kompetitif (Top 10 + Peringkat Pribadi) atau Mode Latihan Santai tanpa tekanan waktu.",
   },
   {
-    code: "05",
+    code: "06",
     href: "/diskusi",
     title: "Ruang Diskusi Kelas",
     tag: "Real-Time · Guru & Siswa",
@@ -60,7 +70,7 @@ const MODULES = [
       "Diskusi 4 kanal topik dengan bilah simbol matematika, lencana peran GURU/SISWA, serta fitur verifikasi konsep oleh guru.",
   },
   {
-    code: "06",
+    code: "07",
     href: "/guru",
     title: "Panel Analitik Guru",
     tag: "Intervensi Berbasis Data",
@@ -151,7 +161,7 @@ export default function HomePage() {
               Alur Pembelajaran Terpadu
             </p>
             <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
-              Enam Modul Interaktif RuasSetara
+              Tujuh Modul Interaktif RuasSetara
             </h2>
           </div>
           <p className="text-xs text-[var(--ink-muted)]">

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
   ClipboardCheck,
+  EqualNot,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -18,6 +19,7 @@ import { useAuth } from "@/components/AuthProvider";
 
 const NAV_ITEMS = [
   { href: "/sandbox", label: "Lab Timbangan", icon: Scale },
+  { href: "/pertidaksamaan", label: "Lab PtLSV", icon: EqualNot },
   { href: "/lkpd", label: "LKPD Digital", icon: BookOpen },
   { href: "/evaluasi", label: "Evaluasi", icon: ClipboardCheck },
   { href: "/kuis", label: "Kuis & Peringkat", icon: Trophy },
