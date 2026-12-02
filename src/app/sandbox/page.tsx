@@ -97,10 +97,9 @@ export default function SandboxPage() {
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-[var(--ink-muted)]">
             Temukan nilai <code className="font-mono font-bold">x</code> dengan
-            menerapkan operasi setara di kedua ruas. Amati bagaimana pasangan
-            nol (<code className="font-mono">+1</code> &amp;{" "}
-            <code className="font-mono">−1</code>) bekerja dan cek jejak
-            simboliknya secara real-time.
+            melakukan operasi yang sama pada kedua ruas. Lihat bagaimana
+            persamaan berubah langkah demi langkah hingga dapat menemukan
+            nilai <code className="font-mono font-bold">x</code>.
           </p>
         </div>
 

@@ -23,7 +23,6 @@ export function ScaffoldingDrawer({
   equationState,
   unlockedLevel,
   maxAllowedLevel = 3,
-  fadingBadge,
   onUnlockNext,
 }: ScaffoldingDrawerProps) {
   const response =
@@ -49,10 +48,6 @@ export function ScaffoldingDrawer({
             <h3 className="font-display text-sm font-bold text-[var(--ochre-ink)]">
               Scaffolding Adaptif Bertingkat
             </h3>
-            <p className="text-[11px] text-[var(--ochre-ink)]/80">
-              {fadingBadge ??
-                "Petunjuk bertahap (Anghileri 2006) — tidak langsung membuka jawaban akhir"}
-            </p>
           </div>
         </div>
 
