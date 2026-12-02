@@ -91,7 +91,7 @@ export default function SandboxPage() {
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 md:flex-row md:items-end">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-            Modul 01 · Persamaan Linear
+            Modul 01 · Kesetimbangan
           </p>
           <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
             Lab Persamaan (PLSV)
