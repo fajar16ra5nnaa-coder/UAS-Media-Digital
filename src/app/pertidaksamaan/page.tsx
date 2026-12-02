@@ -4,7 +4,7 @@ import { PertidaksamaanClient } from "./PertidaksamaanClient";
 export const metadata: Metadata = {
   title: "Lab Pertidaksamaan (PtLSV) — RuasSetara",
   description:
-    "Pertidaksamaan linear satu variabel secara interaktif: Lab Timbangan PtLSV dengan aturan tanda berbalik otomatis, garis bilangan interaktif, dan latihan 10 soal.",
+    "Pertidaksamaan linear satu variabel secara interaktif: Lab Timbangan PtLSV dengan aturan tanda berbalik otomatis, garis bilangan interaktif, dan latihan 5 soal.",
 };
 
 export default function PertidaksamaanPage() {

@@ -12,7 +12,7 @@ import {
 import type { IneqRelation } from "@/lib/math/ineq-engine";
 import { MiniNumberLine } from "./MiniNumberLine";
 
-const BEST_KEY = "ruassetara_ptlsv_numberline_quiz_v1";
+const BEST_KEY = "ruassetara_ptlsv_numberline_quiz_v2";
 
 interface GraphSpec {
   relation: IneqRelation;
@@ -82,48 +82,6 @@ const QUESTIONS: Question[] = [
   },
   {
     id: "q4",
-    kind: "graph",
-    prompt: "x < 1",
-    options: [
-      { relation: "<=", boundary: 1 },
-      { relation: ">", boundary: 1 },
-      { relation: "<", boundary: -1 },
-      { relation: "<", boundary: 1 },
-    ],
-    answer: 3,
-    explanation:
-      "x < 1: titik 1 tidak termasuk (terbuka), arsiran ke kiri.",
-  },
-  {
-    id: "q5",
-    kind: "graph",
-    prompt: "x ≤ 5",
-    options: [
-      { relation: ">=", boundary: 5 },
-      { relation: "<=", boundary: 5 },
-      { relation: "<", boundary: 5 },
-      { relation: "<=", boundary: -5 },
-    ],
-    answer: 1,
-    explanation:
-      "x ≤ 5: titik 5 termasuk (penuh), arsiran ke kiri.",
-  },
-  {
-    id: "q6",
-    kind: "graph",
-    prompt: "x > −4",
-    options: [
-      { relation: ">=", boundary: -4 },
-      { relation: "<", boundary: -4 },
-      { relation: ">", boundary: 4 },
-      { relation: ">", boundary: -4 },
-    ],
-    answer: 3,
-    explanation:
-      "x > −4: titik −4 tidak termasuk (terbuka), arsiran ke kanan.",
-  },
-  {
-    id: "q7",
     kind: "inequality",
     graphShown: { relation: "<", boundary: -1 },
     options: ["x ≤ −1", "x < −1", "x ≥ −1", "x > −1"],
@@ -132,7 +90,7 @@ const QUESTIONS: Question[] = [
       "Lingkaran terbuka di −1 → batas tidak termasuk; arsiran ke kiri → x lebih kecil dari −1. Jadi x < −1.",
   },
   {
-    id: "q8",
+    id: "q5",
     kind: "inequality",
     graphShown: { relation: ">=", boundary: 3 },
     options: ["x > 3", "x ≤ 3", "x ≥ 3", "x < 3"],
@@ -140,31 +98,13 @@ const QUESTIONS: Question[] = [
     explanation:
       "Lingkaran penuh di 3 → batas termasuk; arsiran ke kanan → x ≥ 3.",
   },
-  {
-    id: "q9",
-    kind: "inequality",
-    graphShown: { relation: ">", boundary: 0 },
-    options: ["x ≥ 0", "x < 0", "x ≤ 0", "x > 0"],
-    answer: 3,
-    explanation:
-      "Lingkaran terbuka di 0, arsiran ke kanan → x > 0.",
-  },
-  {
-    id: "q10",
-    kind: "inequality",
-    graphShown: { relation: "<=", boundary: -2 },
-    options: ["x < −2", "x ≥ −2", "x ≤ −2", "x > −2"],
-    answer: 2,
-    explanation:
-      "Lingkaran penuh di −2, arsiran ke kiri → x ≤ −2.",
-  },
 ];
 
 function scoreLabel(score: number): string {
-  if (score === 10) return "Sempurna! Kamu ahli garis bilangan 🏆";
-  if (score >= 8) return "Hebat! Tinggal sedikit lagi menuju sempurna.";
-  if (score >= 6) return "Sudah cukup baik — baca pembahasan soal yang salah.";
-  if (score >= 4) return "Masih perlu latihan. Perhatikan lingkaran terbuka/tertutupnya.";
+  if (score === QUESTIONS.length) return "Sempurna! Kamu ahli garis bilangan 🏆";
+  if (score >= 4) return "Hebat! Tinggal sedikit lagi menuju sempurna.";
+  if (score >= 3) return "Sudah cukup baik — baca pembahasan soal yang salah.";
+  if (score >= 2) return "Masih perlu latihan. Perhatikan lingkaran terbuka/tertutupnya.";
   return "Ulangi materinya dulu, lalu coba lagi. Kamu pasti bisa!";
 }
 
@@ -357,7 +297,7 @@ export function NumberLineQuiz() {
                       width={280}
                       height={96}
                       showLabels
-                      labelStep={5}
+                      labelStep={2}
                     />
                     <span className="mt-1 block text-center font-mono text-[10px] font-semibold text-[var(--ink-subtle)]">
                       Opsi {String.fromCharCode(65 + i)}

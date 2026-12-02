@@ -31,7 +31,7 @@ const MODULES = [
     tag: "Pertidaksamaan · Visual-Simbolik",
     icon: EqualNot,
     description:
-      "Timbangan pertidaksamaan dengan aturan tanda berbalik otomatis (×/÷ negatif), garis bilangan interaktif, dan latihan 10 soal.",
+      "Timbangan pertidaksamaan dengan aturan tanda berbalik otomatis (×/÷ negatif), garis bilangan interaktif, dan latihan 5 soal.",
   },
   {
     code: "03",
