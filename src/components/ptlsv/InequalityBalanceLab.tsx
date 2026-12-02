@@ -5,8 +5,8 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   CheckCircle2,
-  Eye,
   RotateCcw,
+  Sparkles,
   Undo2,
 } from "lucide-react";
 import {
@@ -703,49 +703,68 @@ export function InequalityBalanceLab({
           )}
 
           {/* Uji Nilai */}
-          <form
-            onSubmit={handleVerify}
-            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
-          >
-            <label
-              htmlFor="ineq-sub-input"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink)]"
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[var(--emerald)]" />
+              <h3 className="font-display text-sm font-bold text-[var(--ink)]">
+                Uji Nilai ke Pertidaksamaan Awal
+              </h3>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              Masukkan nilai <code className="font-mono font-bold">x</code>{" "}
+              untuk membuktikan bahwa nilainya memenuhi pertidaksamaan awal{" "}
+              <code className="font-mono font-semibold text-[var(--ink)]">
+                {formatInequality(
+                  current.initialLeft,
+                  current.initialRight,
+                  current.initialRelation
+                )}
+              </code>
+              .
+            </p>
+            <form
+              onSubmit={handleVerify}
+              className="mt-2.5 flex items-center gap-2"
             >
-              <Eye className="h-4 w-4 text-[var(--cobalt)]" />
-              Uji Nilai ke Pertidaksamaan Awal
-            </label>
-            <div className="mt-2 flex items-center gap-2">
+              <span className="font-mono text-xs font-bold text-[var(--ink)]">
+                x =
+              </span>
               <input
                 id="ineq-sub-input"
                 type="text"
                 inputMode="text"
-                placeholder="contoh: 5 atau 7/2"
                 value={subInput}
                 onChange={(e) => setSubInput(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 font-mono text-sm"
+                placeholder="mis. 5 atau -2 atau 7/2"
+                className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink)]"
               />
               <button
                 type="submit"
-                className="rounded-lg border border-[var(--cobalt)] px-4 py-2 text-xs font-bold text-[var(--cobalt)] transition hover:bg-[var(--cobalt-soft)]"
+                className="rounded-lg bg-[var(--emerald)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
               >
-                Uji
+                Uji Nilai
               </button>
-            </div>
+            </form>
             {subResult && (
               <div
                 role="status"
-                className={`mt-2 rounded-lg px-3 py-2 text-[11px] leading-snug ${
+                className={`mt-2.5 rounded-lg border px-3 py-2 font-mono text-xs ${
                   subResult.holds
-                    ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                    : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
+                    ? "border-[var(--emerald)]/30 bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                    : "border-[var(--vermilion)]/30 bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
                 }`}
               >
-                x = {subResult.candidate}: {subResult.leftStr}{" "}
-                {subResult.relationSymbolText} {subResult.rightStr} →{" "}
-                <strong>{subResult.holds ? "memenuhi ✔" : "tidak memenuhi ✘"}</strong>
+                Jika x = {subResult.candidate}: Ruas Kiri = {subResult.leftStr}{" "}
+                {subResult.relationSymbolText} Ruas Kanan ={" "}
+                {subResult.rightStr} →{" "}
+                <strong>
+                  {subResult.holds
+                    ? "MEMENUHI!"
+                    : "TIDAK MEMENUHI, cek lagi!"}
+                </strong>
               </div>
             )}
-          </form>
+          </div>
         </div>
       </div>
     </div>
