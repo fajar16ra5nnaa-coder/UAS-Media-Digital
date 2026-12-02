@@ -24,7 +24,8 @@ import {
 } from "@/lib/math/plsv-engine";
 import { formatRat, isIntegerRat, rat, toNumber } from "@/lib/math/rational";
 import type { ErrorPattern, ScaffoldingLevel } from "@/lib/pedagogy/scaffolding";
-import { ScaffoldingDrawer } from "@/components/sandbox/ScaffoldingDrawer";
+import { ScaffoldingDrawer } from "@/components/ScaffoldingDrawer";
+import { getContingentScaffolding } from "@/lib/pedagogy/scaffolding";
 
 interface AlgebraBalanceLabProps {
   leftX: number;
@@ -775,8 +776,15 @@ export function AlgebraBalanceLab({
 
           {/* Adaptive 3-Level Scaffolding */}
           <ScaffoldingDrawer
-            pattern={activePattern}
-            equationState={current}
+            response={
+              unlockedHint > 0
+                ? getContingentScaffolding(
+                    activePattern,
+                    current,
+                    Math.min(unlockedHint, maxHintLevel) as ScaffoldingLevel
+                  )
+                : null
+            }
             unlockedLevel={unlockedHint}
             maxAllowedLevel={maxHintLevel}
             fadingBadge={fadingBadge}

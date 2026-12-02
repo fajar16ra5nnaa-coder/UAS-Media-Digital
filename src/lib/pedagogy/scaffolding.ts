@@ -1,4 +1,6 @@
 import { EquationState } from "@/lib/math/plsv-engine";
+import type { InequalityState } from "@/lib/math/ineq-engine";
+import { relationSymbol } from "@/lib/math/ineq-engine";
 import { eqRat, formatRat, rat } from "@/lib/math/rational";
 
 export type ScaffoldingLevel = 1 | 2 | 3;
@@ -28,7 +30,7 @@ export interface ScaffoldingTier {
 }
 
 export interface ScaffoldingResponse {
-  readonly pattern: ErrorPattern;
+  readonly pattern: ErrorPattern | IneqScaffoldPattern;
   readonly focusTarget: FocusTarget;
   readonly levels: readonly ScaffoldingTier[];
 }
@@ -342,4 +344,199 @@ export function getFadingConfig(stageNumber: 1 | 2 | 3 | 4): FadingConfig {
           "Bantuan minimal (Level 1 saja) agar kamu menganalisis, mengevaluasi, dan mencipta soal PLSV secara mandiri.",
       };
   }
+}
+
+/* ============================================================
+   Scaffolding untuk Lab Pertidaksamaan (PtLSV)
+   ============================================================ */
+
+export type IneqScaffoldPattern =
+  | "SIGN_FLIP_NEGATIVE"
+  | "DIVIDE_BY_ZERO"
+  | "PRODUCES_FRACTION"
+  | "GENERAL_STUCK";
+
+function analyzeInequalityFocus(state: InequalityState): {
+  focusTarget: FocusTarget;
+  visualCue: string;
+  reflectiveQuestion: string;
+  analogExample: string;
+} {
+  const rel = relationSymbol(state.relation);
+
+  if (
+    state.left.x.num !== 0 &&
+    state.right.x.num !== 0
+  ) {
+    const smallerSide =
+      Math.abs(state.right.x.num / state.right.x.den) <=
+      Math.abs(state.left.x.num / state.left.x.den)
+        ? "kanan"
+        : "kiri";
+    const termToClear = smallerSide === "kanan" ? state.right.x : state.left.x;
+    const termText = `${formatRat(termToClear)}x`;
+    return {
+      focusTarget: "variable_both_sides",
+      visualCue: `Sorotan visual: Variabel x masih muncul di kedua ruas. Fokuskan pandanganmu pada suku ${termText} di ruas ${smallerSide}.`,
+      reflectiveQuestion: `Operasi penjumlahan atau pengurangan variabel apa yang bisa membuat ${termText} di ruas ${smallerSide} menjadi 0 — diterapkan pada KEDUA ruas? Ingat, menambah/mengurang tidak mengubah tanda (${rel}).`,
+      analogExample:
+        "Contoh analog: Pada 4x + 1 > x + 10, kurangi x di kedua ruas → 3x + 1 > 10. Variabel kini hanya di satu ruas dan tanda tetap.",
+    };
+  }
+
+  const hasLeftX = state.left.x.num !== 0;
+  const varSide = hasLeftX ? state.left : state.right;
+  const varSideName = hasLeftX ? "kiri" : "kanan";
+
+  if (varSide.c.num !== 0) {
+    const constStr = formatRat(varSide.c);
+    const signWord = varSide.c.num > 0 ? "positif" : "negatif";
+    return {
+      focusTarget: "clear_constant",
+      visualCue: `Sorotan visual: Di ruas ${varSideName}, suku variabel masih ditemani konstanta ${constStr} (${signWord}).`,
+      reflectiveQuestion: `Bilangan apa yang jika dijumlahkan dengan ${constStr} menghasilkan 0 (pasangan nol), dan apakah kamu sudah menerapkannya di kedua ruas? Menambah/mengurang TIDAK membalik tanda (${rel}).`,
+      analogExample:
+        "Contoh analog: Pada 3x - 4 > 11, hilangkan -4 dengan menambah +4 pada kedua ruas → 3x > 15. Tanda tetap.",
+    };
+  }
+
+  if (!eqRat(varSide.x, rat(1))) {
+    const coeffStr = formatRat(varSide.x);
+    const coeffNeg = varSide.x.num < 0;
+    return {
+      focusTarget: "isolate_coefficient",
+      visualCue: `Sorotan visual: Suku variabel sudah sendirian di ruas ${varSideName}, tetapi koefisiennya masih ${coeffStr} (belum 1).`,
+      reflectiveQuestion: coeffNeg
+        ? `Koefisien ${coeffStr} bernilai NEGATIF — membagi kedua ruas dengan bilangan negatif WAJIB membalik tanda pertidaksamaan. Jika kamu membagi kedua ruas dengan ${coeffStr}, tanda ${rel} harus menjadi apa?`
+        : `Agar koefisien ${coeffStr} berubah menjadi 1 (menjadi x saja), kedua ruas sebaiknya dibagi dengan bilangan berapa? Karena pembaginya positif, tanda ${rel} tetap.`,
+      analogExample: coeffNeg
+        ? "Contoh analog: Pada -3x > 12, bagi kedua ruas dengan -3 (negatif → tanda BERBALIK) → x < -4."
+        : "Contoh analog: Pada 3x > 15, bagi kedua ruas dengan 3 (positif → tanda tetap) → x > 5.",
+    };
+  }
+
+  return {
+    focusTarget: "solved",
+    visualCue:
+      "Variabel x sudah sendirian dengan koefisien 1.",
+    reflectiveQuestion:
+      "Coba lakukan uji substitusi: ambil satu nilai x dari himpunan penyelesaian (misalnya di dekat batas) dan masukkan ke pertidaksamaan awal — apakah hubungan tandanya tetap benar?",
+    analogExample:
+      "Contoh analog: Jika x > 5 untuk 2x + 1 > 11, coba x = 6: 2(6) + 1 = 13 > 11 (benar). Coba x = 4: 9 > 11 (salah, memang di luar HP).",
+  };
+}
+
+export function getContingentScaffoldingForInequality(
+  pattern: IneqScaffoldPattern,
+  state: InequalityState,
+  maxLevelUnlocked: ScaffoldingLevel
+): ScaffoldingResponse {
+  const focus = analyzeInequalityFocus(state);
+
+  let allLevels: ScaffoldingTier[];
+  let focusTarget: FocusTarget = focus.focusTarget;
+
+  switch (pattern) {
+    case "SIGN_FLIP_NEGATIVE":
+      focusTarget = "conceptual";
+      allLevels = [
+        {
+          level: 1,
+          tag: "Bantuan Visual (Anghileri L1)",
+          title: "Level 1: Mengapa Tanda Berbalik?",
+          body: "Mengalikan atau membagi dengan bilangan NEGATIF memantulkan posisi bilangan terhadap 0: jika a < b, maka −a > −b (urutan terbalik). Karena itu tanda pertidaksamaan WAJIB dibalik (< ↔ >, ≤ ↔ ≥).",
+        },
+        {
+          level: 2,
+          tag: "Pertanyaan Reflektif (Anghileri L2)",
+          title: "Level 2: Cek Jenis Operasimu",
+          body: "Operasi apa yang baru kamu lakukan, dan berapa bilangannya? Kalau bilangannya negatif, pembalikan tanda yang terjadi barusan SUDAH BENAR. Kalau bilangannya positif, tanda harusnya tetap — cek kembali langkahmu.",
+        },
+        {
+          level: 3,
+          tag: "Jembatan Konseptual (Anghileri L3)",
+          title: "Level 3: Contoh Lengkap dengan Cek Uji",
+          body: "Contoh: -2x > 6. Kedua ruas dibagi -2 (negatif → tanda berbalik) → x < -3. Cek x = -4: -2(-4) = 8, dan 8 > 6 ✓ — memang -4 < -3 ✓. Kalau tandanya tidak dibalik, hasilnya x > -3 dan cek uji akan GAGAL.",
+        },
+      ];
+      break;
+
+    case "DIVIDE_BY_ZERO":
+      focusTarget = "conceptual";
+      allLevels = [
+        {
+          level: 1,
+          tag: "Bantuan Visual (Anghileri L1)",
+          title: "Level 1: Aturan Pembagian/Kali dengan Nol",
+          body: "Membagi dengan 0 tidak terdefinisi, dan mengalikan dengan 0 menghapus suku variabel sehingga pertidaksamaan rusak. Keduanya ditolak sistem.",
+        },
+        {
+          level: 2,
+          tag: "Pertanyaan Reflektif (Anghileri L2)",
+          title: "Level 2: Pilih Pembagi yang Tepat",
+          body: "Lihat angka di depan variabel x (koefisien x). Bilangan tak nol berapa yang jika dipakai membagi koefisien itu menghasilkan 1? Perhatikan juga apakah pembaginya negatif (tanda harus berbalik).",
+        },
+        {
+          level: 3,
+          tag: "Jembatan Konseptual (Anghileri L3)",
+          title: "Level 3: Contoh Analog Pembagian",
+          body: "Contoh: Untuk 4x > 20, koefisien x adalah 4. Bagi kedua ruas dengan 4 (positif, tanda tetap) → x > 5. Untuk -4x > 20, bagi dengan -4 (negatif, tanda berbalik) → x < -5.",
+        },
+      ];
+      break;
+
+    case "PRODUCES_FRACTION":
+      focusTarget = "clear_constant";
+      allLevels = [
+        {
+          level: 1,
+          tag: "Bantuan Visual (Anghileri L1)",
+          title: "Level 1: Urutan Agar Tetap Bulat",
+          body: "Langkahmu sah (pecahan tersimpan eksak), tetapi konstanta di sisi variabel ikut berubah menjadi pecahan. Ada urutan yang lebih mudah dibaca.",
+        },
+        {
+          level: 2,
+          tag: "Pertanyaan Reflektif (Anghileri L2)",
+          title: "Level 2: Kosongkan Konstanta Dulu",
+          body: "Jika kamu klik Urungkan (Undo), suku konstanta mana yang sebaiknya dibuat 0 dulu dengan tambah/kurang, SEBELUM membagi koefisien variabel? Menambah/mengurang tidak mengubah tanda relasi.",
+        },
+        {
+          level: 3,
+          tag: "Jembatan Konseptual (Anghileri L3)",
+          title: "Level 3: Contoh Analog Strategi Efisien",
+          body: "Contoh: Pada 5x + 2 > 17, kurangi 2 di kedua ruas dulu → 5x > 15, baru bagi dengan 5 (positif, tanda tetap) → x > 3. Bilangan tetap bulat di setiap langkah.",
+        },
+      ];
+      break;
+
+    case "GENERAL_STUCK":
+    default:
+      allLevels = [
+        {
+          level: 1,
+          tag: "Bantuan Visual (Anghileri L1)",
+          title: "Level 1: Fokus pada Struktur Pertidaksamaan",
+          body: focus.visualCue,
+        },
+        {
+          level: 2,
+          tag: "Pertanyaan Reflektif (Anghileri L2)",
+          title: "Level 2: Pertanyaan Pemandu Langkah Berikutnya",
+          body: focus.reflectiveQuestion,
+        },
+        {
+          level: 3,
+          tag: "Jembatan Konseptual (Anghileri L3)",
+          title: "Level 3: Contoh Serupa (Bukan Kunci Soal Ini)",
+          body: focus.analogExample,
+        },
+      ];
+      break;
+  }
+
+  return {
+    pattern,
+    focusTarget,
+    levels: allLevels.filter((tier) => tier.level <= maxLevelUnlocked),
+  };
 }

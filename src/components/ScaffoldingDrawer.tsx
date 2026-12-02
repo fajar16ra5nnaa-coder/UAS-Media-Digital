@@ -2,16 +2,13 @@
 
 import React from "react";
 import { HelpCircle, Lightbulb, Sparkles } from "lucide-react";
-import {
-  getContingentScaffolding,
-  type ErrorPattern,
-  type ScaffoldingLevel,
+import type {
+  ScaffoldingLevel,
+  ScaffoldingResponse,
 } from "@/lib/pedagogy/scaffolding";
-import type { EquationState } from "@/lib/math/plsv-engine";
 
 interface ScaffoldingDrawerProps {
-  pattern: ErrorPattern;
-  equationState: EquationState;
+  response: ScaffoldingResponse | null;
   unlockedLevel: 0 | ScaffoldingLevel;
   maxAllowedLevel?: ScaffoldingLevel;
   fadingBadge?: string;
@@ -19,21 +16,11 @@ interface ScaffoldingDrawerProps {
 }
 
 export function ScaffoldingDrawer({
-  pattern,
-  equationState,
+  response,
   unlockedLevel,
   maxAllowedLevel = 3,
   onUnlockNext,
 }: ScaffoldingDrawerProps) {
-  const response =
-    unlockedLevel > 0
-      ? getContingentScaffolding(
-          pattern,
-          equationState,
-          Math.min(unlockedLevel, maxAllowedLevel) as ScaffoldingLevel
-        )
-      : null;
-
   const canUnlockMore = unlockedLevel < maxAllowedLevel;
   const nextLevel = (unlockedLevel + 1) as ScaffoldingLevel;
 
@@ -94,8 +81,8 @@ export function ScaffoldingDrawer({
       ) : (
         <p className="mt-2.5 text-xs leading-relaxed text-[var(--ochre-ink)]/85">
           Coba susun langkah operasinya secara mandiri terlebih dahulu. Jika
-          ragu atau timbangan miring, klik tombol di atas untuk membuka bantuan
-          secara bertahap (Level 1 → Level 2 → Level 3).
+          ragu, klik tombol di atas untuk membuka bantuan secara bertahap
+          (Level 1 → Level 2 → Level 3).
         </p>
       )}
     </div>

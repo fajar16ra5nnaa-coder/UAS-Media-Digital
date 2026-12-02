@@ -23,6 +23,12 @@ import {
 } from "@/lib/math/ineq-engine";
 import { formatRat, isIntegerRat, rat, toNumber } from "@/lib/math/rational";
 import { formatSide, type BothSidesOp, type LinearSide } from "@/lib/math/plsv-engine";
+import {
+  getContingentScaffoldingForInequality,
+  type IneqScaffoldPattern,
+  type ScaffoldingLevel,
+} from "@/lib/pedagogy/scaffolding";
+import { ScaffoldingDrawer } from "@/components/ScaffoldingDrawer";
 
 interface InequalityBalanceLabProps {
   leftX: number;
@@ -137,6 +143,9 @@ export function InequalityBalanceLab({
     message: string;
   } | null>(null);
   const [flippedFlash, setFlippedFlash] = useState(false);
+  const [activePattern, setActivePattern] =
+    useState<IneqScaffoldPattern>("GENERAL_STUCK");
+  const [unlockedHint, setUnlockedHint] = useState<0 | ScaffoldingLevel>(0);
   const [subInput, setSubInput] = useState<string>("");
   const [subResult, setSubResult] = useState<{
     leftStr: string;
@@ -154,6 +163,8 @@ export function InequalityBalanceLab({
     setSubInput("");
     setSubResult(null);
     setHasNotifiedSolved(false);
+    setActivePattern("GENERAL_STUCK");
+    setUnlockedHint(0);
   }, [leftX, leftC, rightX, rightC, relation]);
 
   useEffect(() => {
@@ -188,6 +199,8 @@ export function InequalityBalanceLab({
     const result = applyIneqBothSides(current, op);
     if (!result.ok) {
       setFeedback({ tone: "error", message: result.message });
+      setActivePattern("DIVIDE_BY_ZERO");
+      setUnlockedHint((prev) => (prev === 0 ? 1 : prev));
       return;
     }
 
@@ -203,12 +216,15 @@ export function InequalityBalanceLab({
           relationSymbol(current.relation)
         } menjadi ${relationSymbol(result.state.relation)}.`,
       });
+      setActivePattern("SIGN_FLIP_NEGATIVE");
+      setUnlockedHint((prev) => (prev === 0 ? 1 : prev));
     } else if (result.warningCode === "PRODUCES_FRACTION") {
       setFeedback({
         tone: "warn",
         message:
           "Operasi sah secara matematis (pecahan eksak), namun kamu juga bisa netralkan konstanta dulu agar bilangan bulat.",
       });
+      setActivePattern("PRODUCES_FRACTION");
     } else {
       setFeedback({
         tone: "info",
@@ -216,6 +232,7 @@ export function InequalityBalanceLab({
           result.state.relation
         )} tetap.`,
       });
+      setActivePattern("GENERAL_STUCK");
     }
   }
 
@@ -245,6 +262,8 @@ export function InequalityBalanceLab({
     setSubInput("");
     setSubResult(null);
     setHasNotifiedSolved(false);
+    setActivePattern("GENERAL_STUCK");
+    setUnlockedHint(0);
   }
 
   function handleVerify(e: React.FormEvent) {
@@ -272,6 +291,21 @@ export function InequalityBalanceLab({
       candidate: formatRat(candidate),
       relationSymbolText: relationSymbol(check.relation),
     });
+  }
+
+  const scaffoldingResponse =
+    unlockedHint > 0
+      ? getContingentScaffoldingForInequality(
+          activePattern,
+          current,
+          Math.min(unlockedHint, 3) as ScaffoldingLevel
+        )
+      : null;
+
+  function handleUnlockNextHint() {
+    setUnlockedHint(
+      (prev) => Math.min(3, prev + 1) as 0 | ScaffoldingLevel
+    );
   }
 
   const ineqText = formatInequality(current.left, current.right, current.relation);
@@ -631,6 +665,14 @@ export function InequalityBalanceLab({
               ))}
             </ol>
           </div>
+
+          {/* Adaptive 3-Level Scaffolding */}
+          <ScaffoldingDrawer
+            response={scaffoldingResponse}
+            unlockedLevel={unlockedHint}
+            maxAllowedLevel={3}
+            onUnlockNext={handleUnlockNextHint}
+          />
 
           {/* Solusi & interval */}
           {solved && solutionRelation && isolated.boundary && (
