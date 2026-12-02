@@ -100,6 +100,13 @@ export default function HomePage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
+              href="/sandbox"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--cobalt)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
+            >
+              Mulai Eksplorasi
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
               href="/masuk"
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-muted)]"
             >
