@@ -402,7 +402,7 @@ export default function ProfilPengembangPage() {
                   Lulusan Sarjana Pendidikan Matematika Universitas Negeri
                   Yogyakarta dengan IPK 3,84 dan predikat lulusan terbaik
                   program studi. Saat ini sedang menempuh Magister Pendidikan
-                  Matematika UNY (tahun masuk 2026).
+                  Matematika UNY dengan NIM 26031140124.
                 </p>
               </div>
 
@@ -472,7 +472,7 @@ export default function ProfilPengembangPage() {
                     </p>
                     <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
                       Project untuk mata kuliah Teknologi Digital
-                      Pembelajaran Matematika (TDPM) · NIM 26031140124.
+                      Pembelajaran Matematika (TDPM).
                     </p>
                   </li>
                   <li className="py-3">
@@ -620,10 +620,10 @@ export default function ProfilPengembangPage() {
                 </h3>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 text-[10px] font-semibold text-[#047857]">
-                    Indonesia — Penutur Asli
+                    Indonesia
                   </li>
                   <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 text-[10px] font-semibold text-[#047857]">
-                    Inggris — Kemahiran Profesional
+                    Inggris
                   </li>
                 </ul>
               </div>
