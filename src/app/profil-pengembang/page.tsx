@@ -100,33 +100,6 @@ const FEATURES = [
   },
 ] as const;
 
-const SOCIALS = [
-  {
-    label: "Email — rahmabudiasti.2026@student.uny.ac.id",
-    handle: "rahmabudiasti.2026@student.uny.ac.id",
-    href: "mailto:rahmabudiasti.2026@student.uny.ac.id",
-    Icon: Mail,
-  },
-  {
-    label: "Instagram — @rhm.asti",
-    handle: "@rhm.asti",
-    href: "https://www.instagram.com/rhm.asti/",
-    Icon: Instagram,
-  },
-  {
-    label: "Facebook — Rahma Budiasti",
-    handle: "Rahma Budiasti",
-    href: "https://www.facebook.com/profile.php?id=100089806098536",
-    Icon: Facebook,
-  },
-  {
-    label: "LinkedIn — in/rahmabudiasti",
-    handle: "in/rahmabudiasti",
-    href: "https://www.linkedin.com/in/rahmabudiasti/",
-    Icon: Linkedin,
-  },
-] as const;
-
 function DotGrid({ className }: { className?: string }) {
   return (
     <svg className={className} aria-hidden="true">
@@ -347,101 +320,224 @@ export default function ProfilPengembangPage() {
         </div>
       </section>
 
-      {/* ============ #3 · TENTANG SAYA (sebagai pengembang) ============ */}
-      <section id="tentang" aria-label="Tentang Saya" className="mt-6 scroll-mt-6 space-y-6">
-        {/* Narasi */}
-        <div className="grid gap-8 rounded-[2rem] border border-[#E3ECF5] bg-white px-6 py-10 sm:px-10 sm:py-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#1D4ED8]">
-              Tentang Saya
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0B1B33] sm:text-4xl">
-              Mengajar lewat layar,
-              <span className="text-[#1D4ED8]"> bukan sekadar di papan tulis.</span>
-            </h2>
-            <div className="mt-6 hidden lg:block">
-              <GraduationCap className="h-10 w-10 text-[#F59E0B]" strokeWidth={1.5} />
-            </div>
-          </div>
-          <div className="lg:col-span-8">
-            <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-[#3B4A63]">
-              <p>
-                Di kelas, saya melihat pola yang berulang: siswa bisa menghitung,
-                tetapi tidak paham <em>mengapa</em> kedua ruas harus selalu
-                setimbang. Akibatnya, tanda “=” dihafal sebagai perintah, bukan
-                pernyataan hubungan — dan miskonsepsi itu muncul lagi saat bertemu
-                bentuk <em>pindah ruas</em>.
-              </p>
-              <p>
-                RuasSetara lahir dari pertanyaan sederhana:{" "}
-                <strong className="text-[#0B1B33]">
-                  bisakah layar gawai menimbang persamaan secara hidup?
-                </strong>{" "}
-                Dengan timbangan aljabar interaktif, siswa menaruh dan mengambil
-                keping <strong>+x</strong> dan <strong>−x</strong> di kedua ruas —
-                lalu <em>ia sendiri yang menyimpulkan</em> mengapa persamaan
-                tetap setara, sebelum dibawa ke notasi formal.
-              </p>
-              <p className="text-sm text-[#5B6B86]">
-                NIM 26031140124 · S2 Pendidikan Matematika · Pascasarjana
-                Universitas Negeri Yogyakarta · Project Mata Kuliah Teknologi
-                Digital Pembelajaran Matematika (TDPM 2026).
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Mari Terhubung */}
-        <div className="rounded-[2rem] border border-[#E3ECF5] bg-white px-6 py-8 sm:px-10">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div>
+      {/* ============ #3 · TENTANG SAYA — gaya CV, selaras palet web ============ */}
+      <section id="tentang" aria-label="Tentang Saya" className="mt-6 scroll-mt-6">
+        <div className="overflow-hidden rounded-[2rem] border border-[#E3ECF5] bg-white shadow-sm">
+          <div className="grid lg:grid-cols-12">
+            {/* ===== Kolom utama ===== */}
+            <div className="p-6 sm:p-10 lg:col-span-7">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#1D4ED8]">
-                Mari Terhubung
+                Tentang Saya · Pengembang
               </p>
-              <p className="mt-1.5 font-display text-xl font-extrabold text-[#0B1B33]">
-                Sapa saya — di mana pun.
+              <h2 className="mt-3 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#0B1B33] sm:text-5xl">
+                RAHMA BUDIASTI
+              </h2>
+              <p className="mt-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5B6B86]">
+                Pengembang Media Pembelajaran
               </p>
+
+              {/* PROFIL */}
+              <div className="mt-7 border-t-2 border-[#E3ECF5] pt-6">
+                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  Profil
+                </h3>
+                <p className="mt-2.5 text-[14px] leading-relaxed text-[#3B4A63]">
+                  Di kelas, saya melihat pola yang berulang: siswa bisa
+                  menghitung, tetapi tidak paham <em>mengapa</em> kedua ruas
+                  harus selalu setimbang. Tanda “=” dihafal sebagai perintah,
+                  bukan pernyataan hubungan. RuasSetara lahir dari pertanyaan
+                  sederhana —{" "}
+                  <strong className="text-[#0B1B33]">
+                    bisakah layar gawai menimbang persamaan secara hidup?
+                  </strong>{" "}
+                  Dengan timbangan aljabar interaktif, siswa menaruh dan
+                  mengambil keping <strong>+x</strong> dan{" "}
+                  <strong>−x</strong> di kedua ruas — lalu ia sendiri yang
+                  menyimpulkan mengapa persamaan tetap setara, sebelum dibawa
+                  ke notasi formal.
+                </p>
+              </div>
+
+              {/* PENGALAMAN */}
+              <div className="mt-7 border-t-2 border-[#E3ECF5] pt-6">
+                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  Pengalaman
+                </h3>
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <div>
+                    <p className="text-[15px] font-bold text-[#0B1B33]">
+                      Pengembang Media Pembelajaran RuasSetara
+                    </p>
+                    <p className="text-xs font-medium text-[#5B6B86]">
+                      Project Teknologi Digital Pembelajaran Matematika (TDPM)
+                    </p>
+                  </div>
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1D4ED8]">
+                    2026 — Sekarang
+                  </p>
+                </div>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-relaxed text-[#3B4A63]">
+                  <li>
+                    Merancang alur visual-simbolik: Lab Timbangan PLSV, Lab
+                    Pertidaksamaan PtLSV (tanda berbalik otomatis), garis
+                    bilangan interaktif, dan kuis 10 soal.
+                  </li>
+                  <li>
+                    Menyusun LKPD inkuiri 3 LKS dengan scaffolding tiga level —
+                    dari konkret-piktorial ke simbolik.
+                  </li>
+                  <li>
+                    Membangun evaluasi: 4 soal uraian open-ended + diagnostik
+                    2-tier 10 soal; 48 tes otomatis (Vitest) hijau dan
+                    keamanan data Supabase (RLS).
+                  </li>
+                  <li>
+                    Dual-hosting Vercel + Netlify agar situs mudah diakses dari
+                    jaringan kampus, dengan akun demo untuk penilai.
+                  </li>
+                </ul>
+              </div>
+
+              {/* PENDIDIKAN */}
+              <div className="mt-7 border-t-2 border-[#E3ECF5] pt-6">
+                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  Pendidikan
+                </h3>
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <div>
+                    <p className="text-[15px] font-bold text-[#0B1B33]">
+                      S2 Pendidikan Matematika
+                    </p>
+                    <p className="text-xs font-medium text-[#5B6B86]">
+                      Pascasarjana Universitas Negeri Yogyakarta
+                    </p>
+                  </div>
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1D4ED8]">
+                    TDPM · 2026
+                  </p>
+                </div>
+                <p className="mt-3 inline-flex rounded-full border border-[#D6E9FB] bg-[#F8FBFF] px-3 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#3B4A63]">
+                  NIM 26031140124
+                </p>
+              </div>
             </div>
-            <ul className="flex flex-wrap items-center gap-2.5">
-              <li>
-                <a
-                  href="https://github.com/fajar16ra5nnaa-coder/UAS-Media-Digital"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Kode di GitHub"
-                  title="Kode di GitHub"
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] text-[#3B4A63] transition hover:border-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white"
-                >
-                  <Github className="h-5 w-5" strokeWidth={1.8} />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://ruassetara.netlify.app"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Situs RuasSetara"
-                  title="Situs RuasSetara"
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] text-[#3B4A63] transition hover:border-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white"
-                >
-                  <Globe className="h-5 w-5" strokeWidth={1.8} />
-                </a>
-              </li>
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel="noreferrer"
-                    aria-label={label}
-                    title={label}
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] text-[#3B4A63] transition hover:border-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white"
-                  >
-                    <Icon className="h-5 w-5" strokeWidth={1.8} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+
+            {/* ===== Sidebar (selaras palet: navy ink, teks lembut) ===== */}
+            <aside className="relative bg-gradient-to-b from-[#122B4A] via-[#0B1B33] to-[#0B1B33] p-6 text-[#DCE9F7] sm:p-8 lg:col-span-5">
+              <Image
+                src="/images/profil-rahma.webp"
+                alt="Ilustrasi 3D Rahma Budiasti — berkaca mata bulat, cardigan kuning mustard, memegang laptop dengan kalung liontin timbangan"
+                width={1024}
+                height={1536}
+                className="mx-auto h-52 w-40 rounded-2xl border border-white/15 object-cover object-top shadow-lg sm:h-56 sm:w-44"
+              />
+
+              {/* KONTAK */}
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300">
+                  Kontak
+                </h3>
+                <ul className="mt-3 space-y-2 text-[11px] leading-snug">
+                  <li className="flex items-center gap-2.5">
+                    <Mail className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
+                    <a href="mailto:rahmabudiasti.2026@student.uny.ac.id" className="break-all transition hover:text-white">
+                      rahmabudiasti.2026@student.uny.ac.id
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Github className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
+                    <a href="https://github.com/fajar16ra5nnaa-coder/UAS-Media-Digital" target="_blank" rel="noreferrer" className="break-all transition hover:text-white">
+                      github.com/fajar16ra5nnaa-coder/UAS-Media-Digital
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Globe className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
+                    <a href="https://ruassetara.netlify.app" target="_blank" rel="noreferrer" className="break-all transition hover:text-white">
+                      ruassetara.netlify.app
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Linkedin className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
+                    <a href="https://www.linkedin.com/in/rahmabudiasti/" target="_blank" rel="noreferrer" className="transition hover:text-white">
+                      in/rahmabudiasti
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Instagram className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
+                    <a href="https://www.instagram.com/rhm.asti/" target="_blank" rel="noreferrer" className="transition hover:text-white">
+                      @rhm.asti
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Facebook className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
+                    <a href="https://www.facebook.com/profile.php?id=100089806098536" target="_blank" rel="noreferrer" className="transition hover:text-white">
+                      Rahma Budiasti
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* KEAHLIAN */}
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300">
+                  Keahlian
+                </h3>
+                <ul className="mt-3 space-y-1.5 text-[11px] leading-snug">
+                  {[
+                    "Pengembangan Media Pembelajaran Interaktif",
+                    "Desain Pembelajaran (PBL & Discovery Learning)",
+                    "Evaluasi & Asesmen Diagnostik (2-Tier)",
+                    "Scaffolding & Remediasi Miskonsepsi",
+                    "Penyusunan LKPD Berbasis Inkuiri",
+                  ].map((k) => (
+                    <li key={k} className="flex items-start gap-2">
+                      <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/80" />
+                      {k}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* PERANGKAT LUNAK */}
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300">
+                  Perangkat Lunak
+                </h3>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {[
+                    "Next.js",
+                    "React",
+                    "TypeScript",
+                    "Tailwind CSS",
+                    "Supabase",
+                    "Vitest",
+                    "Figma",
+                    "VS Code",
+                    "GitHub",
+                    "Vercel",
+                    "Netlify",
+                  ].map((tool) => (
+                    <li
+                      key={tool}
+                      className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#C9E0FF]"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* BAHASA */}
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300">
+                  Bahasa
+                </h3>
+                <ul className="mt-3 space-y-1.5 text-[11px] leading-snug">
+                  <li>Bahasa Indonesia</li>
+                  <li>Bahasa Inggris</li>
+                </ul>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
