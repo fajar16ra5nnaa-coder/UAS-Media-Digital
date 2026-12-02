@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, Eraser, LineChart, XCircle } from "lucide-react";
 import {
+  intervalNotation,
   relationSymbol,
   verifyIneqValue,
   type IneqRelation,
@@ -89,12 +90,50 @@ export function SolutionNumberLine({
         />
       </div>
 
+      {/* Tiga notasi setara — sama seperti Garis Bilangan Interaktif */}
+      <div className="mt-2 grid gap-2 sm:grid-cols-3">
+        <div className="rounded-xl border border-[var(--border)] bg-white p-3 text-center">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-widest text-[var(--ink-subtle)]">
+            Pertidaksamaan
+          </p>
+          <p className="mt-1 font-mono text-lg font-bold leading-7 text-[var(--ink)]">
+            x {relationSymbol(relation)} {formatRat(boundary)}
+          </p>
+        </div>
+        <div className="rounded-xl border border-[var(--border)] bg-white p-3 text-center">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-widest text-[var(--ink-subtle)]">
+            Notasi Interval
+          </p>
+          <p className="mt-1 font-mono text-lg font-bold leading-7 text-[var(--ink)]">
+            {intervalNotation(relation, boundary)}
+          </p>
+        </div>
+        <div className="rounded-xl border border-[var(--border)] bg-white p-3 text-center">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-widest text-[var(--ink-subtle)]">
+            Pembentuk Himpunan
+          </p>
+          <p className="mt-1 font-mono text-sm font-bold leading-7 text-[var(--ink)]">
+            {"{ x | x ∈ ℝ, x "}
+            {relationSymbol(relation)} {formatRat(boundary)}
+            {" }"}
+          </p>
+        </div>
+      </div>
+
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[11px] font-bold text-[var(--ink)]">
-          Batas: x = {formatRat(boundary)}{" "}
-          <span className="text-[var(--ink-subtle)]">
-            ({relation === "<" || relation === ">" ? "tidak termasuk" : "termasuk"})
-          </span>
+        <p className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold text-[var(--ink-subtle)]">
+          <span
+            aria-hidden="true"
+            className={`inline-block h-3 w-3 rounded-full ${
+              relation === "<" || relation === ">"
+                ? "border-2 border-[var(--cobalt)] bg-white"
+                : "bg-[var(--cobalt)]"
+            }`}
+          />
+          Titik batas{" "}
+          {relation === "<" || relation === ">"
+            ? "terbuka (tidak termasuk)"
+            : "tertutup (termasuk)"}
         </p>
         {testValue !== null && testHolds !== null && (
           <p

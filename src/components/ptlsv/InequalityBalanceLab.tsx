@@ -14,7 +14,6 @@ import {
   checkIsolated,
   createInequality,
   formatInequality,
-  intervalNotation,
   relationSymbol,
   verifyIneqValue,
   type InequalityState,
@@ -684,24 +683,6 @@ export function InequalityBalanceLab({
             maxAllowedLevel={3}
             onUnlockNext={handleUnlockNextHint}
           />
-
-          {/* Solusi & interval */}
-          {solved && solutionRelation && isolated.boundary && (
-            <div className="rounded-xl border border-[var(--emerald)]/40 bg-[var(--emerald-soft)]/60 p-4">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--emerald)]">
-                Himpunan Penyelesaian
-              </p>
-              <p className="mt-1 font-mono text-xl font-extrabold text-[var(--ink)]">
-                x {relationSymbol(solutionRelation)} {formatRat(isolated.boundary)}
-              </p>
-              <p className="mt-1 font-mono text-xs text-[var(--ink-muted)]">
-                Interval:{" "}
-                <strong>
-                  {intervalNotation(solutionRelation, isolated.boundary)}
-                </strong>
-              </p>
-            </div>
-          )}
 
           {/* Garis Bilangan Solusi — muncul otomatis saat x ditemukan */}
           {solved && solutionRelation && isolated.boundary && (
