@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Eye,
   RotateCcw,
-  Sparkles,
   Undo2,
 } from "lucide-react";
 import {
@@ -631,36 +630,47 @@ export function InequalityBalanceLab({
 
           {/* Jejak Simbolik */}
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+              <h3 className="font-display text-sm font-bold text-[var(--ink)]">
                 Jejak Simbolik Pertidaksamaan
-              </p>
-              <Sparkles className="h-4 w-4 text-[var(--cobalt)]" />
+              </h3>
+              <span className="font-mono text-[11px] text-[var(--ink-subtle)]">
+                {current.history.length - 1} langkah
+              </span>
             </div>
-            <ol className="mt-3 max-h-56 space-y-2 overflow-y-auto pr-1 text-xs">
+            <ol className="mt-3 max-h-[240px] space-y-2 overflow-y-auto pr-1">
               {current.history.map((step, i) => (
                 <li
                   key={i}
                   className={`rounded-lg border px-3 py-2 ${
                     step.flipped
                       ? "border-[var(--ochre-border)] bg-[var(--ochre-bg)]"
-                      : "border-[var(--border-subtle)] bg-[var(--surface-muted)]/50"
+                      : i === current.history.length - 1
+                      ? "border-[var(--cobalt)]/40 bg-[var(--cobalt-soft)]/60"
+                      : "border-[var(--border-subtle)] bg-[var(--surface-muted)]"
                   }`}
                 >
-                  <span className="block font-mono text-[9px] uppercase tracking-wider text-[var(--ink-subtle)]">
-                    {i === 0 ? "Awal" : `Langkah ${i}`}
-                    {step.flipped && (
-                      <span className="ml-2 rounded bg-[var(--vermilion)] px-1.5 py-0.5 text-[8px] font-bold text-white">
-                        BERBALIK
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-sm font-bold text-[var(--ink)]">
+                      {i > 0 && (
+                        <span className="mr-1.5 text-[var(--cobalt)]">↔</span>
+                      )}
+                      {step.expression}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2">
+                      {step.flipped && (
+                        <span className="rounded bg-[var(--vermilion)] px-1.5 py-0.5 font-mono text-[8px] font-bold text-white">
+                          BERBALIK
+                        </span>
+                      )}
+                      <span className="font-mono text-[10px] text-[var(--ink-subtle)]">
+                        #{i}
                       </span>
-                    )}
-                  </span>
-                  <span className="mt-0.5 block font-mono text-sm font-bold text-[var(--ink)]">
-                    {step.expression}
-                  </span>
-                  <span className="mt-0.5 block text-[10px] text-[var(--ink-muted)]">
+                    </span>
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
                     {step.operationLabel}
-                  </span>
+                  </div>
                 </li>
               ))}
             </ol>
