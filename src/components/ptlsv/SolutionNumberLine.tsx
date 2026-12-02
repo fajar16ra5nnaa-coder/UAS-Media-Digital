@@ -55,9 +55,6 @@ export function SolutionNumberLine({
             <h3 className="font-display text-sm font-bold text-[var(--ink)]">
               Garis Bilangan Solusi
             </h3>
-            <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--ink-subtle)]">
-              Sinkron dengan misi · klik angka untuk menguji
-            </p>
           </div>
         </div>
         {testValue !== null && (
