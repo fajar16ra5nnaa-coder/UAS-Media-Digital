@@ -18,6 +18,14 @@ interface MiniNumberLineProps {
   /** Warna utama garis dan penanda batas */
   color?: string;
   title?: string;
+  /** Jadikan angka pada sumbu dapat diklik untuk menguji nilai */
+  interactive?: boolean;
+  /** Nilai titik uji yang ditandai (integer) */
+  testValue?: number | null;
+  /** Apakah titik uji memenuhi pertidaksamaan awal */
+  testHolds?: boolean | null;
+  /** Callback ketika peserta mengklik sebuah angka di sumbu */
+  onPick?: (v: number) => void;
 }
 
 /**
@@ -36,6 +44,10 @@ export function MiniNumberLine({
   labelStep = 2,
   color = "#1D4ED8",
   title,
+  interactive = false,
+  testValue = null,
+  testHolds = null,
+  onPick,
 }: MiniNumberLineProps) {
   const uid = useId().replace(/[:]/g, "");
   const pad = Math.max(26, width * 0.055);
@@ -157,6 +169,58 @@ export function MiniNumberLine({
         stroke={color}
         strokeWidth={closed ? 2 : 3.5}
       />
+
+      {/* Titik uji peserta */}
+      {testValue !== null && testValue !== undefined && (
+        <g>
+          <line
+            x1={xPos(testValue)}
+            y1={axisY}
+            x2={xPos(testValue)}
+            y2={axisY - Math.max(30, height * 0.28)}
+            stroke={testHolds ? "#059669" : "#DC2626"}
+            strokeWidth={2}
+            strokeDasharray="4 4"
+          />
+          <circle
+            cx={xPos(testValue)}
+            cy={axisY - Math.max(34, height * 0.32)}
+            r={small ? 10 : 13}
+            fill={testHolds ? "#059669" : "#DC2626"}
+          />
+          <text
+            x={xPos(testValue)}
+            y={axisY - Math.max(34, height * 0.32) + (small ? 3.5 : 4.5)}
+            textAnchor="middle"
+            fontSize={small ? 10 : 13}
+            fontWeight={800}
+            fill="#FFFFFF"
+          >
+            {testHolds ? "✓" : "✗"}
+          </text>
+        </g>
+      )}
+
+      {/* Lapisan klik untuk mode interaktif */}
+      {interactive &&
+        ticks.map((v) => {
+          const x = xPos(v);
+          const step = (width - 2 * pad) / (max - min);
+          return (
+            <rect
+              key={`pick-${v}`}
+              x={x - step / 2}
+              y={0}
+              width={step}
+              height={height}
+              fill="transparent"
+              style={{ cursor: "pointer" }}
+              onClick={() => onPick?.(v)}
+            >
+              <title>Uji x = {v}</title>
+            </rect>
+          );
+        })}
 
       {title && (
         <text

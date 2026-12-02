@@ -28,6 +28,7 @@ import {
   type ScaffoldingLevel,
 } from "@/lib/pedagogy/scaffolding";
 import { ScaffoldingDrawer } from "@/components/ScaffoldingDrawer";
+import { SolutionNumberLine } from "./SolutionNumberLine";
 
 interface InequalityBalanceLabProps {
   leftX: number;
@@ -700,6 +701,15 @@ export function InequalityBalanceLab({
                 </strong>
               </p>
             </div>
+          )}
+
+          {/* Garis Bilangan Solusi — muncul otomatis saat x ditemukan */}
+          {solved && solutionRelation && isolated.boundary && (
+            <SolutionNumberLine
+              state={current}
+              relation={solutionRelation}
+              boundary={isolated.boundary}
+            />
           )}
 
           {/* Uji Nilai */}
