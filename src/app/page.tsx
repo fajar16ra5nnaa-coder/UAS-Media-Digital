@@ -92,24 +92,13 @@ export default function HomePage() {
             pahami konsepnya dengan cara yang lebih mudah!
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-            <strong className="text-[var(--ink)]">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink)] sm:text-lg">
+            <strong>
               Mengapa Ruas Kiri dan Ruas Kanan Harus Seimbang?
             </strong>
-            <br />
-            Temukan jawabannya melalui ilustrasi timbangan, kegiatan
-            eksplorasi, dan latihan menarik. Kenali hubungan antara konsep
-            kesetaraan dan cara menyelesaikan PLSV dan PtLSV dengan mudah!
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link
-              href="/sandbox"
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--cobalt)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
-            >
-              Mulai Eksplorasi
-              <ArrowRight className="h-4 w-4" />
-            </Link>
             <Link
               href="/masuk"
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-muted)]"
