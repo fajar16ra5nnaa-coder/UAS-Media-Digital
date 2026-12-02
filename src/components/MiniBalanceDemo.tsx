@@ -19,7 +19,7 @@ export function MiniBalanceDemo() {
   const [state, setState] = useState<EquationState>(INITIAL);
   const [labMenuOpen, setLabMenuOpen] = useState(false);
   const [lastNote, setLastNote] = useState<string>(
-    "Klik salah satu operasi setara di bawah untuk melihat bagaimana kedua ruas berubah bersama."
+    "Klik salah satu operasi setara di atas untuk melihat bagaimana kedua ruas berubah bersama."
   );
 
   const { solved } = checkSolved(state);
@@ -184,10 +184,7 @@ export function MiniBalanceDemo() {
         <p className="mt-1 text-xs text-[var(--ink-muted)]">{lastNote}</p>
       </div>
 
-      <div
-        className="group/labmenu relative mt-4"
-        onMouseLeave={() => setLabMenuOpen(false)}
-      >
+      <div className="relative mt-4">
         <button
           type="button"
           aria-expanded={labMenuOpen}
@@ -199,17 +196,17 @@ export function MiniBalanceDemo() {
           <ArrowRight
             className={`h-4 w-4 transition-transform duration-200 ${
               labMenuOpen ? "rotate-90" : ""
-            } group-hover/labmenu:rotate-90`}
+            }`}
           />
         </button>
 
         <div
           id="pilih-lab"
-          className={`absolute bottom-full left-0 right-0 z-30 mb-2 grid grid-cols-2 gap-2 rounded-xl border border-[var(--border)] bg-white p-2 text-left shadow-xl shadow-black/10 transition-all duration-200 ${
+          className={`absolute left-0 right-0 top-full z-30 mt-2 grid grid-cols-2 gap-2 rounded-xl border border-[var(--border)] bg-white p-2 text-left shadow-xl shadow-black/10 transition-all duration-200 ${
             labMenuOpen
               ? "visible translate-y-0 opacity-100"
-              : "pointer-events-none invisible translate-y-1 opacity-0"
-          } group-hover/labmenu:pointer-events-auto group-hover/labmenu:visible group-hover/labmenu:translate-y-0 group-hover/labmenu:opacity-100 group-focus-within/labmenu:pointer-events-auto group-focus-within/labmenu:visible group-focus-within/labmenu:translate-y-0 group-focus-within/labmenu:opacity-100`}
+              : "pointer-events-none invisible -translate-y-1 opacity-0"
+          }`}
         >
           <Link
             href="/sandbox"
