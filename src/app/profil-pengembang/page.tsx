@@ -27,7 +27,6 @@ import {
   Scale,
   GraduationCap,
   Sparkles,
-  Users,
   BadgeCheck,
   Languages,
   ListChecks,
@@ -388,17 +387,17 @@ export default function ProfilPengembangPage() {
             </div>
           </div>
 
-          {/* ===== Isi CV: kolom utama + sidebar terang ===== */}
+          {/* ===== Isi: 2 kolom, lapang & ringkas ===== */}
           <div className="grid lg:grid-cols-12">
             {/* --- Kolom utama --- */}
-            <div className="space-y-6 p-6 sm:p-8 lg:col-span-7">
+            <div className="space-y-10 p-6 sm:p-10 lg:col-span-7">
               {/* PROFIL */}
               <div>
                 <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DBEAFE]"><Sparkles className="h-3.5 w-3.5" /></span>
                   Profil
                 </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#3B4A63]">
+                <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-[#3B4A63]">
                   Lulusan Sarjana Pendidikan Matematika Universitas Negeri
                   Yogyakarta dengan IPK 3,84 dan predikat lulusan terbaik
                   program studi. Saat ini sedang menempuh Magister Pendidikan
@@ -412,44 +411,40 @@ export default function ProfilPengembangPage() {
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DCFCE7] text-[#047857]"><GraduationCap className="h-4 w-4" /></span>
                   Pendidikan
                 </h3>
-                <div className="mt-2 space-y-3">
-                <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <div>
-                      <p className="text-[13px] font-bold text-[#0B1B33]">
-                        Sarjana Pendidikan Matematika
-                      </p>
-                      <p className="text-[11px] font-medium text-[#5B6B86]">
-                        Universitas Negeri Yogyakarta (UNY), Yogyakarta
-                      </p>
-                    </div>
-                    <div className="text-right">
+                <div className="mt-4 space-y-4">
+                  <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <div>
+                        <p className="text-[13px] font-bold text-[#0B1B33]">
+                          Sarjana Pendidikan Matematika
+                        </p>
+                        <p className="mt-0.5 text-[11px] font-medium text-[#5B6B86]">
+                          Universitas Negeri Yogyakarta (UNY)
+                        </p>
+                      </div>
                       <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">
-                        Sep 2021 – Mei 2025
-                      </p>
-                      <p className="font-mono text-[10px] font-bold text-[#0B1B33]">IPK 3.84 / 4.00</p>
-                    </div>
-                  </div>
-                  <p className="mt-2 text-[11px] leading-snug text-[#3B4A63]">
-                    Lulusan terbaik program studi (wisuda Mei 2025) ·
-                    mahasiswa berprestasi bidang penalaran 2025.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <div>
-                      <p className="text-[13px] font-bold text-[#0B1B33]">
-                        Magister Pendidikan Matematika
-                      </p>
-                      <p className="text-[11px] font-medium text-[#5B6B86]">
-                        Universitas Negeri Yogyakarta (UNY), Yogyakarta
+                        2021 – 2025
                       </p>
                     </div>
-                    <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">
-                      2026 – Sekarang
+                    <p className="mt-3 text-[11px] leading-snug text-[#3B4A63]">
+                      IPK 3,84 / 4,00 · Lulusan terbaik program studi
                     </p>
                   </div>
-                </div>
+                  <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <div>
+                        <p className="text-[13px] font-bold text-[#0B1B33]">
+                          Magister Pendidikan Matematika
+                        </p>
+                        <p className="mt-0.5 text-[11px] font-medium text-[#5B6B86]">
+                          Universitas Negeri Yogyakarta (UNY)
+                        </p>
+                      </div>
+                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">
+                        2026 – Sekarang
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -459,153 +454,75 @@ export default function ProfilPengembangPage() {
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FEF3C7] text-[#B45309]"><BookOpen className="h-3.5 w-3.5" /></span>
                   Pengalaman
                 </h3>
-                <ol className="mt-2 divide-y divide-[#EDF2F8]">
-                  <li className="py-3 first:pt-2">
+                <div className="mt-4 space-y-4">
+                  <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
                       <p className="text-[13px] font-bold text-[#0B1B33]">
                         Pengembang Media Pembelajaran RuasSetara
                       </p>
-                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">2026</p>
+                      <p className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">2026</p>
                     </div>
-                    <p className="text-[11px] font-medium text-[#5B6B86]">
-                      Yogyakarta
-                    </p>
-                    <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
+                    <p className="mt-1.5 text-[11px] leading-snug text-[#5B6B86]">
                       Project untuk mata kuliah Teknologi Digital
-                      Pembelajaran Matematika (TDPM).
+                      Pembelajaran Matematika (TDPM)
                     </p>
-                  </li>
-                  <li className="py-3">
+                  </div>
+                  <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
                       <p className="text-[13px] font-bold text-[#0B1B33]">
-                        Tentor Bimbingan Belajar Privat
+                        Tentor Matematika — Privat &amp; Lembaga
                       </p>
-                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">Feb 2022 – Sekarang</p>
+                      <p className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">2022 – Sekarang</p>
                     </div>
-                    <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
-                    <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
-                      Mengajar privat matematika SD, SMP, dan SMA.
+                    <p className="mt-1.5 text-[11px] leading-snug text-[#5B6B86]">
+                      Mengajar matematika SD–SMA secara privat dan di berbagai
+                      lembaga bimbingan belajar
                     </p>
-                  </li>
-                  <li className="py-3">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                      <p className="text-[13px] font-bold text-[#0B1B33]">
-                        Tentor Bimbingan Belajar di Berbagai Lembaga
-                      </p>
-                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">Jun 2023 – Nov 2025</p>
-                    </div>
-                    <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
-                    <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
-                      Mengajar matematika SD–SMA di Nexus, Tiger, Amanah,
-                      Kindy, dan 123edu.
-                    </p>
-                  </li>
-                  <li className="py-3">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                      <p className="text-[13px] font-bold text-[#0B1B33]">
-                        Magang — SMP Negeri 1 Sleman
-                      </p>
-                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">Juli – Sep 2024</p>
-                    </div>
-                    <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
-                    <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
-                      Menyusun perangkat ajar, mengajar, dan menilai
-                      matematika kelas 7.
-                    </p>
-                  </li>
-                </ol>
-              </div>
-
-              {/* PENGALAMAN ORGANISASI & KEPEMIMPINAN */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F3E8FF] text-[#7C3AED]"><Users className="h-3.5 w-3.5" /></span>
-                  Organisasi &amp; Kepemimpinan
-                </h3>
-                <ol className="mt-2 divide-y divide-[#EDF2F8] text-[11px] leading-snug">
-                  {[
-                    { title: "Ikatan Mahasiswa Bantul — Kepala Bidang Pendidikan", dates: "Okt 2024 – Jan 2026" },
-                    { title: "Ikatan Mahasiswa Muhammadiyah — Sekretaris Bidang Riset & Pengembangan Keilmuan", dates: "Nov 2023 – Jan 2025" },
-                    { title: "MIPA English Club — Moderator Leader", dates: "Apr – Des 2024" },
-                    { title: "Haska JMF FMIPA UNY — Staf Ahli Bidang Pelayanan Umat", dates: "Feb – Des 2023" },
-                    { title: "PPK Ormawa Haska — Wakil Ketua", dates: "Jul – Des 2023" },
-                    { title: "PKKMB FMIPA UNY — Staf Acara", dates: "Jul – Agu 2023" },
-                  ].map((o) => (
-                    <li key={o.title} className="py-2">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                        <p className="font-semibold text-[#0B1B33]">{o.title}</p>
-                        <p className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">{o.dates}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+                  </div>
+                </div>
               </div>
             </div>
 
             {/* --- Sidebar terang --- */}
-            <div className="space-y-6 border-t border-[#EDF2F8] bg-[#F8FBFF] p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
-              {/* PENGHARGAAN */}
+            <div className="space-y-10 border-t border-[#EDF2F8] bg-[#F8FBFF] p-6 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0">
+              {/* SOROTAN AKADEMIK */}
               <div>
                 <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FEF3C7] text-[#B45309]"><Trophy className="h-3.5 w-3.5" /></span>
-                  Penghargaan &amp; Pendanaan
+                  Sorotan Akademik
                 </h3>
-                <ol className="mt-2 space-y-2.5 text-[11px] leading-snug">
+                <ul className="mt-4 space-y-3 text-[11px] leading-snug">
                   {[
-                    { t: "Pemakalah Terbaik — Seminar Nasional Universitas Papua", d: "Juni 2025" },
-                    { t: "Awardee Beasiswa Bank Indonesia", d: "Feb 2024 – Mar 2025" },
-                    { t: "Pendanaan PKM — Rp9 juta (Belmawa)", d: "Apr – Agu 2024" },
-                    { t: "Pendanaan PPK Ormawa — Rp38,5 juta (Belmawa)", d: "Jul – Des 2023" },
-                  ].map((a) => (
-                    <li key={a.t} className="rounded-xl border border-[#E3ECF5] bg-white p-3">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                        <p className="font-bold text-[#0B1B33]">{a.t}</p>
-                        <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-[#1D4ED8]">{a.d}</p>
-                      </div>
+                    { Icon: Trophy, bg: "#FEF3C7", ink: "#B45309", t: "Pemakalah Terbaik — Seminar Nasional Universitas Papua", d: "Juni 2025" },
+                    { Icon: BookOpen, bg: "#DBEAFE", ink: "#1D4ED8", t: "International Seminar of Innovation in Mathematics and Mathematics Education", d: "Nov 2022" },
+                    { Icon: GraduationCap, bg: "#DCFCE7", ink: "#047857", t: "Awardee Beasiswa Bank Indonesia", d: "Feb 2024 – Mar 2025" },
+                  ].map((s) => (
+                    <li key={s.t} className="flex items-start gap-3 rounded-2xl border border-[#E3ECF5] bg-white p-4">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: s.bg, color: s.ink }}>
+                        <s.Icon className="h-4 w-4" strokeWidth={1.8} />
+                      </span>
+                      <span>
+                        <span className="block font-semibold text-[#0B1B33]">{s.t}</span>
+                        <span className="mt-1 block font-mono text-[8px] font-bold uppercase tracking-widest text-[#5B6B86]">{s.d}</span>
+                      </span>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
 
-              {/* KEGIATAN ILMIAH & PUBLIKASI */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DBEAFE] text-[#1D4ED8]"><FlaskConical className="h-3.5 w-3.5" /></span>
-                  Kegiatan Ilmiah &amp; Publikasi
-                </h3>
-                <ol className="mt-2 space-y-2 text-[11px] leading-snug">
-                  {[
-                    { t: "Semnas Pendidikan Matematika Universitas Papua", d: "Juni 2025" },
-                    { t: "Lomba & Seminar Matematika UNY", d: "Jan 2024" },
-                    { t: "Poster Produk KiLoev Sunscreen Body Lotion", d: "Juli 2024" },
-                    { t: "International Seminar of Innovation in Mathematics and Mathematics Education", d: "Nov 2022" },
-                  ].map((s2) => (
-                    <li key={s2.t} className="rounded-xl border border-[#E3ECF5] bg-white p-3">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                        <p className="font-bold text-[#0B1B33]">{s2.t}</p>
-                        <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-[#1D4ED8]">{s2.d}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              {/* SERTIFIKASI & PELATIHAN */}
+              {/* SERTIFIKASI */}
               <div>
                 <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#CFFAFE] text-[#0E7490]"><BadgeCheck className="h-3.5 w-3.5" /></span>
-                  Sertifikasi &amp; Pelatihan
+                  Sertifikasi
                 </h3>
-                <ul className="mt-2 space-y-1.5 text-[11px] leading-snug text-[#3B4A63]">
+                <ul className="mt-4 space-y-2.5 text-[11px] leading-snug">
                   {[
-                    { t: "TOEFL ITP (Skor 540)", d: "Nov 2025" },
+                    { t: "TOEFL ITP — Skor 540", d: "Nov 2025" },
                     { t: "Pelatihan Kepenulisan", d: "Agu 2025" },
-                    { t: "Pelatihan Public Relation", d: "Jan 2025" },
-                    { t: "Pelatihan Digital Marketing", d: "Des 2024" },
-                    { t: "Guru Tahsin Metode UMMI", d: "Jan 2024" },
                   ].map((c) => (
-                    <li key={c.t} className="flex items-baseline justify-between gap-3 rounded-lg border border-[#E3ECF5] bg-white px-3 py-2">
-                      <span>{c.t}</span>
+                    <li key={c.t} className="flex items-baseline justify-between gap-3 rounded-xl border border-[#E3ECF5] bg-white px-4 py-3">
+                      <span className="font-semibold text-[#0B1B33]">{c.t}</span>
                       <span className="shrink-0 font-mono text-[8px] font-bold uppercase tracking-widest text-[#5B6B86]">{c.d}</span>
                     </li>
                   ))}
@@ -618,11 +535,11 @@ export default function ProfilPengembangPage() {
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DCFCE7] text-[#047857]"><Languages className="h-3.5 w-3.5" /></span>
                   Bahasa
                 </h3>
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 text-[10px] font-semibold text-[#047857]">
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2 text-[10px] font-semibold text-[#047857]">
                     Indonesia
                   </li>
-                  <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 text-[10px] font-semibold text-[#047857]">
+                  <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2 text-[10px] font-semibold text-[#047857]">
                     Inggris
                   </li>
                 </ul>
@@ -634,22 +551,13 @@ export default function ProfilPengembangPage() {
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F3E8FF] text-[#7C3AED]"><ListChecks className="h-3.5 w-3.5" /></span>
                   Keterampilan
                 </h3>
-                <div className="mt-2 space-y-2">
-                  <div className="rounded-xl border border-[#E3ECF5] bg-white p-3">
-                    <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#5B6B86]">Interpersonal</p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-[#3B4A63]">
-                      Kepemimpinan · Komunikasi · Kolaborasi · Manajemen waktu ·
-                      Public speaking
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[#E3ECF5] bg-white p-3">
-                    <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#5B6B86]">Teknis</p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-[#3B4A63]">
-                      Microsoft Office · SPSS · Euler Math Toolbox · Octave ·
-                      Visual Studio Code
-                    </p>
-                  </div>
-                </div>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {["Visual Studio Code", "Microsoft Office", "SPSS", "Euler Math Toolbox", "Octave"].map((skill) => (
+                    <li key={skill} className="rounded-full border border-[#E3ECF5] bg-white px-4 py-2 text-[10px] font-semibold text-[#3B4A63]">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
