@@ -12,6 +12,11 @@ import {
   FlaskConical,
   Layers,
   Wind,
+  BookOpen,
+  ClipboardCheck,
+  Trophy,
+  MessageSquare,
+  LayoutDashboard,
   Triangle,
   Github,
   Globe,
@@ -46,40 +51,52 @@ const TECH_STACK = [
 
 const FEATURES = [
   {
-    num: "01",
     title: "Lab Eksplorasi Aljabar",
     body: "Jelajahi konsep PLSV dan PtLSV melalui timbangan interaktif, operasi aljabar, dan garis bilangan. Temukan bagaimana hubungan kedua ruas tetap terjaga.",
     note: "Mencakup Lab Persamaan dan Lab Pertidaksamaan",
+    Icon: Scale,
+    bg: "#FEF3C7",
+    ink: "#B45309",
   },
   {
-    num: "02",
     title: "LKPD Digital (3 LKS)",
     body: "Ikuti kegiatan belajar berbasis inkuiri melalui tiga LKS dengan scaffolding tiga level, mulai dari pemahaman konkret hingga bentuk simbolik.",
     note: null,
+    Icon: BookOpen,
+    bg: "#DCFCE7",
+    ink: "#047857",
   },
   {
-    num: "03",
     title: "Evaluasi dan Diagnostik",
     body: "Uji pemahaman melalui empat soal uraian terbuka dan sepuluh soal diagnostik dua tingkat (two-tier) pada materi PLSV dan PtLSV.",
     note: null,
+    Icon: ClipboardCheck,
+    bg: "#DBEAFE",
+    ink: "#1D4ED8",
   },
   {
-    num: "04",
     title: "Kuis dan Papan Peringkat",
     body: "Asah pemahaman melalui kuis dengan papan peringkat 10 besar atau berlatih secara santai tanpa batasan waktu.",
     note: null,
+    Icon: Trophy,
+    bg: "#F3E8FF",
+    ink: "#7C3AED",
   },
   {
-    num: "05",
     title: "Ruang Diskusi Kelas",
     body: "Bertukar ide dan membahas materi melalui empat kanal diskusi secara real-time, dengan verifikasi pemahaman konsep oleh guru.",
     note: null,
+    Icon: MessageSquare,
+    bg: "#CFFAFE",
+    ink: "#0E7490",
   },
   {
-    num: "06",
     title: "Panel Analitik Guru",
     body: "Pantau perkembangan belajar siswa melalui peta miskonsepsi kelas, ketuntasan belajar, dan penggunaan scaffolding.",
     note: null,
+    Icon: LayoutDashboard,
+    bg: "#FFE4E6",
+    ink: "#BE123D",
   },
 ] as const;
 
@@ -300,21 +317,18 @@ export default function ProfilPengembangPage() {
             <h3 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-[#0B1B33]">
               6 Fitur untuk Pengalaman Belajar yang Lebih Menarik
             </h3>
-            <p className="mt-1 text-[13px] text-[#5B6B86]">
-              Berbagai fitur interaktif untuk membantu siswa memahami konsep
-              PLSV dan PtLSV.
-            </p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {FEATURES.map((f) => (
                 <article
-                  key={f.num}
+                  key={f.title}
                   className="flex gap-4 rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5"
                 >
                   <span
                     aria-hidden="true"
-                    className="font-display text-2xl font-extrabold leading-none text-[#C7D9EE]"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+                    style={{ backgroundColor: f.bg, color: f.ink }}
                   >
-                    {f.num}
+                    <f.Icon className="h-6 w-6" strokeWidth={1.7} />
                   </span>
                   <span>
                     <h4 className="font-display text-sm font-bold text-[#0B1B33]">
