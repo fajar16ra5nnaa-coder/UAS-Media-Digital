@@ -64,30 +64,8 @@ export function PtlsvLab({ mode, completedIds, onMarkCompleted }: PtlsvLabProps)
     setCustomEq({ leftX: lx, leftC: lc, rightX: rx, rightC: rc });
   }
 
-  const progress = Math.round(
-    (completedIds.length / PTLSV_MISSIONS.length) * 100
-  );
-
   return (
     <div>
-      {/* Progress */}
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        <div
-          className="flex items-center gap-2"
-          aria-label={`${completedIds.length} dari ${PTLSV_MISSIONS.length} misi selesai`}
-        >
-          <div className="h-2 w-40 overflow-hidden rounded-full bg-[var(--border)]">
-            <div
-              className="h-full rounded-full bg-[var(--emerald)] transition-all duration-500"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--ink-subtle)]">
-            {progress}%
-          </span>
-        </div>
-      </div>
-
       {mode === "missions" ? (
         <>
           {/* Pilih misi */}

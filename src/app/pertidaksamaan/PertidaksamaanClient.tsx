@@ -9,6 +9,7 @@ import {
   PencilRuler,
 } from "lucide-react";
 import { PtlsvLab } from "@/components/ptlsv/PtlsvLab";
+import { PTLSV_MISSIONS } from "@/lib/content/ptlsv-missions";
 import { NumberLineDirect } from "@/components/ptlsv/NumberLineDirect";
 import { NumberLineQuiz } from "@/components/ptlsv/NumberLineQuiz";
 
@@ -98,14 +99,26 @@ export function PertidaksamaanClient() {
 
       {/* ============ LAB TIMBANGAN PtLSV ============ */}
       <section aria-labelledby="lab-ptlsv" className="mt-8">
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p
-              id="lab-ptlsv"
-              className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]"
-            >
-              <EqualNot className="h-4 w-4" /> Bagian 1 Timbangan PtLSV
-            </p>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p
+            id="lab-ptlsv"
+            className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]"
+          >
+            <EqualNot className="h-4 w-4" /> Bagian 1 Timbangan PtLSV
+          </p>
+          <div
+            className="flex items-center gap-2"
+            aria-label={`${completedIds.length} dari ${PTLSV_MISSIONS.length} misi selesai`}
+          >
+            <div className="h-2 w-40 overflow-hidden rounded-full bg-[var(--border)]">
+              <div
+                className="h-full rounded-full bg-[var(--emerald)] transition-all duration-500"
+                style={{ width: `${Math.round((completedIds.length / PTLSV_MISSIONS.length) * 100)}%` }}
+              />
+            </div>
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--ink-subtle)]">
+              {Math.round((completedIds.length / PTLSV_MISSIONS.length) * 100)}%
+            </span>
           </div>
         </div>
         <PtlsvLab mode={mode} completedIds={completedIds} onMarkCompleted={markCompleted} />
