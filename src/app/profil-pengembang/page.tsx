@@ -37,16 +37,16 @@ export const metadata: Metadata = {
 };
 
 const TECH_STACK = [
-  { name: "Next.js 15 + React", role: "App Router · Server Components", Icon: Layers, bg: "#E8EEF5", ink: "#0B1B33" },
-  { name: "TypeScript", role: "Type-safety strict", Icon: FileCode2, bg: "#DBEAFE", ink: "#1D4ED8" },
-  { name: "Tailwind CSS", role: "Utility-first design system", Icon: Wind, bg: "#CFFAFE", ink: "#0E7490" },
-  { name: "Supabase", role: "Auth · Postgres · RLS · Realtime", Icon: Database, bg: "#DCFCE7", ink: "#047857" },
-  { name: "Vitest", role: "48 tes otomatis hijau", Icon: FlaskConical, bg: "#F3E8FF", ink: "#7C3AED" },
-  { name: "Figma", role: "Wireframe & desain UI", Icon: Figma, bg: "#FFE4E6", ink: "#BE123D" },
-  { name: "VS Code", role: "Editor utama pengembangan", Icon: Code2, bg: "#E0F2FE", ink: "#0369A1" },
-  { name: "GitHub", role: "Version control repositori", Icon: Github, bg: "#E8EEF5", ink: "#0B1B33" },
-  { name: "Vercel", role: "Hosting produksi", Icon: Triangle, bg: "#E8EEF5", ink: "#0B1B33" },
-  { name: "Netlify", role: "Mirror aman untuk jaringan kampus", Icon: Globe, bg: "#CCFBF1", ink: "#0F766E" },
+  { name: "Next.js 15 + React", Icon: Layers, bg: "#E8EEF5", ink: "#0B1B33" },
+  { name: "TypeScript", Icon: FileCode2, bg: "#DBEAFE", ink: "#1D4ED8" },
+  { name: "Tailwind CSS", Icon: Wind, bg: "#CFFAFE", ink: "#0E7490" },
+  { name: "Supabase", Icon: Database, bg: "#DCFCE7", ink: "#047857" },
+  { name: "Vitest", Icon: FlaskConical, bg: "#F3E8FF", ink: "#7C3AED" },
+  { name: "Figma", Icon: Figma, bg: "#FFE4E6", ink: "#BE123D" },
+  { name: "VS Code", Icon: Code2, bg: "#E0F2FE", ink: "#0369A1" },
+  { name: "GitHub", Icon: Github, bg: "#E8EEF5", ink: "#0B1B33" },
+  { name: "Vercel", Icon: Triangle, bg: "#E8EEF5", ink: "#0B1B33" },
+  { name: "Netlify", Icon: Globe, bg: "#CCFBF1", ink: "#0F766E" },
 ] as const;
 
 const FEATURES = [
@@ -287,7 +287,7 @@ export default function ProfilPengembangPage() {
               Dibangun Dengan
             </p>
             <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {TECH_STACK.map(({ name, role, Icon, bg, ink }) => (
+              {TECH_STACK.map(({ name, Icon, bg, ink }) => (
                 <li
                   key={name}
                   className="flex h-full flex-col items-center rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] px-3 py-4 text-center transition hover:-translate-y-0.5 hover:border-[#9CC8F5]"
@@ -300,9 +300,6 @@ export default function ProfilPengembangPage() {
                   </span>
                   <span className="mt-2.5 font-display text-[11px] font-bold leading-tight text-[#0B1B33]">
                     {name}
-                  </span>
-                  <span className="mt-1 text-[9px] leading-snug text-[#5B6B86]">
-                    {role}
                   </span>
                 </li>
               ))}
