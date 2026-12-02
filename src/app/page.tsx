@@ -18,7 +18,7 @@ const MODULES = [
   {
     code: "01",
     href: "/sandbox",
-    title: "Lab Timbangan Aljabar",
+    title: "Lab Persamaan (PLSV)",
     tag: "Visual-Simbolik",
     icon: Scale,
     description:

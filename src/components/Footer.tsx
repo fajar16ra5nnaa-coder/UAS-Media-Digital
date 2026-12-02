@@ -22,7 +22,7 @@ export function Footer() {
             <ul className="mt-2 space-y-1.5 text-xs text-[var(--ink-muted)]">
               <li>
                 <Link href="/sandbox" className="hover:text-[var(--cobalt)]">
-                  Lab Timbangan Aljabar
+                  Lab Persamaan (PLSV)
                 </Link>
               </li>
               <li>

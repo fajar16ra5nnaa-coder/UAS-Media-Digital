@@ -250,7 +250,7 @@ export default function MasukPage() {
 
           <div className="mt-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3 text-xs text-[var(--ink-muted)]">
             <span className="font-semibold text-[var(--ink)]">Catatan:</span>{" "}
-            Lab Timbangan Aljabar (<Link href="/sandbox" className="text-[var(--cobalt)] underline">/sandbox</Link>) juga dapat dieksplorasi secara bebas tanpa login terlebih dahulu.
+            Lab Persamaan (PLSV) (<Link href="/sandbox" className="text-[var(--cobalt)] underline">/sandbox</Link>) juga dapat dieksplorasi secara bebas tanpa login terlebih dahulu.
           </div>
         </aside>
       </div>
