@@ -96,37 +96,6 @@ export function PertidaksamaanClient() {
         </div>
       </div>
 
-      {/* Aturan ringkas */}
-      <div className="mt-5 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--emerald)]">
-            Aturan 1
-          </p>
-          <p className="mt-1 text-xs leading-snug text-[var(--ink)]">
-            Kedua ruas <strong>ditambah/dikurangi</strong> bilangan apa pun → tanda{" "}
-            <strong>tetap</strong>.
-          </p>
-        </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--emerald)]">
-            Aturan 2
-          </p>
-          <p className="mt-1 text-xs leading-snug text-[var(--ink)]">
-            Kedua ruas <strong>dikali/dibagi bilangan positif</strong> → tanda{" "}
-            <strong>tetap</strong>.
-          </p>
-        </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--emerald)]">
-            Aturan 3
-          </p>
-          <p className="mt-1 text-xs leading-snug text-[var(--ink)]">
-            Kedua ruas <strong>dikali/dibagi bilangan negatif</strong> → tanda{" "}
-            <strong>BERBALIK</strong> (&lt;↔&gt;, ≤↔≥).
-          </p>
-        </div>
-      </div>
-
       {/* ============ LAB TIMBANGAN PtLSV ============ */}
       <section aria-labelledby="lab-ptlsv" className="mt-8">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
