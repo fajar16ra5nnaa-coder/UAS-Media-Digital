@@ -391,20 +391,6 @@ export default function ProfilPengembangPage() {
           <div className="grid lg:grid-cols-12">
             {/* --- Kolom utama --- */}
             <div className="space-y-10 p-6 sm:p-10 lg:col-span-7">
-              {/* PROFIL */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DBEAFE]"><Sparkles className="h-3.5 w-3.5" /></span>
-                  Profil
-                </h3>
-                <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-[#3B4A63]">
-                  Lulusan Sarjana Pendidikan Matematika Universitas Negeri
-                  Yogyakarta dengan IPK 3,84 dan predikat lulusan terbaik
-                  program studi. Saat ini sedang menempuh Magister Pendidikan
-                  Matematika UNY dengan NIM 26031140124.
-                </p>
-              </div>
-
               {/* PENDIDIKAN */}
               <div>
                 <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
@@ -438,6 +424,9 @@ export default function ProfilPengembangPage() {
                         </p>
                         <p className="mt-0.5 text-[11px] font-medium text-[#5B6B86]">
                           Universitas Negeri Yogyakarta (UNY)
+                        </p>
+                        <p className="mt-2 font-mono text-[9px] font-semibold uppercase tracking-widest text-[#3B4A63]">
+                          NIM 26031140124
                         </p>
                       </div>
                       <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">
