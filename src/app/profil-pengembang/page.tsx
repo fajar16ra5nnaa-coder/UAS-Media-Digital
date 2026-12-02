@@ -401,11 +401,8 @@ export default function ProfilPengembangPage() {
                 <p className="mt-2 text-[13px] leading-relaxed text-[#3B4A63]">
                   Lulusan Sarjana Pendidikan Matematika Universitas Negeri
                   Yogyakarta dengan IPK 3,84 dan predikat lulusan terbaik
-                  program studi. Berpengalaman dalam penelitian dan pengembangan
-                  pembelajaran matematika, publikasi ilmiah, kepemimpinan
-                  organisasi, dan pengabdian masyarakat — dengan komitmen untuk
-                  berkontribusi pada peningkatan kualitas pendidikan di
-                  Indonesia.
+                  program studi. Saat ini sedang menempuh Magister Pendidikan
+                  Matematika UNY (tahun masuk 2026).
                 </p>
               </div>
 
@@ -415,7 +412,8 @@ export default function ProfilPengembangPage() {
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DCFCE7] text-[#047857]"><GraduationCap className="h-4 w-4" /></span>
                   Pendidikan
                 </h3>
-                <div className="mt-2 rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-4">
+                <div className="mt-2 space-y-3">
+                <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <div>
                       <p className="text-[13px] font-bold text-[#0B1B33]">
@@ -432,13 +430,26 @@ export default function ProfilPengembangPage() {
                       <p className="font-mono text-[10px] font-bold text-[#0B1B33]">IPK 3.84 / 4.00</p>
                     </div>
                   </div>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-[11px] leading-snug text-[#3B4A63]">
-                    <li>
-                      Lulusan terbaik program studi Pendidikan Matematika FMIPA
-                      UNY pada wisuda periode Mei 2025.
-                    </li>
-                    <li>Mahasiswa berprestasi di bidang penalaran tahun 2025.</li>
-                  </ul>
+                  <p className="mt-2 text-[11px] leading-snug text-[#3B4A63]">
+                    Lulusan terbaik program studi (wisuda Mei 2025) ·
+                    mahasiswa berprestasi bidang penalaran 2025.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <div>
+                      <p className="text-[13px] font-bold text-[#0B1B33]">
+                        Magister Pendidikan Matematika
+                      </p>
+                      <p className="text-[11px] font-medium text-[#5B6B86]">
+                        Universitas Negeri Yogyakarta (UNY), Yogyakarta
+                      </p>
+                    </div>
+                    <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">
+                      2026 – Sekarang
+                    </p>
+                  </div>
+                </div>
                 </div>
               </div>
 
@@ -457,13 +468,11 @@ export default function ProfilPengembangPage() {
                       <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">2026</p>
                     </div>
                     <p className="text-[11px] font-medium text-[#5B6B86]">
-                      Project Teknologi Digital Pembelajaran Matematika (TDPM) · Yogyakarta
+                      Yogyakarta
                     </p>
                     <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
-                      Merancang dan membangun media pembelajaran PLSV &amp;
-                      PtLSV: Lab Timbangan, Lab Pertidaksamaan, LKPD inkuiri,
-                      evaluasi diagnostik, kuis, dan ruang diskusi — NIM
-                      26031140124.
+                      Project untuk mata kuliah Teknologi Digital
+                      Pembelajaran Matematika (TDPM) · NIM 26031140124.
                     </p>
                   </li>
                   <li className="py-3">
@@ -475,8 +484,7 @@ export default function ProfilPengembangPage() {
                     </div>
                     <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
                     <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
-                      Mengajar privat matematika siswa pada jenjang SD, SMP, dan
-                      SMA.
+                      Mengajar privat matematika SD, SMP, dan SMA.
                     </p>
                   </li>
                   <li className="py-3">
@@ -488,9 +496,8 @@ export default function ProfilPengembangPage() {
                     </div>
                     <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
                     <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
-                      Mengajar matematika SD–SMA secara klasikal maupun privat
-                      di Nexus Education, Tiger University, Amanah, Kindy
-                      Eduka, dan 123edu.
+                      Mengajar matematika SD–SMA di Nexus, Tiger, Amanah,
+                      Kindy, dan 123edu.
                     </p>
                   </li>
                   <li className="py-3">
@@ -502,8 +509,8 @@ export default function ProfilPengembangPage() {
                     </div>
                     <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
                     <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
-                      Menyusun perangkat pembelajaran, mengajar, dan melakukan
-                      penilaian matematika pada siswa kelas 7.
+                      Menyusun perangkat ajar, mengajar, dan menilai
+                      matematika kelas 7.
                     </p>
                   </li>
                 </ol>
@@ -517,49 +524,18 @@ export default function ProfilPengembangPage() {
                 </h3>
                 <ol className="mt-2 divide-y divide-[#EDF2F8] text-[11px] leading-snug">
                   {[
-                    {
-                      title: "Ikatan Mahasiswa Bantul — Kepala Bidang Pendidikan",
-                      org: "Yogyakarta",
-                      dates: "Okt 2024 – Jan 2026",
-                      line: "Memimpin 4 program kerja pendidikan, literasi, dan pengabdian masyarakat di Kabupaten Bantul.",
-                    },
-                    {
-                      title: "Ikatan Mahasiswa Muhammadiyah — Sekretaris Bidang Riset & Pengembangan Keilmuan",
-                      org: "Yogyakarta",
-                      dates: "Nov 2023 – Jan 2025",
-                      line: "Penanggung jawab administrasi bidang; melaksanakan 5 proker riset & pengembangan.",
-                    },
-                    {
-                      title: "MIPA English Club — Moderator Leader",
-                      org: "FMIPA UNY, Yogyakarta",
-                      dates: "Apr – Des 2024",
-                      line: "Memimpin divisi moderator program peningkatan kemampuan berbicara Bahasa Inggris mahasiswa FMIPA.",
-                    },
-                    {
-                      title: "Haska JMF FMIPA UNY — Staf Ahli Bidang Pelayanan Umat",
-                      org: "Yogyakarta",
-                      dates: "Feb – Des 2023",
-                      line: "Melaksanakan 11 proker bidang syiar, advokasi, dan sosial.",
-                    },
-                    {
-                      title: "PPK Ormawa Haska — Wakil Ketua",
-                      org: "Yogyakarta",
-                      dates: "Jul – Des 2023",
-                      line: "Mengkoordinir 5 kelas pintar di Desa Giring; memastikan administrasi & kepengurusan berjalan serta menjalin kerja sama dengan dinas.",
-                    },
-                    {
-                      title: "PKKMB FMIPA UNY — Staf Acara",
-                      org: "Yogyakarta",
-                      dates: "Jul – Agu 2023",
-                      line: "Penanggung jawab acara hari ke-2 untuk 973 mahasiswa baru FMIPA UNY 2023.",
-                    },
+                    { title: "Ikatan Mahasiswa Bantul — Kepala Bidang Pendidikan", dates: "Okt 2024 – Jan 2026" },
+                    { title: "Ikatan Mahasiswa Muhammadiyah — Sekretaris Bidang Riset & Pengembangan Keilmuan", dates: "Nov 2023 – Jan 2025" },
+                    { title: "MIPA English Club — Moderator Leader", dates: "Apr – Des 2024" },
+                    { title: "Haska JMF FMIPA UNY — Staf Ahli Bidang Pelayanan Umat", dates: "Feb – Des 2023" },
+                    { title: "PPK Ormawa Haska — Wakil Ketua", dates: "Jul – Des 2023" },
+                    { title: "PKKMB FMIPA UNY — Staf Acara", dates: "Jul – Agu 2023" },
                   ].map((o) => (
-                    <li key={o.title} className="py-2.5">
+                    <li key={o.title} className="py-2">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                        <p className="font-bold text-[#0B1B33]">{o.title}</p>
+                        <p className="font-semibold text-[#0B1B33]">{o.title}</p>
                         <p className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">{o.dates}</p>
                       </div>
-                      <p className="mt-0.5 text-[#3B4A63]">{o.line}</p>
                     </li>
                   ))}
                 </ol>
@@ -576,17 +552,16 @@ export default function ProfilPengembangPage() {
                 </h3>
                 <ol className="mt-2 space-y-2.5 text-[11px] leading-snug">
                   {[
-                    { t: "Pemakalah Terbaik — Seminar Nasional Universitas Papua", d: "Juni 2025", l: "Pengembangan prototipe media pembelajaran digital sebagai respons fenomena short attention span." },
-                    { t: "Awardee Beasiswa Bank Indonesia", d: "Feb 2024 – Mar 2025", l: "Bantuan dana pendidikan dan peningkatan keterampilan dari Bank Indonesia." },
-                    { t: "Pendanaan Program Kreativitas Mahasiswa", d: "Apr – Agu 2024", l: "Rp9 juta (Belmawa) untuk produk sunscreen body lotion dari ekstrak kitosan dan Aloe vera." },
-                    { t: "Pendanaan Program Penguatan Kapasitas Organisasi Mahasiswa", d: "Jul – Des 2023", l: "Rp38,5 juta (Belmawa) untuk pengembangan rumah pintar di Desa Giring, Gunungkidul." },
+                    { t: "Pemakalah Terbaik — Seminar Nasional Universitas Papua", d: "Juni 2025" },
+                    { t: "Awardee Beasiswa Bank Indonesia", d: "Feb 2024 – Mar 2025" },
+                    { t: "Pendanaan PKM — Rp9 juta (Belmawa)", d: "Apr – Agu 2024" },
+                    { t: "Pendanaan PPK Ormawa — Rp38,5 juta (Belmawa)", d: "Jul – Des 2023" },
                   ].map((a) => (
                     <li key={a.t} className="rounded-xl border border-[#E3ECF5] bg-white p-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                         <p className="font-bold text-[#0B1B33]">{a.t}</p>
                         <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-[#1D4ED8]">{a.d}</p>
                       </div>
-                      <p className="mt-1 text-[#3B4A63]">{a.l}</p>
                     </li>
                   ))}
                 </ol>
@@ -600,17 +575,16 @@ export default function ProfilPengembangPage() {
                 </h3>
                 <ol className="mt-2 space-y-2 text-[11px] leading-snug">
                   {[
-                    { t: "Semnas Pendidikan Matematika Universitas Papua", d: "Juni 2025", l: "Paper: prototipe media pembelajaran digital sebagai respons short attention span." },
-                    { t: "Lomba & Seminar Matematika Universitas Negeri Yogyakarta", d: "Jan 2024", l: "Paper: faktor sosial ekonomi yang berpengaruh terhadap skor PISA bidang Matematika." },
-                    { t: "Poster Produk KiLoev Sunscreen Body Lotion (Kitosan & Aloe vera)", d: "Juli 2024", l: "Poster komposisi dan langkah pembuatan produk tabir surya alami." },
-                    { t: "International Seminar of Innovation in Mathematics and Mathematics Education", d: "Nov 2022", l: "Paper: sikap positif untuk mengurangi fobia matematika." },
+                    { t: "Semnas Pendidikan Matematika Universitas Papua", d: "Juni 2025" },
+                    { t: "Lomba & Seminar Matematika UNY", d: "Jan 2024" },
+                    { t: "Poster Produk KiLoev Sunscreen Body Lotion", d: "Juli 2024" },
+                    { t: "International Seminar of Innovation in Mathematics and Mathematics Education", d: "Nov 2022" },
                   ].map((s2) => (
                     <li key={s2.t} className="rounded-xl border border-[#E3ECF5] bg-white p-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                         <p className="font-bold text-[#0B1B33]">{s2.t}</p>
                         <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-[#1D4ED8]">{s2.d}</p>
                       </div>
-                      <p className="mt-1 text-[#3B4A63]">{s2.l}</p>
                     </li>
                   ))}
                 </ol>
