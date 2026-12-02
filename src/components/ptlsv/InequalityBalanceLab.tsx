@@ -473,14 +473,6 @@ export function InequalityBalanceLab({
               </div>
             </div>
 
-            <p className="mt-2 rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-[11px] leading-relaxed text-[var(--ink-muted)]">
-              Pada pertidaksamaan, timbangan <strong>tidak pernah setimbang sempurna</strong> —
-              perpindahan sisi yang “lebih berat” lebih turun. Operasi yang memperlakukan
-              kedua sisi sama (tambah/kurang apa pun, kali/bagi <strong>positif</strong>)
-              tidak mengubah arah kemiringan. Hanya kali/bagi <strong>negatif</strong> yang
-              membalik arah kemiringan (pantulan terhadap 0).
-            </p>
-
             {/* Live Feedback Bar */}
             {feedback && (
               <div
@@ -597,10 +589,6 @@ export function InequalityBalanceLab({
               </button>
             </form>
 
-            <p className="mt-2 text-[10px] leading-snug text-[var(--ink-subtle)]">
-              Coba kalikan atau bagi dengan bilangan <strong>negatif</strong> dan lihat
-              tandanya berbalik secara otomatis — sesuai kaidah matematika asli.
-            </p>
           </div>
         </div>
 
