@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { ArrowRight, CheckCircle2, EqualNot, RotateCcw, Scale } from "lucide-react";
 import {
   applyBothSides,
   checkSolved,
@@ -17,6 +17,7 @@ const INITIAL = createEquation(2, 3, 0, 11);
 
 export function MiniBalanceDemo() {
   const [state, setState] = useState<EquationState>(INITIAL);
+  const [labMenuOpen, setLabMenuOpen] = useState(false);
   const [lastNote, setLastNote] = useState<string>(
     "Klik salah satu operasi setara di bawah untuk melihat bagaimana kedua ruas berubah bersama."
   );
@@ -175,7 +176,7 @@ export function MiniBalanceDemo() {
       {/* Equivalence Trace */}
       <div className="mt-3 rounded-lg bg-[var(--surface-muted)] px-3 py-2.5">
         <div className="font-mono text-[11px] font-semibold text-[var(--ink-subtle)]">
-          Jejak Persamaan Setara:
+          Jejak Penyelesaian:
         </div>
         <div className="mt-1 font-mono text-xs font-semibold text-[var(--cobalt)]">
           {state.history.map((h) => h.expression).join("  ↔  ")}
@@ -183,13 +184,49 @@ export function MiniBalanceDemo() {
         <p className="mt-1 text-xs text-[var(--ink-muted)]">{lastNote}</p>
       </div>
 
-      <Link
-        href="/sandbox"
+      <button
+        type="button"
+        aria-expanded={labMenuOpen}
+        aria-controls="pilih-lab"
+        onClick={() => setLabMenuOpen((v) => !v)}
         className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--ink)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--cobalt)]"
       >
         Buka Lab Timbangan Lengkap (10 Misi &amp; Mode Bebas)
-        <ArrowRight className="h-4 w-4" />
-      </Link>
+        <ArrowRight
+          className={`h-4 w-4 transition-transform duration-200 ${
+            labMenuOpen ? "rotate-90" : ""
+          }`}
+        />
+      </button>
+
+      {labMenuOpen && (
+        <div id="pilih-lab" className="mt-2 grid grid-cols-2 gap-2">
+          <Link
+            href="/sandbox"
+            className="group flex flex-col items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-center transition hover:border-[var(--cobalt)] hover:bg-[var(--surface-muted)]"
+          >
+            <Scale className="h-5 w-5 text-[var(--cobalt)]" strokeWidth={1.8} />
+            <span className="text-sm font-bold text-[var(--ink)] group-hover:text-[var(--cobalt)]">
+              Lab PLSV
+            </span>
+            <span className="text-[10px] leading-tight text-[var(--ink-muted)]">
+              Persamaan Linear Satu Variabel
+            </span>
+          </Link>
+          <Link
+            href="/pertidaksamaan"
+            className="group flex flex-col items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-center transition hover:border-[var(--cobalt)] hover:bg-[var(--surface-muted)]"
+          >
+            <EqualNot className="h-5 w-5 text-[var(--cobalt)]" strokeWidth={1.8} />
+            <span className="text-sm font-bold text-[var(--ink)] group-hover:text-[var(--cobalt)]">
+              Lab PtLSV
+            </span>
+            <span className="text-[10px] leading-tight text-[var(--ink-muted)]">
+              Pertidaksamaan Linear Satu Variabel
+            </span>
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
