@@ -100,19 +100,11 @@ export function PertidaksamaanClient() {
       <section aria-labelledby="lab-ptlsv" className="mt-8">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-              <EqualNot className="h-4 w-4" /> Bagian 1
-            </p>
-            <h2
+            <p
               id="lab-ptlsv"
-              className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)]"
+              className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]"
             >
-              Lab Timbangan PtLSV
-            </h2>
-            <p className="mt-0.5 max-w-xl text-xs text-[var(--ink-muted)]">
-              Selesaikan 8 misi (atau rancang pertidaksamaanmu sendiri). Semua
-              operasi tersedia — termasuk kali/bagi negatif, dan tandanya akan
-              berbalik otomatis sesuai kaidah matematika.
+              <EqualNot className="h-4 w-4" /> Bagian 1 Timbangan PtLSV
             </p>
           </div>
         </div>
@@ -122,19 +114,11 @@ export function PertidaksamaanClient() {
       {/* ============ GARIS BILANGAN INTERAKTIF ============ */}
       <section aria-labelledby="garis-bilangan" className="mt-10">
         <div className="mb-3">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-            <Spline className="h-4 w-4" /> Bagian 2
-          </p>
-          <h2
+          <p
             id="garis-bilangan"
-            className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)]"
+            className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]"
           >
-            Garis Bilangan Interaktif
-          </h2>
-          <p className="mt-0.5 max-w-xl text-xs text-[var(--ink-muted)]">
-            Pilih tanda relasi dan geser titik batas — arsiran himpunan
-            penyelesaian, titik terbuka/tertutup, dan tiga notasi kesetaraannya
-            langsung diperbarui.
+            <Spline className="h-4 w-4" /> Bagian 2 Garis Bilangan Interaktif
           </p>
         </div>
         <NumberLineDirect />
@@ -143,19 +127,11 @@ export function PertidaksamaanClient() {
       {/* ============ LATIHAN KUIS ============ */}
       <section aria-labelledby="latihan-ptlsv" className="mt-10 mb-4">
         <div className="mb-3">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-            <ClipboardCheck className="h-4 w-4" /> Bagian 3
-          </p>
-          <h2
+          <p
             id="latihan-ptlsv"
-            className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)]"
+            className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]"
           >
-            Latihan: Pilih Garis Bilangan yang Tepat
-          </h2>
-          <p className="mt-0.5 max-w-xl text-xs text-[var(--ink-muted)]">
-            10 soal — sebagian memilih grafik yang benar, sebagian membaca
-            grafik lalu menentukan pertidaksamaannya. Umpan balik langsung
-            setelah setiap jawaban.
+            <ClipboardCheck className="h-4 w-4" /> Bagian 3 Latihan Memilih Garis Bilangan
           </p>
         </div>
         <NumberLineQuiz />
