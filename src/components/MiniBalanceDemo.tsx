@@ -184,23 +184,33 @@ export function MiniBalanceDemo() {
         <p className="mt-1 text-xs text-[var(--ink-muted)]">{lastNote}</p>
       </div>
 
-      <button
-        type="button"
-        aria-expanded={labMenuOpen}
-        aria-controls="pilih-lab"
-        onClick={() => setLabMenuOpen((v) => !v)}
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--ink)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--cobalt)]"
+      <div
+        className="group/labmenu relative mt-4"
+        onMouseLeave={() => setLabMenuOpen(false)}
       >
-        Buka Lab Timbangan Lengkap (10 Misi &amp; Mode Bebas)
-        <ArrowRight
-          className={`h-4 w-4 transition-transform duration-200 ${
-            labMenuOpen ? "rotate-90" : ""
-          }`}
-        />
-      </button>
+        <button
+          type="button"
+          aria-expanded={labMenuOpen}
+          aria-controls="pilih-lab"
+          onClick={() => setLabMenuOpen((v) => !v)}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--ink)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--cobalt)]"
+        >
+          Buka Lab Eksplorasi
+          <ArrowRight
+            className={`h-4 w-4 transition-transform duration-200 ${
+              labMenuOpen ? "rotate-90" : ""
+            } group-hover/labmenu:rotate-90`}
+          />
+        </button>
 
-      {labMenuOpen && (
-        <div id="pilih-lab" className="mt-2 grid grid-cols-2 gap-2">
+        <div
+          id="pilih-lab"
+          className={`absolute bottom-full left-0 right-0 z-30 mb-2 grid grid-cols-2 gap-2 rounded-xl border border-[var(--border)] bg-white p-2 text-left shadow-xl shadow-black/10 transition-all duration-200 ${
+            labMenuOpen
+              ? "visible translate-y-0 opacity-100"
+              : "pointer-events-none invisible translate-y-1 opacity-0"
+          } group-hover/labmenu:pointer-events-auto group-hover/labmenu:visible group-hover/labmenu:translate-y-0 group-hover/labmenu:opacity-100 group-focus-within/labmenu:pointer-events-auto group-focus-within/labmenu:visible group-focus-within/labmenu:translate-y-0 group-focus-within/labmenu:opacity-100`}
+        >
           <Link
             href="/sandbox"
             className="group flex flex-col items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-center transition hover:border-[var(--cobalt)] hover:bg-[var(--surface-muted)]"
@@ -226,7 +236,7 @@ export function MiniBalanceDemo() {
             </span>
           </Link>
         </div>
-      )}
+      </div>
     </div>
   );
 }
