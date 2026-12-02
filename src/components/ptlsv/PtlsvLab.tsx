@@ -1,12 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { CheckCircle2, PencilRuler, Sparkle } from "lucide-react";
+import React, { useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { PTLSV_MISSIONS } from "@/lib/content/ptlsv-missions";
 import { InequalityBalanceLab } from "./InequalityBalanceLab";
 import type { IneqRelation } from "@/lib/math/ineq-engine";
-
-const STORAGE_KEY = "ruassetara_ptlsv_completed_v1";
 
 const DIFFICULTY_STYLE: Record<string, string> = {
   Dasar: "bg-[var(--emerald-soft)] text-[var(--emerald)]",
@@ -14,10 +12,14 @@ const DIFFICULTY_STYLE: Record<string, string> = {
   Lanjut: "bg-[var(--vermilion-soft)] text-[var(--vermilion)]",
 };
 
-export function PtlsvLab() {
-  const [mode, setMode] = useState<"missions" | "custom">("missions");
+interface PtlsvLabProps {
+  mode: "missions" | "custom";
+  completedIds: string[];
+  onMarkCompleted: (missionId: string) => void;
+}
+
+export function PtlsvLab({ mode, completedIds, onMarkCompleted }: PtlsvLabProps) {
   const [selectedId, setSelectedId] = useState<string>(PTLSV_MISSIONS[0].id);
-  const [completedIds, setCompletedIds] = useState<string[]>([]);
 
   const [customRel, setCustomRel] = useState<IneqRelation>(">");
   const [customEq, setCustomEq] = useState({
@@ -34,33 +36,10 @@ export function PtlsvLab() {
   });
   const [customErr, setCustomErr] = useState<string | null>(null);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setCompletedIds(parsed);
-      }
-    } catch {
-      // abaikan error storage
-    }
-  }, []);
-
   const currentMission =
     PTLSV_MISSIONS.find((m) => m.id === selectedId) ?? PTLSV_MISSIONS[0];
 
-  function markCompleted(missionId: string) {
-    setCompletedIds((prev) => {
-      if (prev.includes(missionId)) return prev;
-      const next = [...prev, missionId];
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // abaikan error storage
-      }
-      return next;
-    });
-  }
+  const markCompleted = onMarkCompleted;
 
   function applyCustomInequality(e: React.FormEvent) {
     e.preventDefault();
@@ -91,34 +70,8 @@ export function PtlsvLab() {
 
   return (
     <div>
-      {/* Mode toggle + progress */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1">
-          <button
-            type="button"
-            onClick={() => setMode("missions")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-              mode === "missions"
-                ? "bg-[var(--cobalt)] text-white"
-                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-            }`}
-          >
-            <Sparkle className="h-3.5 w-3.5" />
-            8 Misi Terpandu ({completedIds.length}/8)
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("custom")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-              mode === "custom"
-                ? "bg-[var(--cobalt)] text-white"
-                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-            }`}
-          >
-            <PencilRuler className="h-3.5 w-3.5" />
-            Mode Bebas
-          </button>
-        </div>
+      {/* Progress */}
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <div
           className="flex items-center gap-2"
           aria-label={`${completedIds.length} dari ${PTLSV_MISSIONS.length} misi selesai`}
