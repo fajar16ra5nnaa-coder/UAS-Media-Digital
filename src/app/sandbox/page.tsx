@@ -3,17 +3,18 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   CheckCircle2,
   MessageSquare,
   SlidersHorizontal,
 } from "lucide-react";
+import { useAuth } from "@/components/AuthProvider";
 import { SANDBOX_MISSIONS } from "@/lib/content/plsv-curriculum";
 import { AlgebraBalanceLab } from "@/components/sandbox/AlgebraBalanceLab";
 
 const STORAGE_KEY = "ruassetara_sandbox_completed_v1";
 
 export default function SandboxPage() {
+  const { user } = useAuth();
   const [mode, setMode] = useState<"missions" | "custom">("missions");
   const [selectedId, setSelectedId] = useState<string>(SANDBOX_MISSIONS[0].id);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
@@ -90,7 +91,7 @@ export default function SandboxPage() {
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 md:flex-row md:items-end">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-            Modul 01 · Interactive Math Sandbox
+            Modul 01 · Persamaan Linear
           </p>
           <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
             Lab Persamaan (PLSV)
@@ -277,24 +278,26 @@ export default function SandboxPage() {
       {/* Next Step Footer Bar */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
         <div className="text-xs text-[var(--ink-muted)]">
-          Masih ada langkah yang ingin ditanyakan kepada guru atau teman
-          sekelas?
+          Masih bingung dengan langkah-langkahnya? Yuk, tanyakan!
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link
-            href="/diskusi?channel=sandbox"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)]"
-          >
-            <MessageSquare className="h-3.5 w-3.5 text-[var(--cobalt)]" />
-            Tanya di Kanal Sandbox
-          </Link>
-          <Link
-            href="/lkpd"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--cobalt)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--cobalt-hover)]"
-          >
-            Lanjut ke LKPD Digital 4 Tahap
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          {user ? (
+            <Link
+              href="/diskusi?channel=sandbox"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+            >
+              <MessageSquare className="h-3.5 w-3.5 text-[var(--cobalt)]" />
+              Klik disini untuk bertanya
+            </Link>
+          ) : (
+            <Link
+              href="/masuk"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+            >
+              <MessageSquare className="h-3.5 w-3.5 text-[var(--cobalt)]" />
+              Masuk untuk bertanya
+            </Link>
+          )}
         </div>
       </div>
     </div>
