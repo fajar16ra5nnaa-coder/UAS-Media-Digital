@@ -126,10 +126,11 @@ export default function HomePage() {
                 Miskonsepsi Umum
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink)]">
-                Menghafal trik <em>&ldquo;pindah ruas ganti tanda&rdquo;</em>{" "}
-                sering memicu kekeliruan saat bertemu koefisien negatif,
-                distributif, atau variabel di kedua ruas (Lima &amp; Tall,
-                2008).
+                Kebiasaan menghafal aturan{" "}
+                <em>&ldquo;pindah ruas&rdquo;</em> terkadang membuat siswa
+                bingung ketika menghadapi soal dengan koefisien negatif,
+                bentuk distributif, atau variabel di kedua ruas (Lima &amp;
+                Tall, 2008).
               </p>
             </div>
 
@@ -139,9 +140,11 @@ export default function HomePage() {
                 Pendekatan RuasSetara
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink)]">
-                Memaknai tanda <code className="font-mono font-bold">=</code>{" "}
-                secara relasional: setiap operasi simetris pada kedua ruas
-                menjaga kesetaraan (Otten et al., 2019).
+                Di RuasSetara, tanda{" "}
+                <code className="font-mono font-bold">=</code> dipahami sebagai
+                hubungan kesetaraan antara dua ruas. Setiap operasi yang
+                dilakukan pada satu ruas juga diterapkan pada ruas lainnya agar
+                keseimbangan tetap terjaga (Otten et al., 2019).
               </p>
             </div>
           </div>
