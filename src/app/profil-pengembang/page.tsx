@@ -5,6 +5,14 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowDown,
+  Code2,
+  Database,
+  FileCode2,
+  Figma,
+  FlaskConical,
+  Layers,
+  Wind,
+  Triangle,
   Github,
   Globe,
   Mail,
@@ -13,15 +21,8 @@ import {
   Linkedin,
   Scale,
   GraduationCap,
-  Lightbulb,
   Sparkles,
   ChevronDown,
-  EqualNot,
-  BookOpen,
-  ClipboardCheck,
-  MessageSquare,
-  Trophy,
-  LayoutDashboard,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -30,77 +31,55 @@ export const metadata: Metadata = {
     "Profil pengembang RuasSetara: media pembelajaran digital interaktif PLSV & PtLSV — oleh Rahma Budiasti, S2 Pendidikan Matematika Pascasarjana UNY.",
 };
 
-const STATS = [
-  { value: "7", label: "Modul Interaktif", dot: "#F59E0B" },
-  { value: "3", label: "LKS Inkuiri", dot: "#22C55E" },
-  { value: "14", label: "Butir Evaluasi", dot: "#3B82F6" },
-  { value: "48", label: "Tes Otomatis", dot: "#A855F7" },
+const TECH_STACK = [
+  { name: "Next.js 15 + React", role: "App Router · Server Components", Icon: Layers, bg: "#E8EEF5", ink: "#0B1B33" },
+  { name: "TypeScript", role: "Type-safety strict", Icon: FileCode2, bg: "#DBEAFE", ink: "#1D4ED8" },
+  { name: "Tailwind CSS", role: "Utility-first design system", Icon: Wind, bg: "#CFFAFE", ink: "#0E7490" },
+  { name: "Supabase", role: "Auth · Postgres · RLS · Realtime", Icon: Database, bg: "#DCFCE7", ink: "#047857" },
+  { name: "Vitest", role: "48 tes otomatis hijau", Icon: FlaskConical, bg: "#F3E8FF", ink: "#7C3AED" },
+  { name: "Figma", role: "Wireframe & desain UI", Icon: Figma, bg: "#FFE4E6", ink: "#BE123D" },
+  { name: "VS Code", role: "Editor utama pengembangan", Icon: Code2, bg: "#E0F2FE", ink: "#0369A1" },
+  { name: "GitHub", role: "Version control repositori", Icon: Github, bg: "#E8EEF5", ink: "#0B1B33" },
+  { name: "Vercel", role: "Hosting produksi", Icon: Triangle, bg: "#E8EEF5", ink: "#0B1B33" },
+  { name: "Netlify", role: "Mirror aman untuk jaringan kampus", Icon: Globe, bg: "#CCFBF1", ink: "#0F766E" },
 ] as const;
 
-const MODULES = [
+const FEATURES = [
   {
-    code: "01",
-    href: "/sandbox",
-    title: "Lab Timbangan Aljabar",
-    icon: Scale,
-    line: "Menimbang persamaan interaktif: pasangan nol, operasi setara, jejak ekuivalensi.",
+    num: "01",
+    title: "Lab Eksplorasi Aljabar",
+    body: "Jelajahi konsep PLSV dan PtLSV melalui timbangan interaktif, operasi aljabar, dan garis bilangan. Temukan bagaimana hubungan kedua ruas tetap terjaga.",
+    note: "Mencakup Lab Persamaan dan Lab Pertidaksamaan",
   },
   {
-    code: "02",
-    href: "/pertidaksamaan",
-    title: "Lab Pertidaksamaan (PtLSV)",
-    icon: EqualNot,
-    line: "Timbangan pertidaksamaan dengan tanda berbalik otomatis + garis bilangan & kuis.",
+    num: "02",
+    title: "LKPD Digital (3 LKS)",
+    body: "Ikuti kegiatan belajar berbasis inkuiri melalui tiga LKS dengan scaffolding tiga level, mulai dari pemahaman konkret hingga bentuk simbolik.",
+    note: null,
   },
   {
-    code: "03",
-    href: "/lkpd",
-    title: "LKPD Digital 3 LKS",
-    icon: BookOpen,
-    line: "LKPD inkuiri 3 LKS dengan scaffolding 3 level — dari konkret ke simbolik.",
+    num: "03",
+    title: "Evaluasi dan Diagnostik",
+    body: "Uji pemahaman melalui empat soal uraian terbuka dan sepuluh soal diagnostik dua tingkat (two-tier) pada materi PLSV dan PtLSV.",
+    note: null,
   },
   {
-    code: "04",
-    href: "/evaluasi",
-    title: "Evaluasi & Diagnostik",
-    icon: ClipboardCheck,
-    line: "4 soal uraian open-ended + diagnostik 2-tier 10 soal PLSV & PtLSV.",
+    num: "04",
+    title: "Kuis dan Papan Peringkat",
+    body: "Asah pemahaman melalui kuis dengan papan peringkat 10 besar atau berlatih secara santai tanpa batasan waktu.",
+    note: null,
   },
   {
-    code: "05",
-    href: "/kuis",
-    title: "Kuis & Papan Peringkat",
-    icon: Trophy,
-    line: "Mode kompetitif (Top 10) dan latihan santai tanpa tekanan waktu.",
-  },
-  {
-    code: "06",
-    href: "/diskusi",
+    num: "05",
     title: "Ruang Diskusi Kelas",
-    icon: MessageSquare,
-    line: "Diskusi 4 kanal topik real-time dengan verifikasi konsep oleh guru.",
+    body: "Bertukar ide dan membahas materi melalui empat kanal diskusi secara real-time, dengan verifikasi pemahaman konsep oleh guru.",
+    note: null,
   },
   {
-    code: "07",
-    href: "/guru",
+    num: "06",
     title: "Panel Analitik Guru",
-    icon: LayoutDashboard,
-    line: "Peta miskonsepsi kelas, ketuntasan, dan intensitas scaffolding siswa.",
-  },
-] as const;
-
-const DECISIONS = [
-  {
-    q: "Kenapa timbangan aljabar sebagai metafora utama?",
-    a: "Siswa paling sering memahami “=” sebagai perintah “kerjakan”, bukan pernyataan kesetaraan. Representasi neraca menjadikan operasi pada kedua ruas terlihat simetris dan konkrit (Lima & Tall, 2008; Otten et al., 2019).",
-  },
-  {
-    q: "Kenapa dual-hosting Vercel + Netlify?",
-    a: "Jaringan kampus memblokir domain *.vercel.app di level DNS. Mirror di Netlify memastikan siapa pun (termasuk dosen penilai) dapat membuka RuasSetara tanpa konfigurasi tambahan.",
-  },
-  {
-    q: "Kenapa Supabase, bukan backend sendiri?",
-    a: "Auth, Postgres, RLS, dan Realtime (ruang diskusi) tersedia bawaan dan gratis — sehingga energi pengembangan bisa difokuskan pada desain pembelajaran, bukan infrastruktur.",
+    body: "Pantau perkembangan belajar siswa melalui peta miskonsepsi kelas, ketuntasan belajar, dan penggunaan scaffolding.",
+    note: null,
   },
 ] as const;
 
@@ -263,15 +242,16 @@ export default function ProfilPengembangPage() {
                 Detail Media Pembelajaran
               </p>
               <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0B1B33] sm:text-4xl">
-                RuasSetara — satu web untuk
-                <span className="text-[#1D4ED8]"> menaklukkan PLSV &amp; PtLSV.</span>
+                RuasSetara: Belajar
+                <span className="text-[#1D4ED8]"> PLSV &amp; PtLSV</span> Jadi Lebih Mudah
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[#3B4A63]">
-                Media pembelajaran digital interaktif yang membawa siswa memahami
-                persamaan dan pertidaksamaan linear satu variabel — dari
-                timbangan konkret, LKPD inkuiri, hingga evaluasi diagnostik —
-                dirancang dengan model Problem Based Learning &amp; Discovery
-                Learning dan scaffolding 3 level.
+                Media pembelajaran digital interaktif yang membantu siswa
+                memahami persamaan dan pertidaksamaan linear satu variabel
+                melalui ilustrasi timbangan, LKPD berbasis inkuiri, dan
+                evaluasi diagnostik. Pembelajaran dirancang menggunakan model
+                Problem Based Learning dan Discovery Learning dengan dukungan
+                scaffolding tiga level.
               </p>
             </div>
             <Link
@@ -283,89 +263,77 @@ export default function ProfilPengembangPage() {
             </Link>
           </div>
 
-          {/* Statistik media */}
-          <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {STATS.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] px-4 py-4 text-center"
-              >
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="flex items-center justify-center gap-1.5 font-display text-3xl font-extrabold text-[#0B1B33]">
-                  <span
-                    aria-hidden="true"
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: s.dot }}
-                  />
-                  {s.value}
-                </dd>
-                <dd className="mt-1.5 font-mono text-[8px] font-semibold uppercase leading-tight tracking-wider text-[#5B6B86]">
-                  {s.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
 
-          {/* 7 Modul */}
+          {/* Dibangun dengan */}
           <div className="mt-8">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#5B6B86]">
-              Isi Situs Web (7 Modul)
+              Dibangun Dengan
             </p>
-            <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {MODULES.map((mod) => {
-                const Icon = mod.icon;
-                return (
-                  <li key={mod.code}>
-                    <Link
-                      href={mod.href}
-                      className="group flex h-full items-start gap-3 rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-4 transition hover:border-[#1D4ED8] hover:bg-[#EEF5FF]"
-                    >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DBEAFE] text-[#1D4ED8] transition group-hover:bg-[#1D4ED8] group-hover:text-white">
-                        <Icon className="h-4.5 w-4.5" strokeWidth={1.8} />
-                      </span>
-                      <span>
-                        <span className="block font-display text-[13px] font-bold leading-snug text-[#0B1B33]">
-                          {mod.title}
-                        </span>
-                        <span className="mt-1 block text-[11px] leading-snug text-[#5B6B86]">
-                          {mod.line}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Keputusan teknis */}
-          <div className="mt-8 border-t border-[#EDF2F8] pt-7">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#5B6B86]">
-              Kenapa Dibuat Begini
-            </p>
-            <ol className="mt-4 divide-y divide-[#EDF2F8]">
-              {DECISIONS.map((d, i) => (
-                <li key={i} className="flex gap-5 py-4 first:pt-0">
-                  <span className="font-display text-xl font-extrabold text-[#C7D9EE]">
-                    0{i + 1}
+            <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {TECH_STACK.map(({ name, role, Icon, bg, ink }) => (
+                <li
+                  key={name}
+                  className="flex h-full flex-col items-center rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] px-3 py-4 text-center transition hover:-translate-y-0.5 hover:border-[#9CC8F5]"
+                >
+                  <span
+                    className="flex h-11 w-11 items-center justify-center rounded-xl"
+                    style={{ backgroundColor: bg, color: ink }}
+                  >
+                    <Icon className="h-5 w-5" strokeWidth={1.8} />
                   </span>
-                  <span>
-                    <p className="text-sm font-bold text-[#0B1B33]">{d.q}</p>
-                    <p className="mt-1 text-[12px] leading-relaxed text-[#3B4A63]">
-                      {d.a}
-                    </p>
+                  <span className="mt-2.5 font-display text-[11px] font-bold leading-tight text-[#0B1B33]">
+                    {name}
+                  </span>
+                  <span className="mt-1 text-[9px] leading-snug text-[#5B6B86]">
+                    {role}
                   </span>
                 </li>
               ))}
-            </ol>
-            <div className="mt-3 flex items-start gap-2 rounded-2xl border border-[#FFE3A3] bg-[#FFFBEB] p-4 text-[11px] leading-relaxed text-[#92400E]">
-              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" />
-              Spesifikasi &amp; rencana implementasi lengkap ada di folder{" "}
-              <code className="font-mono">docs/</code> repositori.
+            </ul>
+          </div>
+
+          {/* Fitur utama */}
+          <div className="mt-8 border-t border-[#EDF2F8] pt-7">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#1D4ED8]">
+              Fitur Utama
+            </p>
+            <h3 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-[#0B1B33]">
+              6 Fitur untuk Pengalaman Belajar yang Lebih Menarik
+            </h3>
+            <p className="mt-1 text-[13px] text-[#5B6B86]">
+              Berbagai fitur interaktif untuk membantu siswa memahami konsep
+              PLSV dan PtLSV.
+            </p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {FEATURES.map((f) => (
+                <article
+                  key={f.num}
+                  className="flex gap-4 rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-2xl font-extrabold leading-none text-[#C7D9EE]"
+                  >
+                    {f.num}
+                  </span>
+                  <span>
+                    <h4 className="font-display text-sm font-bold text-[#0B1B33]">
+                      {f.title}
+                    </h4>
+                    <p className="mt-1.5 text-[12px] leading-relaxed text-[#3B4A63]">
+                      {f.body}
+                    </p>
+                    {f.note && (
+                      <span className="mt-2 inline-flex rounded-full bg-[#DBEAFE] px-2.5 py-1 text-[9px] font-semibold text-[#1D4ED8]">
+                        {f.note}
+                      </span>
+                    )}
+                  </span>
+                </article>
+              ))}
             </div>
           </div>
         </div>
-
       </section>
 
       {/* ============ #3 · TENTANG SAYA (sebagai pengembang) ============ */}
