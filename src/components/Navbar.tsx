@@ -18,7 +18,7 @@ import {
 import { useAuth } from "@/components/AuthProvider";
 
 const NAV_ITEMS = [
-  { href: "/sandbox", label: "Lab Timbangan", icon: Scale },
+  { href: "/sandbox", label: "Lab PLSV", icon: Scale },
   { href: "/pertidaksamaan", label: "Lab PtLSV", icon: EqualNot },
   { href: "/lkpd", label: "LKPD Digital", icon: BookOpen },
   { href: "/evaluasi", label: "Evaluasi", icon: ClipboardCheck },
