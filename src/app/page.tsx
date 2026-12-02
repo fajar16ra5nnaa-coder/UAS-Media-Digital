@@ -154,19 +154,10 @@ export default function HomePage() {
 
       {/* Learning Pathway Grid */}
       <section className="mt-14">
-        <div className="flex flex-col justify-between gap-2 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-              Alur Pembelajaran Terpadu
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
-              Tujuh Modul Interaktif RuasSetara
-            </h2>
-          </div>
-          <p className="text-xs text-[var(--ink-muted)]">
-            Dirancang untuk model Problem-Based Learning (PBL) &amp;
-            Discovery Learning
-          </p>
+        <div className="border-b border-[var(--border)] pb-4">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
+            Tujuh Modul Interaktif RuasSetara
+          </h2>
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -195,9 +186,6 @@ export default function HomePage() {
                       {mod.title}
                     </h3>
                   </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
-                    {mod.description}
-                  </p>
                 </div>
 
                 <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--cobalt)]">
