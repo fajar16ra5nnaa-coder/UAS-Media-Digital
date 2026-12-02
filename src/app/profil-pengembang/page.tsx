@@ -27,6 +27,12 @@ import {
   Scale,
   GraduationCap,
   Sparkles,
+  Users,
+  BadgeCheck,
+  Languages,
+  ListChecks,
+  Phone,
+  MapPin,
   ChevronDown,
 } from "lucide-react";
 
@@ -320,224 +326,358 @@ export default function ProfilPengembangPage() {
         </div>
       </section>
 
-      {/* ============ #3 · TENTANG SAYA — gaya CV, selaras palet web ============ */}
+      {/* ============ #3 · TENTANG SAYA — CV selaras palet web ============ */}
       <section id="tentang" aria-label="Tentang Saya" className="mt-6 scroll-mt-6">
         <div className="overflow-hidden rounded-[2rem] border border-[#E3ECF5] bg-white shadow-sm">
-          <div className="grid lg:grid-cols-12">
-            {/* ===== Kolom utama ===== */}
-            <div className="p-6 sm:p-10 lg:col-span-7">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#1D4ED8]">
-                Tentang Saya · Pengembang
-              </p>
-              <h2 className="mt-3 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#0B1B33] sm:text-5xl">
-                RAHMA BUDIASTI
-              </h2>
-              <p className="mt-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5B6B86]">
-                Pengembang Media Pembelajaran
-              </p>
-
-              {/* PROFIL */}
-              <div className="mt-7 border-t-2 border-[#E3ECF5] pt-6">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  Profil
-                </h3>
-                <p className="mt-2.5 text-[14px] leading-relaxed text-[#3B4A63]">
-                  Di kelas, saya melihat pola yang berulang: siswa bisa
-                  menghitung, tetapi tidak paham <em>mengapa</em> kedua ruas
-                  harus selalu setimbang. Tanda “=” dihafal sebagai perintah,
-                  bukan pernyataan hubungan. RuasSetara lahir dari pertanyaan
-                  sederhana —{" "}
-                  <strong className="text-[#0B1B33]">
-                    bisakah layar gawai menimbang persamaan secara hidup?
-                  </strong>{" "}
-                  Dengan timbangan aljabar interaktif, siswa menaruh dan
-                  mengambil keping <strong>+x</strong> dan{" "}
-                  <strong>−x</strong> di kedua ruas — lalu ia sendiri yang
-                  menyimpulkan mengapa persamaan tetap setara, sebelum dibawa
-                  ke notasi formal.
-                </p>
+          {/* ===== Identity band (gaya hero: gradien langit + titik) ===== */}
+          <div className="relative overflow-hidden border-b border-[#E3ECF5] bg-gradient-to-br from-[#EAF4FE] via-[#F2F9FF] to-[#E3F0FD]">
+            <DotGrid className="pointer-events-none absolute inset-0 h-full w-full opacity-60" />
+            <div className="relative flex flex-col items-center gap-6 px-6 py-8 text-center sm:flex-row sm:px-10 sm:py-10 sm:text-left lg:gap-9">
+              <div className="relative shrink-0">
+                <div className="pointer-events-none absolute -inset-3 rounded-[2.5rem] border-2 border-dashed border-[#9CC8F5]" aria-hidden="true" />
+                <Image
+                  src="/images/profil-rahma.webp"
+                  alt="Ilustrasi 3D Rahma Budiasti — berkaca mata bulat, cardigan kuning mustard, memegang laptop dengan kalung liontin timbangan"
+                  width={1024}
+                  height={1536}
+                  className="h-44 w-36 rounded-[1.75rem] border-4 border-white object-cover object-top shadow-xl sm:h-52 sm:w-44"
+                />
               </div>
-
-              {/* PENGALAMAN */}
-              <div className="mt-7 border-t-2 border-[#E3ECF5] pt-6">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  Pengalaman
-                </h3>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <div>
-                    <p className="text-[15px] font-bold text-[#0B1B33]">
-                      Pengembang Media Pembelajaran RuasSetara
-                    </p>
-                    <p className="text-xs font-medium text-[#5B6B86]">
-                      Project Teknologi Digital Pembelajaran Matematika (TDPM)
-                    </p>
-                  </div>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1D4ED8]">
-                    2026 — Sekarang
-                  </p>
-                </div>
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-relaxed text-[#3B4A63]">
+              <div>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#1D4ED8]">
+                  Tentang Saya · Pengembang
+                </p>
+                <h2 className="mt-2 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#0B1B33] sm:text-5xl">
+                  Rahma Budiasti
+                </h2>
+                <p className="mt-2 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-[#5B6B86] sm:text-[11px]">
+                  Pendidikan Matematika · Pengembang Media Pembelajaran
+                </p>
+                <ul className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                   <li>
-                    Merancang alur visual-simbolik: Lab Timbangan PLSV, Lab
-                    Pertidaksamaan PtLSV (tanda berbalik otomatis), garis
-                    bilangan interaktif, dan kuis 10 soal.
+                    <a href="mailto:rahmaasti06@gmail.com" className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE0FF] bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-[#1D4ED8] backdrop-blur transition hover:bg-white">
+                      <Mail className="h-3.5 w-3.5" />
+                      rahmaasti06@gmail.com
+                    </a>
                   </li>
                   <li>
-                    Menyusun LKPD inkuiri 3 LKS dengan scaffolding tiga level —
-                    dari konkret-piktorial ke simbolik.
+                    <a href="tel:+628884164096" className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE0FF] bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-[#1D4ED8] backdrop-blur transition hover:bg-white">
+                      <Phone className="h-3.5 w-3.5" />
+                      +62-888-4164-096
+                    </a>
                   </li>
                   <li>
-                    Membangun evaluasi: 4 soal uraian open-ended + diagnostik
-                    2-tier 10 soal; 48 tes otomatis (Vitest) hijau dan
-                    keamanan data Supabase (RLS).
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE0FF] bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-[#3B4A63] backdrop-blur">
+                      <MapPin className="h-3.5 w-3.5" />
+                      Yogyakarta
+                    </span>
                   </li>
-                  <li>
-                    Dual-hosting Vercel + Netlify agar situs mudah diakses dari
-                    jaringan kampus, dengan akun demo untuk penilai.
+                  <li className="flex items-center gap-2">
+                    <a href="https://www.linkedin.com/in/rahmabudiasti/" target="_blank" rel="noreferrer" aria-label="LinkedIn — in/rahmabudiasti" title="LinkedIn" className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#BFE0FF] bg-white/85 text-[#1D4ED8] backdrop-blur transition hover:bg-[#1D4ED8] hover:text-white">
+                      <Linkedin className="h-4 w-4" strokeWidth={1.8} />
+                    </a>
+                    <a href="https://www.instagram.com/rhm.asti/" target="_blank" rel="noreferrer" aria-label="Instagram — @rhm.asti" title="Instagram" className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#BFE0FF] bg-white/85 text-[#1D4ED8] backdrop-blur transition hover:bg-[#1D4ED8] hover:text-white">
+                      <Instagram className="h-4 w-4" strokeWidth={1.8} />
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=100089806098536" target="_blank" rel="noreferrer" aria-label="Facebook — Rahma Budiasti" title="Facebook" className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#BFE0FF] bg-white/85 text-[#1D4ED8] backdrop-blur transition hover:bg-[#1D4ED8] hover:text-white">
+                      <Facebook className="h-4 w-4" strokeWidth={1.8} />
+                    </a>
                   </li>
                 </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* ===== Isi CV: kolom utama + sidebar terang ===== */}
+          <div className="grid lg:grid-cols-12">
+            {/* --- Kolom utama --- */}
+            <div className="space-y-6 p-6 sm:p-8 lg:col-span-7">
+              {/* PROFIL */}
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DBEAFE]"><Sparkles className="h-3.5 w-3.5" /></span>
+                  Profil
+                </h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-[#3B4A63]">
+                  Lulusan Sarjana Pendidikan Matematika Universitas Negeri
+                  Yogyakarta dengan IPK 3,84 dan predikat lulusan terbaik
+                  program studi. Berpengalaman dalam penelitian dan pengembangan
+                  pembelajaran matematika, publikasi ilmiah, kepemimpinan
+                  organisasi, dan pengabdian masyarakat — dengan komitmen untuk
+                  berkontribusi pada peningkatan kualitas pendidikan di
+                  Indonesia.
+                </p>
               </div>
 
               {/* PENDIDIKAN */}
-              <div className="mt-7 border-t-2 border-[#E3ECF5] pt-6">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DCFCE7] text-[#047857]"><GraduationCap className="h-4 w-4" /></span>
                   Pendidikan
                 </h3>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <div>
-                    <p className="text-[15px] font-bold text-[#0B1B33]">
-                      S2 Pendidikan Matematika
-                    </p>
-                    <p className="text-xs font-medium text-[#5B6B86]">
-                      Pascasarjana Universitas Negeri Yogyakarta
-                    </p>
+                <div className="mt-2 rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <div>
+                      <p className="text-[13px] font-bold text-[#0B1B33]">
+                        Sarjana Pendidikan Matematika
+                      </p>
+                      <p className="text-[11px] font-medium text-[#5B6B86]">
+                        Universitas Negeri Yogyakarta (UNY), Yogyakarta
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">
+                        Sep 2021 – Mei 2025
+                      </p>
+                      <p className="font-mono text-[10px] font-bold text-[#0B1B33]">IPK 3.84 / 4.00</p>
+                    </div>
                   </div>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1D4ED8]">
-                    TDPM · 2026
-                  </p>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-[11px] leading-snug text-[#3B4A63]">
+                    <li>
+                      Lulusan terbaik program studi Pendidikan Matematika FMIPA
+                      UNY pada wisuda periode Mei 2025.
+                    </li>
+                    <li>Mahasiswa berprestasi di bidang penalaran tahun 2025.</li>
+                  </ul>
                 </div>
-                <p className="mt-3 inline-flex rounded-full border border-[#D6E9FB] bg-[#F8FBFF] px-3 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#3B4A63]">
-                  NIM 26031140124
-                </p>
+              </div>
+
+              {/* PENGALAMAN */}
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FEF3C7] text-[#B45309]"><BookOpen className="h-3.5 w-3.5" /></span>
+                  Pengalaman
+                </h3>
+                <ol className="mt-2 divide-y divide-[#EDF2F8]">
+                  <li className="py-3 first:pt-2">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                      <p className="text-[13px] font-bold text-[#0B1B33]">
+                        Pengembang Media Pembelajaran RuasSetara
+                      </p>
+                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">2026</p>
+                    </div>
+                    <p className="text-[11px] font-medium text-[#5B6B86]">
+                      Project Teknologi Digital Pembelajaran Matematika (TDPM) · Yogyakarta
+                    </p>
+                    <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
+                      Merancang dan membangun media pembelajaran PLSV &amp;
+                      PtLSV: Lab Timbangan, Lab Pertidaksamaan, LKPD inkuiri,
+                      evaluasi diagnostik, kuis, dan ruang diskusi — NIM
+                      26031140124.
+                    </p>
+                  </li>
+                  <li className="py-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                      <p className="text-[13px] font-bold text-[#0B1B33]">
+                        Tentor Bimbingan Belajar Privat
+                      </p>
+                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">Feb 2022 – Sekarang</p>
+                    </div>
+                    <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
+                    <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
+                      Mengajar privat matematika siswa pada jenjang SD, SMP, dan
+                      SMA.
+                    </p>
+                  </li>
+                  <li className="py-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                      <p className="text-[13px] font-bold text-[#0B1B33]">
+                        Tentor Bimbingan Belajar di Berbagai Lembaga
+                      </p>
+                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">Jun 2023 – Nov 2025</p>
+                    </div>
+                    <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
+                    <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
+                      Mengajar matematika SD–SMA secara klasikal maupun privat
+                      di Nexus Education, Tiger University, Amanah, Kindy
+                      Eduka, dan 123edu.
+                    </p>
+                  </li>
+                  <li className="py-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                      <p className="text-[13px] font-bold text-[#0B1B33]">
+                        Magang — SMP Negeri 1 Sleman
+                      </p>
+                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">Juli – Sep 2024</p>
+                    </div>
+                    <p className="text-[11px] font-medium text-[#5B6B86]">Yogyakarta</p>
+                    <p className="mt-1 text-[11px] leading-snug text-[#3B4A63]">
+                      Menyusun perangkat pembelajaran, mengajar, dan melakukan
+                      penilaian matematika pada siswa kelas 7.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+
+              {/* PENGALAMAN ORGANISASI & KEPEMIMPINAN */}
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F3E8FF] text-[#7C3AED]"><Users className="h-3.5 w-3.5" /></span>
+                  Organisasi &amp; Kepemimpinan
+                </h3>
+                <ol className="mt-2 divide-y divide-[#EDF2F8] text-[11px] leading-snug">
+                  {[
+                    {
+                      title: "Ikatan Mahasiswa Bantul — Kepala Bidang Pendidikan",
+                      org: "Yogyakarta",
+                      dates: "Okt 2024 – Jan 2026",
+                      line: "Memimpin 4 program kerja pendidikan, literasi, dan pengabdian masyarakat di Kabupaten Bantul.",
+                    },
+                    {
+                      title: "Ikatan Mahasiswa Muhammadiyah — Sekretaris Bidang Riset & Pengembangan Keilmuan",
+                      org: "Yogyakarta",
+                      dates: "Nov 2023 – Jan 2025",
+                      line: "Penanggung jawab administrasi bidang; melaksanakan 5 proker riset & pengembangan.",
+                    },
+                    {
+                      title: "MIPA English Club — Moderator Leader",
+                      org: "FMIPA UNY, Yogyakarta",
+                      dates: "Apr – Des 2024",
+                      line: "Memimpin divisi moderator program peningkatan kemampuan berbicara Bahasa Inggris mahasiswa FMIPA.",
+                    },
+                    {
+                      title: "Haska JMF FMIPA UNY — Staf Ahli Bidang Pelayanan Umat",
+                      org: "Yogyakarta",
+                      dates: "Feb – Des 2023",
+                      line: "Melaksanakan 11 proker bidang syiar, advokasi, dan sosial.",
+                    },
+                    {
+                      title: "PPK Ormawa Haska — Wakil Ketua",
+                      org: "Yogyakarta",
+                      dates: "Jul – Des 2023",
+                      line: "Mengkoordinir 5 kelas pintar di Desa Giring; memastikan administrasi & kepengurusan berjalan serta menjalin kerja sama dengan dinas.",
+                    },
+                    {
+                      title: "PKKMB FMIPA UNY — Staf Acara",
+                      org: "Yogyakarta",
+                      dates: "Jul – Agu 2023",
+                      line: "Penanggung jawab acara hari ke-2 untuk 973 mahasiswa baru FMIPA UNY 2023.",
+                    },
+                  ].map((o) => (
+                    <li key={o.title} className="py-2.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                        <p className="font-bold text-[#0B1B33]">{o.title}</p>
+                        <p className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">{o.dates}</p>
+                      </div>
+                      <p className="mt-0.5 text-[#3B4A63]">{o.line}</p>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </div>
 
-            {/* ===== Sidebar (selaras palet: navy ink, teks lembut) ===== */}
-            <aside className="relative bg-gradient-to-b from-[#122B4A] via-[#0B1B33] to-[#0B1B33] p-6 text-[#DCE9F7] sm:p-8 lg:col-span-5">
-              <Image
-                src="/images/profil-rahma.webp"
-                alt="Ilustrasi 3D Rahma Budiasti — berkaca mata bulat, cardigan kuning mustard, memegang laptop dengan kalung liontin timbangan"
-                width={1024}
-                height={1536}
-                className="mx-auto h-52 w-40 rounded-2xl border border-white/15 object-cover object-top shadow-lg sm:h-56 sm:w-44"
-              />
-
-              {/* KONTAK */}
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300">
-                  Kontak
+            {/* --- Sidebar terang --- */}
+            <div className="space-y-6 border-t border-[#EDF2F8] bg-[#F8FBFF] p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+              {/* PENGHARGAAN */}
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FEF3C7] text-[#B45309]"><Trophy className="h-3.5 w-3.5" /></span>
+                  Penghargaan &amp; Pendanaan
                 </h3>
-                <ul className="mt-3 space-y-2 text-[11px] leading-snug">
-                  <li className="flex items-center gap-2.5">
-                    <Mail className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
-                    <a href="mailto:rahmabudiasti.2026@student.uny.ac.id" className="break-all transition hover:text-white">
-                      rahmabudiasti.2026@student.uny.ac.id
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Github className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
-                    <a href="https://github.com/fajar16ra5nnaa-coder/UAS-Media-Digital" target="_blank" rel="noreferrer" className="break-all transition hover:text-white">
-                      github.com/fajar16ra5nnaa-coder/UAS-Media-Digital
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Globe className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
-                    <a href="https://ruassetara.netlify.app" target="_blank" rel="noreferrer" className="break-all transition hover:text-white">
-                      ruassetara.netlify.app
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Linkedin className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
-                    <a href="https://www.linkedin.com/in/rahmabudiasti/" target="_blank" rel="noreferrer" className="transition hover:text-white">
-                      in/rahmabudiasti
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Instagram className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
-                    <a href="https://www.instagram.com/rhm.asti/" target="_blank" rel="noreferrer" className="transition hover:text-white">
-                      @rhm.asti
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Facebook className="h-4 w-4 shrink-0 text-[#8FBBF0]" strokeWidth={1.8} />
-                    <a href="https://www.facebook.com/profile.php?id=100089806098536" target="_blank" rel="noreferrer" className="transition hover:text-white">
-                      Rahma Budiasti
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              {/* KEAHLIAN */}
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300">
-                  Keahlian
-                </h3>
-                <ul className="mt-3 space-y-1.5 text-[11px] leading-snug">
+                <ol className="mt-2 space-y-2.5 text-[11px] leading-snug">
                   {[
-                    "Pengembangan Media Pembelajaran Interaktif",
-                    "Desain Pembelajaran (PBL & Discovery Learning)",
-                    "Evaluasi & Asesmen Diagnostik (2-Tier)",
-                    "Scaffolding & Remediasi Miskonsepsi",
-                    "Penyusunan LKPD Berbasis Inkuiri",
-                  ].map((k) => (
-                    <li key={k} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/80" />
-                      {k}
+                    { t: "Pemakalah Terbaik — Seminar Nasional Universitas Papua", d: "Juni 2025", l: "Pengembangan prototipe media pembelajaran digital sebagai respons fenomena short attention span." },
+                    { t: "Awardee Beasiswa Bank Indonesia", d: "Feb 2024 – Mar 2025", l: "Bantuan dana pendidikan dan peningkatan keterampilan dari Bank Indonesia." },
+                    { t: "Pendanaan Program Kreativitas Mahasiswa", d: "Apr – Agu 2024", l: "Rp9 juta (Belmawa) untuk produk sunscreen body lotion dari ekstrak kitosan dan Aloe vera." },
+                    { t: "Pendanaan Program Penguatan Kapasitas Organisasi Mahasiswa", d: "Jul – Des 2023", l: "Rp38,5 juta (Belmawa) untuk pengembangan rumah pintar di Desa Giring, Gunungkidul." },
+                  ].map((a) => (
+                    <li key={a.t} className="rounded-xl border border-[#E3ECF5] bg-white p-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                        <p className="font-bold text-[#0B1B33]">{a.t}</p>
+                        <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-[#1D4ED8]">{a.d}</p>
+                      </div>
+                      <p className="mt-1 text-[#3B4A63]">{a.l}</p>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </div>
 
-              {/* PERANGKAT LUNAK */}
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300">
-                  Perangkat Lunak
+              {/* KEGIATAN ILMIAH & PUBLIKASI */}
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DBEAFE] text-[#1D4ED8]"><FlaskConical className="h-3.5 w-3.5" /></span>
+                  Kegiatan Ilmiah &amp; Publikasi
                 </h3>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
+                <ol className="mt-2 space-y-2 text-[11px] leading-snug">
                   {[
-                    "Next.js",
-                    "React",
-                    "TypeScript",
-                    "Tailwind CSS",
-                    "Supabase",
-                    "Vitest",
-                    "Figma",
-                    "VS Code",
-                    "GitHub",
-                    "Vercel",
-                    "Netlify",
-                  ].map((tool) => (
-                    <li
-                      key={tool}
-                      className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#C9E0FF]"
-                    >
-                      {tool}
+                    { t: "Semnas Pendidikan Matematika Universitas Papua", d: "Juni 2025", l: "Paper: prototipe media pembelajaran digital sebagai respons short attention span." },
+                    { t: "Lomba & Seminar Matematika Universitas Negeri Yogyakarta", d: "Jan 2024", l: "Paper: faktor sosial ekonomi yang berpengaruh terhadap skor PISA bidang Matematika." },
+                    { t: "Poster Produk KiLoev Sunscreen Body Lotion (Kitosan & Aloe vera)", d: "Juli 2024", l: "Poster komposisi dan langkah pembuatan produk tabir surya alami." },
+                    { t: "International Seminar of Innovation in Mathematics and Mathematics Education", d: "Nov 2022", l: "Paper: sikap positif untuk mengurangi fobia matematika." },
+                  ].map((s2) => (
+                    <li key={s2.t} className="rounded-xl border border-[#E3ECF5] bg-white p-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                        <p className="font-bold text-[#0B1B33]">{s2.t}</p>
+                        <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-[#1D4ED8]">{s2.d}</p>
+                      </div>
+                      <p className="mt-1 text-[#3B4A63]">{s2.l}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* SERTIFIKASI & PELATIHAN */}
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#CFFAFE] text-[#0E7490]"><BadgeCheck className="h-3.5 w-3.5" /></span>
+                  Sertifikasi &amp; Pelatihan
+                </h3>
+                <ul className="mt-2 space-y-1.5 text-[11px] leading-snug text-[#3B4A63]">
+                  {[
+                    { t: "TOEFL ITP (Skor 540)", d: "Nov 2025" },
+                    { t: "Pelatihan Kepenulisan", d: "Agu 2025" },
+                    { t: "Pelatihan Public Relation", d: "Jan 2025" },
+                    { t: "Pelatihan Digital Marketing", d: "Des 2024" },
+                    { t: "Guru Tahsin Metode UMMI", d: "Jan 2024" },
+                  ].map((c) => (
+                    <li key={c.t} className="flex items-baseline justify-between gap-3 rounded-lg border border-[#E3ECF5] bg-white px-3 py-2">
+                      <span>{c.t}</span>
+                      <span className="shrink-0 font-mono text-[8px] font-bold uppercase tracking-widest text-[#5B6B86]">{c.d}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               {/* BAHASA */}
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300">
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DCFCE7] text-[#047857]"><Languages className="h-3.5 w-3.5" /></span>
                   Bahasa
                 </h3>
-                <ul className="mt-3 space-y-1.5 text-[11px] leading-snug">
-                  <li>Bahasa Indonesia</li>
-                  <li>Bahasa Inggris</li>
+                <ul className="mt-2 flex flex-wrap gap-1.5">
+                  <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 text-[10px] font-semibold text-[#047857]">
+                    Indonesia — Penutur Asli
+                  </li>
+                  <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 text-[10px] font-semibold text-[#047857]">
+                    Inggris — Kemahiran Profesional
+                  </li>
                 </ul>
               </div>
-            </aside>
+
+              {/* KETERAMPILAN */}
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F3E8FF] text-[#7C3AED]"><ListChecks className="h-3.5 w-3.5" /></span>
+                  Keterampilan
+                </h3>
+                <div className="mt-2 space-y-2">
+                  <div className="rounded-xl border border-[#E3ECF5] bg-white p-3">
+                    <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#5B6B86]">Interpersonal</p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#3B4A63]">
+                      Kepemimpinan · Komunikasi · Kolaborasi · Manajemen waktu ·
+                      Public speaking
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-[#E3ECF5] bg-white p-3">
+                    <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#5B6B86]">Teknis</p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#3B4A63]">
+                      Microsoft Office · SPSS · Euler Math Toolbox · Octave ·
+                      Visual Studio Code
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
