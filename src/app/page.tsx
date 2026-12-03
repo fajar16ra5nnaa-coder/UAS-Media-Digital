@@ -3,10 +3,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  Check,
   ClipboardCheck,
   LayoutDashboard,
   MessageSquare,
   EqualNot,
+  ListChecks,
   Scale,
   Trophy,
 } from "lucide-react";
@@ -78,6 +80,18 @@ const MODULES = [
   },
 ];
 
+const LEARNING_OBJECTIVES = [
+  "Siswa mampu mengidentifikasi kalimat terbuka dan tertutup",
+  "Siswa mampu menentukan himpunan penyelesaian",
+  "Siswa mampu mengidentifikasi persamaan linear satu variabel dan penyelesaiannya",
+  "Siswa mampu menyelesaikan masalah kontekstual yang berhubungan dengan persamaan linear satu variabel",
+  "Siswa mampu mengidentifikasi pertidaksamaan linear satu variabel",
+  "Siswa mampu membedakan penggunaan bentuk tanda pertidaksamaan",
+  "Siswa mampu menentukan dan menyajikan himpunan penyelesaian dari pertidaksamaan linear satu variabel dengan berbagai cara",
+  "Siswa mampu menggunakan sifat-sifat pertidaksamaan dalam menyelesaikan masalah pertidaksamaan",
+  "Siswa mampu menyelesaikan masalah kontekstual yang berkaitan dengan pertidaksamaan linear satu variabel",
+];
+
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
@@ -103,6 +117,32 @@ export default function HomePage() {
               Mulai Belajar
               <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+
+          {/* Tujuan Pembelajaran — panel ringkas, bahasa EYD */}
+          <div className="mt-6 max-w-2xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-xs sm:p-5">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]">
+              <ListChecks className="h-4 w-4" strokeWidth={2.2} />
+              Tujuan Pembelajaran
+            </p>
+            <ol className="mt-3 columns-1 gap-x-6 sm:columns-2">
+              {LEARNING_OBJECTIVES.map((objective, index) => (
+                <li
+                  key={index}
+                  className="mb-2 flex break-inside-avoid items-start gap-2 text-[12px] leading-snug text-[var(--ink-muted)]"
+                >
+                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--emerald-soft)] text-[var(--emerald)]">
+                    <Check className="h-3 w-3" strokeWidth={3} />
+                  </span>
+                  <span>
+                    <span className="font-semibold text-[var(--ink)]">
+                      {index + 1}.
+                    </span>{" "}
+                    {objective}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
 
         </div>
