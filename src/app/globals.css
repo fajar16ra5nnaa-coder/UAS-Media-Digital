@@ -166,58 +166,39 @@ html {
   transform-style: preserve-3d;
 }
 
-/* RuasSetara: gaya ketik mesin tulis khusus teks cerita (PBL) */
-.font-typewriter {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-/* RuasSetara: label washi tape */
-.rs-tape {
-  display: inline-block;
-  background: linear-gradient(180deg, #95E8DA 0%, #7ED9CA 100%);
-  color: #10465A;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  padding: 5px 18px 7px;
-  box-shadow: 0 2px 5px rgba(15, 70, 90, 0.35);
-  clip-path: polygon(0% 16%, 4% 2%, 96% 0%, 100% 18%, 97.5% 82%, 94% 100%, 3.5% 96%, 0% 78%);
-}
-
-/* RuasSetara: speech bubble komik */
+/* RuasSetara: speech bubble komik — selaras dengan token situs */
 .rs-bubble {
   position: relative;
-  background: #ffffff;
-  border: 2.5px solid #16233B;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
   border-radius: 14px;
   padding: 8px 11px;
   font-size: 10.5px;
-  line-height: 1.4;
-  font-weight: 600;
-  color: #16233B;
-  box-shadow: 3px 3px 0 #16233B;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 2px 5px rgba(16, 24, 40, 0.08);
 }
 @media (min-width: 640px) {
-  .rs-bubble { font-size: 11px; padding: 9px 12px; }
-}
-.rs-bubble::before,
-.rs-bubble::after {
-  content: "";
-  position: absolute;
-  bottom: -18px;
-  border-style: solid;
+  .rs-bubble { font-size: 11px; padding: 10px 12px; }
 }
 .rs-bubble::before {
-  border-width: 18px 9px 0 9px;
-  border-color: #16233B transparent transparent transparent;
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 13px;
+  height: 13px;
+  background: var(--surface);
+  border-right: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+  border-bottom-right-radius: 3px;
 }
-.rs-bubble::after {
-  bottom: -12.5px;
-  border-width: 14px 7px 0 7px;
-  border-color: #ffffff transparent transparent transparent;
+/* ekor mengarah ke dalam (ke arah dua anak) */
+.rs-bubble--left::before {
+  right: 16px;
+  transform: rotate(45deg);
 }
-.rs-bubble--left::before { left: 22px; }
-.rs-bubble--left::after { left: 24px; }
-.rs-bubble--right::before { right: 22px; }
-.rs-bubble--right::after { right: 24px; }
+.rs-bubble--right::before {
+  left: 16px;
+  transform: rotate(45deg);
+}
