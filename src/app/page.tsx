@@ -3,14 +3,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   ClipboardCheck,
   LayoutDashboard,
   MessageSquare,
   EqualNot,
   Scale,
   Trophy,
-  XCircle,
 } from "lucide-react";
 import { MiniBalanceDemo } from "@/components/MiniBalanceDemo";
 
@@ -87,14 +85,14 @@ export default function HomePage() {
       <section className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.15] tracking-tight text-[var(--ink)] sm:text-5xl">
-            Bingung dengan{" "}
-            <span className="text-[var(--cobalt)]">PLSV dan PtLSV?</span> Yuk,
-            pahami konsepnya dengan cara yang lebih mudah!
+            Persamaan &amp; Pertidaksamaan Linear Satu Variabel{" "}
+            <span className="text-[var(--cobalt)]">(PLSV &amp; PtLSV)</span>
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink)] sm:text-lg">
-            <strong>
-              Mengapa Ruas Kiri dan Ruas Kanan Harus Seimbang?
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+            Penasaran kenapa kedua ruas harus selalu seimbang?{" "}
+            <strong className="text-[var(--ink)]">
+              Yuk, kita jelajahi bersama lewat timbangan interaktif!
             </strong>
           </p>
 
@@ -103,47 +101,11 @@ export default function HomePage() {
               href="/sandbox"
               className="inline-flex items-center gap-2 rounded-lg bg-[var(--cobalt)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
             >
-              Mulai Eksplorasi
+              Mulai Belajar
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/masuk"
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-muted)]"
-            >
-              Masuk Untuk Diskusi
-            </Link>
           </div>
 
-          {/* Contrast Box: Relational vs Procedural */}
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-[var(--vermilion)]/25 bg-[var(--vermilion-soft)]/70 p-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--vermilion)]">
-                <XCircle className="h-4 w-4 shrink-0" />
-                Miskonsepsi Umum
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink)]">
-                Kebiasaan menghafal aturan{" "}
-                <em>&ldquo;pindah ruas&rdquo;</em> terkadang membuat siswa
-                bingung ketika menghadapi soal dengan koefisien negatif,
-                bentuk distributif, atau variabel di kedua ruas (Lima &amp;
-                Tall, 2008).
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[var(--emerald)]/25 bg-[var(--emerald-soft)]/70 p-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--emerald)]">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                Pendekatan RuasSetara
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink)]">
-                Di RuasSetara, tanda{" "}
-                <code className="font-mono font-bold">=</code> dipahami sebagai
-                hubungan kesetaraan antara dua ruas. Setiap operasi yang
-                dilakukan pada satu ruas juga diterapkan pada ruas lainnya agar
-                keseimbangan tetap terjaga (Otten et al., 2019).
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Interactive Mini-Balance above the fold */}
