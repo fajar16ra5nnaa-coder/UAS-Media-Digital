@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -40,13 +41,23 @@ export function ProblemHeroCard() {
       </div>
 
       {/* Cerita masalah */}
-      <figure className="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-4">
-        <Quote
-          className="h-5 w-5 text-[var(--cobalt)]/40"
-          aria-hidden="true"
-          strokeWidth={2.2}
-        />
-        <blockquote className="mt-1.5 text-[13px] leading-relaxed text-[var(--ink)]">
+      <figure className="mt-4 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]">
+        <div className="flex gap-4 p-4">
+          {/* Sampul album */}
+          <Image
+            src="/images/rosie-album.png"
+            alt="Sampul album solo Rosé BLACKPINK — 'rosie'"
+            width={256}
+            height={256}
+            className="h-24 w-24 shrink-0 rounded-lg border border-[var(--border-subtle)] object-cover shadow-md sm:h-32 sm:w-32"
+          />
+          <div className="min-w-0">
+            <Quote
+              className="h-5 w-5 text-[var(--cobalt)]/40"
+              aria-hidden="true"
+              strokeWidth={2.2}
+            />
+            <blockquote className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--ink)] sm:text-[13px]">
           Raya sangat mengidolakan Rosé BLACKPINK. Ia sudah menabung sejak
           lama untuk membeli album solo Rosé yang berjudul{" "}
           <em className="font-semibold">&ldquo;rosie&rdquo;</em>. Harga album{" "}
@@ -57,7 +68,9 @@ export function ProblemHeroCard() {
           juga memiliki uang yang ia simpan sendiri sebesar{" "}
           <strong>Rp500.000</strong>.
         </blockquote>
-        <figcaption className="mt-3 border-t border-[var(--border-subtle)] pt-2.5 text-[13px] font-bold text-[var(--ink)]">
+          </div>
+        </div>
+        <figcaption className="border-t border-[var(--border-subtle)] px-4 pb-3.5 pt-2.5 text-[13px] font-bold text-[var(--ink)]">
           Menurutmu, apakah Raya bisa membeli album{" "}
           <em>&ldquo;rosie&rdquo;</em> tersebut? 🤔
         </figcaption>
