@@ -9,11 +9,8 @@ export function ProblemHeroCard() {
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
         <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]">
           <Music className="h-4 w-4" strokeWidth={2.2} />
-          Pengantar · Masalah Nyata
+          Pengantar
         </p>
-        <span className="rounded-md bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--ink-muted)]">
-          SMP · Kelas VII
-        </span>
       </div>
 
       {/* Cerita masalah */}
