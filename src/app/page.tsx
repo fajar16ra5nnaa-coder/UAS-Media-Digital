@@ -90,9 +90,8 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-            Penasaran kenapa kedua ruas harus selalu seimbang?{" "}
             <strong className="text-[var(--ink)]">
-              Yuk, kita jelajahi bersama lewat timbangan interaktif!
+              Ayo belajar PLSV &amp; PtLSV dengan cara yang lebih seru
             </strong>
           </p>
 
