@@ -44,22 +44,24 @@ export function ProblemHeroCard() {
         </div>
       </div>
 
-      {/* Dialog komik — bubble mengarah ke dua anak di tengah */}
-      <div className="flex flex-wrap items-start justify-center gap-2 px-4 pt-4 sm:flex-nowrap sm:gap-3">
-        <div className="rs-bubble rs-bubble--left order-1 w-[47%] sm:w-[32%]">
-          Aku ingin sekali membeli album “rosie” tetapi harganya mahal
+      {/* Dialog komik — kedua bubble di ATAS dua anak agar kiri-kanan seimbang */}
+      <div className="px-4 pt-4">
+        <div className="mx-auto grid max-w-md grid-cols-2 items-stretch gap-2 sm:gap-3">
+          <div className="rs-bubble rs-bubble--left">
+            Aku ingin sekali membeli album “rosie” tetapi harganya mahal
+          </div>
+          <div className="rs-bubble rs-bubble--right">
+            Memangnya berapa jumlah uangmu, Raya?
+          </div>
         </div>
-        <div className="rs-bubble rs-bubble--right order-2 w-[47%] sm:order-3 sm:w-[32%]">
-          Memangnya berapa jumlah uangmu, Raya?
-        </div>
-        <div className="order-3 flex w-full justify-center pt-1 sm:order-2 sm:w-auto sm:flex-1 sm:pt-0">
+        <div className="mt-3 flex justify-center">
           <Image
             src="/images/raya-teman.png"
             alt="Raya (baju hijau, kuncir tinggi) berbincang dengan temannya (baju ungu, kilat kuning) yang sedang berpikir"
             width={520}
             height={475}
             draggable={false}
-            className="w-28 select-none mix-blend-multiply sm:w-32 lg:w-36"
+            className="w-32 select-none mix-blend-multiply sm:w-36 lg:w-40"
           />
         </div>
       </div>
