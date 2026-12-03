@@ -117,7 +117,7 @@ export default function HomePage() {
       <section className="mt-14">
         <div className="border-b border-[var(--border)] pb-4">
           <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
-            Tujuh Modul Interaktif RuasSetara
+            Tujuh fitur yang dapat digunakan di RuasSetara
           </h2>
         </div>
 
@@ -131,15 +131,7 @@ export default function HomePage() {
                 className="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition hover:border-[var(--cobalt)] hover:shadow-xs"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[var(--ink-subtle)]">
-                      MODUL {mod.code}
-                    </span>
-                    <span className="rounded-md bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-muted)]">
-                      {mod.tag}
-                    </span>
-                  </div>
-                  <div className="mt-3 flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--cobalt-soft)] text-[var(--cobalt)] transition group-hover:bg-[var(--cobalt)] group-hover:text-white">
                       <Icon className="h-4.5 w-4.5" />
                     </div>
@@ -150,7 +142,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--cobalt)]">
-                  Buka Modul
+                  Klik di sini
                   <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
                 </div>
               </Link>
