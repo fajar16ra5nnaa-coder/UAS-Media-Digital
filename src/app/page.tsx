@@ -10,7 +10,7 @@ import {
   Scale,
   Trophy,
 } from "lucide-react";
-import { MiniBalanceDemo } from "@/components/MiniBalanceDemo";
+import { ProblemHeroCard } from "@/components/ProblemHeroCard";
 
 const MODULES = [
   {
@@ -109,7 +109,7 @@ export default function HomePage() {
 
         {/* Interactive Mini-Balance above the fold */}
         <div className="lg:col-span-5">
-          <MiniBalanceDemo />
+          <ProblemHeroCard />
         </div>
       </section>
 
