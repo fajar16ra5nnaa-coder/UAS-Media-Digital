@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  CircleHelp,
   EqualNot,
   Lightbulb,
-  Quote,
   RotateCcw,
   Scale,
   Sparkles,
@@ -17,47 +17,50 @@ export function ProblemHeroCard() {
   const [revealed, setRevealed] = useState(false);
 
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-        <div>
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--emerald)]">
-            Masalah Nyata · PBL
-          </span>
-          <h2 className="font-display text-base font-bold text-[var(--ink)]">
-            Raya dan Album &lsquo;rosie&rsquo;
-          </h2>
-        </div>
+    <div className="group overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
+      {/* Visual header — sampul album */}
+      <div className="relative h-36 sm:h-40">
+        <Image
+          src="/images/rosie-album.png"
+          alt="Sampul album solo Rosé BLACKPINK — 'rosie'"
+          fill
+          priority
+          sizes="(max-width: 640px) 100vw, 480px"
+          className="object-cover object-[50%_12%] transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        {/* Scrim agar teks terbaca (kontras tinggi) */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#0B1B33]/90 via-[#0B1B33]/45 to-[#0B1B33]/5"
+          aria-hidden="true"
+        />
+        {/* Chip konteks */}
+        <span className="absolute right-3 top-3 rotate-[-2deg] rounded-md bg-white/95 px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-[var(--ink)] shadow-md">
+          K-Pop · PBL
+        </span>
         {revealed && (
           <button
             type="button"
             onClick={() => setRevealed(false)}
-            className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--ink-muted)] hover:bg-[var(--surface-muted)]"
+            className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/45 px-2.5 py-1.5 text-[10px] font-semibold text-white backdrop-blur-sm transition hover:bg-black/60"
           >
             <RotateCcw className="h-3 w-3" />
             Ulangi
           </button>
         )}
+        <div className="absolute inset-0 flex flex-col justify-end p-4">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">
+            Masalah Nyata · PBL
+          </span>
+          <h2 className="mt-0.5 font-display text-2xl font-extrabold leading-tight text-white drop-shadow-sm">
+            Raya dan Album &lsquo;rosie&rsquo;
+          </h2>
+        </div>
       </div>
 
-      {/* Cerita masalah */}
-      <figure className="mt-4 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]">
-        <div className="flex gap-4 p-4">
-          {/* Sampul album */}
-          <Image
-            src="/images/rosie-album.png"
-            alt="Sampul album solo Rosé BLACKPINK — 'rosie'"
-            width={256}
-            height={256}
-            className="h-24 w-24 shrink-0 rounded-lg border border-[var(--border-subtle)] object-cover shadow-md sm:h-32 sm:w-32"
-          />
-          <div className="min-w-0">
-            <Quote
-              className="h-5 w-5 text-[var(--cobalt)]/40"
-              aria-hidden="true"
-              strokeWidth={2.2}
-            />
-            <blockquote className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--ink)] sm:text-[13px]">
+      {/* Isi kartu */}
+      <div className="space-y-3 p-4">
+        {/* Cerita masalah */}
+        <blockquote className="rounded-lg border-l-4 border-[var(--cobalt)] bg-[var(--surface-muted)] px-3.5 py-3 text-[12.5px] leading-relaxed text-[var(--ink)] sm:text-[13px]">
           Raya sangat mengidolakan Rosé BLACKPINK. Ia sudah menabung sejak
           lama untuk membeli album solo Rosé yang berjudul{" "}
           <em className="font-semibold">&ldquo;rosie&rdquo;</em>. Harga album{" "}
@@ -68,13 +71,18 @@ export function ProblemHeroCard() {
           juga memiliki uang yang ia simpan sendiri sebesar{" "}
           <strong>Rp500.000</strong>.
         </blockquote>
-          </div>
+
+        {/* Pertanyaan pemantik */}
+        <div className="flex items-start gap-2 rounded-lg border border-[var(--ochre-border)] bg-[var(--ochre-bg)] px-3 py-2.5">
+          <CircleHelp
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ochre-ink)]"
+            strokeWidth={2.2}
+          />
+          <p className="text-[13px] font-bold leading-snug text-[var(--ochre-ink)]">
+            Menurutmu, apakah Raya bisa membeli album{" "}
+            <em>&ldquo;rosie&rdquo;</em> tersebut?
+          </p>
         </div>
-        <figcaption className="border-t border-[var(--border-subtle)] px-4 pb-3.5 pt-2.5 text-[13px] font-bold text-[var(--ink)]">
-          Menurutmu, apakah Raya bisa membeli album{" "}
-          <em>&ldquo;rosie&rdquo;</em> tersebut? 🤔
-        </figcaption>
-      </figure>
 
       {/* Tombol aksi utama */}
       <button
@@ -82,7 +90,7 @@ export function ProblemHeroCard() {
         aria-expanded={revealed}
         aria-controls="solusi-raya"
         onClick={() => setRevealed((v) => !v)}
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--ink)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--cobalt)]"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--ink)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--cobalt)]"
       >
         {revealed ? (
           <>Sembunyikan Solusi</>
@@ -187,6 +195,7 @@ export function ProblemHeroCard() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
