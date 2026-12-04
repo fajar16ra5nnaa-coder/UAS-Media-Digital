@@ -2,8 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  AlertTriangle,
-  CheckCircle2,
   FlaskConical,
   RotateCcw,
   Scale,
@@ -330,32 +328,6 @@ export function AlgebraBalanceLab({
           <div className="mt-0.5 flex flex-wrap items-center gap-3">
             <span className="font-mono text-2xl font-bold tracking-tight text-[var(--ink)]">
               {eqText}
-            </span>
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-semibold ${
-                solved
-                  ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                  : current.isBalanced
-                  ? "bg-[var(--cobalt-soft)] text-[var(--cobalt)]"
-                  : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-              }`}
-            >
-              {solved ? (
-                <>
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  Selesai · x = {solution ? formatRat(solution) : ""}
-                </>
-              ) : current.isBalanced ? (
-                <>
-                  <Scale className="h-3.5 w-3.5" />
-                  Seimbang (=)
-                </>
-              ) : (
-                <>
-                  <AlertTriangle className="h-3.5 w-3.5" />
-                  Tidak Seimbang ({current.relation})
-                </>
-              )}
             </span>
           </div>
           {missionDescription && (

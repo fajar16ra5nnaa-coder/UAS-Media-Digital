@@ -110,7 +110,7 @@ export default function SandboxPage() {
                   : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
               }`}
             >
-              10 Misi Terpandu ({completedIds.length}/10)
+              10 PLSV ({completedIds.length}/10)
             </button>
             <button
               type="button"
@@ -254,8 +254,6 @@ export default function SandboxPage() {
             leftC={currentMission.leftC}
             rightX={currentMission.rightX}
             rightC={currentMission.rightC}
-            missionLabel={`Misi ${currentMission.number} · Tingkat ${currentMission.difficulty} — ${currentMission.title}`}
-            missionDescription={currentMission.description}
             onSolved={() => markCompleted(currentMission.id)}
           />
         ) : (
