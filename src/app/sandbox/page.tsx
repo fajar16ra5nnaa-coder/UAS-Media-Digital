@@ -150,7 +150,7 @@ export default function SandboxPage() {
                 >
                   <div className="flex w-full items-center justify-between">
                     <span className="font-mono text-xs font-bold text-[var(--ink)]">
-                      M{m.number}
+                      PLSV{m.number}
                     </span>
                     {done && (
                       <CheckCircle2 className="h-3.5 w-3.5 text-[var(--emerald)]" />
