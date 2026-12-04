@@ -90,17 +90,12 @@ export default function SandboxPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 md:flex-row md:items-end">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-            Modul 01 · Kesetimbangan
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
-            Lab Persamaan (PLSV)
+          <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
+            Lab Persamaan Linear Satu Variabel (PLSV)
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-[var(--ink-muted)]">
             Temukan nilai <code className="font-mono font-bold">x</code> dengan
-            melakukan operasi yang sama pada kedua ruas. Lihat bagaimana
-            persamaan berubah langkah demi langkah hingga dapat menemukan
-            nilai <code className="font-mono font-bold">x</code>.
+            melakukan operasi yang sama pada kedua ruas.
           </p>
         </div>
 
