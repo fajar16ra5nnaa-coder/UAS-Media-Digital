@@ -6,12 +6,6 @@ import { PTLSV_MISSIONS } from "@/lib/content/ptlsv-missions";
 import { InequalityBalanceLab } from "./InequalityBalanceLab";
 import type { IneqRelation } from "@/lib/math/ineq-engine";
 
-const DIFFICULTY_STYLE: Record<string, string> = {
-  Dasar: "bg-[var(--emerald-soft)] text-[var(--emerald)]",
-  Menengah: "bg-[var(--ochre-bg)] text-[var(--ochre-ink)]",
-  Lanjut: "bg-[var(--vermilion-soft)] text-[var(--vermilion)]",
-};
-
 interface PtlsvLabProps {
   mode: "missions" | "custom";
   completedIds: string[];
@@ -69,45 +63,43 @@ export function PtlsvLab({ mode, completedIds, onMarkCompleted }: PtlsvLabProps)
       {mode === "missions" ? (
         <>
           {/* Pilih misi */}
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {PTLSV_MISSIONS.map((m) => {
-              const done = completedIds.includes(m.id);
-              const active = selectedId === m.id;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setSelectedId(m.id)}
-                  aria-pressed={active}
-                  className={`group relative rounded-xl border p-2.5 text-left transition ${
-                    active
-                      ? "border-[var(--cobalt)] bg-[var(--cobalt-soft)] ring-2 ring-[var(--cobalt)]/25"
-                      : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--cobalt)]/50"
-                  }`}
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-bold text-[var(--ink-subtle)]">
-                      MISI {m.number}
-                    </span>
-                    {done ? (
-                      <CheckCircle2 className="h-4 w-4 text-[var(--emerald)]" />
-                    ) : (
-                      <span
-                        className={`rounded-full px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide ${DIFFICULTY_STYLE[m.difficulty]}`}
-                      >
-                        {m.difficulty}
+          <div className="mt-5">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+              {PTLSV_MISSIONS.map((m) => {
+                const done = completedIds.includes(m.id);
+                const active = selectedId === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setSelectedId(m.id)}
+                    aria-pressed={active}
+                    className={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition ${
+                      active
+                        ? "border-[var(--cobalt)] bg-[var(--cobalt-soft)] ring-1 ring-[var(--cobalt)]"
+                        : done
+                        ? "border-[var(--emerald)]/40 bg-[var(--emerald-soft)]/50 hover:border-[var(--emerald)]"
+                        : "border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
+                    }`}
+                  >
+                    <div className="flex w-full items-center justify-between">
+                      <span className="font-mono text-xs font-bold text-[var(--ink)]">
+                        PtLSV{m.number}
                       </span>
-                    )}
-                  </span>
-                  <span className="mt-1 block text-[11px] font-semibold leading-tight text-[var(--ink)]">
-                    {m.title}
-                  </span>
-                </button>
-              );
-            })}
+                      {done && (
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[var(--emerald)]" />
+                      )}
+                    </div>
+                    <span className="mt-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
+                      {m.difficulty}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-5">
             <InequalityBalanceLab
               key={currentMission.id}
               leftX={currentMission.leftX}
@@ -115,8 +107,6 @@ export function PtlsvLab({ mode, completedIds, onMarkCompleted }: PtlsvLabProps)
               rightX={currentMission.rightX}
               rightC={currentMission.rightC}
               relation={currentMission.relation}
-              missionLabel={`Misi ${currentMission.number} · ${currentMission.title}`}
-              missionDescription={currentMission.description}
               onSolved={() => markCompleted(currentMission.id)}
             />
           </div>

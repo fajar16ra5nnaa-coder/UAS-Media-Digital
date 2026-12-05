@@ -5,7 +5,6 @@ import {
   EqualNot,
   Spline,
   ClipboardCheck,
-  Sparkle,
   PencilRuler,
 } from "lucide-react";
 import { PtlsvLab } from "@/components/ptlsv/PtlsvLab";
@@ -72,8 +71,7 @@ export function PertidaksamaanClient() {
                   : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
               }`}
             >
-              <Sparkle className="h-3.5 w-3.5" />
-              8 Misi Terpandu ({completedIds.length}/8)
+              8 PtLSV ({completedIds.length}/8)
             </button>
             <button
               type="button"

@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeftRight,
-  CheckCircle2,
   RotateCcw,
   Sparkles,
   Undo2,
@@ -322,24 +321,6 @@ export function InequalityBalanceLab({
           <div className="mt-0.5 flex flex-wrap items-center gap-3">
             <span className="font-mono text-2xl font-bold tracking-tight text-[var(--ink)]">
               {ineqText}
-            </span>
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-semibold ${
-                solved
-                  ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                  : "bg-[var(--cobalt-soft)] text-[var(--cobalt)]"
-              }`}
-            >
-              {solved && solutionRelation && solutionBoundary ? (
-                <>
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Selesai · x{" "}
-                  {relationSymbol(solutionRelation)} {solutionBoundary}
-                </>
-              ) : (
-                <>
-                  <ArrowLeftRight className="h-3.5 w-3.5" /> Pertidaksamaan aktif
-                </>
-              )}
             </span>
           </div>
           {missionDescription && (
