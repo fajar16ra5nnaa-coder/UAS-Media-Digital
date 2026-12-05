@@ -49,19 +49,15 @@ export function PertidaksamaanClient() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 md:flex-row md:items-end">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-            Modul 02 · Ketidaksetimbangan
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
             Lab Pertidaksamaan Linear
-            <span className="text-[var(--cobalt)]"> Satu Variabel</span>
+            <span className="text-[var(--cobalt)]"> Satu Variabel (PtLSV)</span>
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
-            Kalau PLSV bicara tentang dua ruas yang{" "}
-            <strong>setimbang</strong>, PtLSV bicara tentang dua ruas yang{" "}
-            <strong>salah satunya lebih berat</strong>. Di sini kamu bisa
-            menimbang pertidaksamaan, membalik tanda dengan benar, dan membaca
-            solusinya di garis bilangan.
+            Temukan nilai <code className="font-mono font-bold">x</code> dengan
+            melakukan operasi yang sama pada kedua ruas pertidaksamaan.
+            Perhatikan bagaimana tanda pertidaksamaan berubah ketika dikali atau
+            dibagi bilangan negatif.
           </p>
         </div>
 
