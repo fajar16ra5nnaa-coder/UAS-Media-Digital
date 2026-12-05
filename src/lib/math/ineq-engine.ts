@@ -46,6 +46,11 @@ export interface InequalityState {
   readonly left: LinearSide;
   readonly right: LinearSide;
   readonly relation: IneqRelation;
+  /**
+   * false bila pernah ada operasi satu ruas — pertidaksamaan tidak lagi
+   * ekuivalen dengan soal awal sehingga tidak boleh menandai misi selesai.
+   */
+  readonly equivalent: boolean;
   readonly history: readonly IneqStep[];
 }
 
@@ -142,6 +147,7 @@ export function createInequality(
     left,
     right,
     relation,
+    equivalent: true,
     history: [
       {
         expression: formatInequality(left, right, relation),
@@ -288,6 +294,52 @@ export function applyIneqBothSides(
   };
 }
 
+/**
+ * Operasi SATU RUAS — mode eksperimen (bukan transformasi ekuivalen).
+ * Hanya salah satu ruas yang diubah; tanda relasi tetap, tetapi himpunan
+ * penyelesaian BERUBAH sehingga `equivalent` ditandai false.
+ */
+export function applyIneqSingleSide(
+  state: InequalityState,
+  side: "left" | "right",
+  deltaX: number,
+  deltaC: number
+): InequalityState {
+  const dx = rat(deltaX);
+  const dc = rat(deltaC);
+
+  const nextLeft: LinearSide =
+    side === "left"
+      ? { x: addRat(state.left.x, dx), c: addRat(state.left.c, dc) }
+      : state.left;
+
+  const nextRight: LinearSide =
+    side === "right"
+      ? { x: addRat(state.right.x, dx), c: addRat(state.right.c, dc) }
+      : state.right;
+
+  const sideLabel = side === "left" ? "ruas kiri saja" : "ruas kanan saja";
+  const parts: string[] = [];
+  if (deltaX !== 0) parts.push(deltaX > 0 ? `+${deltaX}x` : `${deltaX}x`);
+  if (deltaC !== 0) parts.push(deltaC > 0 ? `+${deltaC}` : `${deltaC}`);
+
+  return {
+    ...state,
+    left: nextLeft,
+    right: nextRight,
+    equivalent: false,
+    history: [
+      ...state.history,
+      {
+        expression: formatInequality(nextLeft, nextRight, state.relation),
+        operationLabel: `Eksperimen ${parts.join(" ")} di ${sideLabel} — tidak ekuivalen`,
+        flipped: false,
+        relation: state.relation,
+      },
+    ],
+  };
+}
+
 export interface CheckIsolatedResult {
   readonly solved: boolean;
   readonly relation: IneqRelation;
@@ -296,6 +348,11 @@ export interface CheckIsolatedResult {
 }
 
 export function checkIsolated(state: InequalityState): CheckIsolatedResult {
+  // Pernah operasi satu ruas → tidak ekuivalen dengan soal awal,
+  // walau x sudah terisolasi hasilnya bukan solusi soal awal.
+  if (!state.equivalent) {
+    return { solved: false, relation: state.relation, boundary: null };
+  }
   const leftIsX =
     eqRat(state.left.x, rat(1)) &&
     state.left.c.num === 0 &&

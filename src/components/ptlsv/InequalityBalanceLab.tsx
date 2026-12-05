@@ -4,12 +4,15 @@ import React, { useEffect, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeftRight,
+  FlaskConical,
   RotateCcw,
+  Scale,
   Sparkles,
   Undo2,
 } from "lucide-react";
 import {
   applyIneqBothSides,
+  applyIneqSingleSide,
   checkIsolated,
   createInequality,
   formatInequality,
@@ -133,9 +136,15 @@ export function InequalityBalanceLab({
   const [stack, setStack] = useState<InequalityState[]>(() => [
     createInequality(leftX, leftC, rightX, rightC, relation),
   ]);
+  const [controlMode, setControlMode] = useState<"both" | "single">("both");
   const [customKind, setCustomKind] =
     useState<BothSidesOp["kind"]>("sub_const");
   const [customAmount, setCustomAmount] = useState<string>("1");
+  const [singleSide, setSingleSide] = useState<"left" | "right">("left");
+  const [singleKind, setSingleKind] = useState<
+    "add_const" | "sub_const" | "add_x" | "sub_x"
+  >("sub_const");
+  const [singleAmount, setSingleAmount] = useState<string>("1");
   const [feedback, setFeedback] = useState<{
     tone: "info" | "warn" | "error" | "success";
     message: string;
@@ -245,6 +254,51 @@ export function InequalityBalanceLab({
       return;
     }
     executeBothSides({ kind: customKind, amount: parsed });
+  }
+
+  function executeSingleSide(
+    side: "left" | "right",
+    deltaX: number,
+    deltaC: number
+  ) {
+    const next = applyIneqSingleSide(current, side, deltaX, deltaC);
+    setStack((prev) => [...prev, next]);
+    setFeedback({
+      tone: "error",
+      message: `Mengubah ${
+        side === "left" ? "ruas kiri" : "ruas kanan"
+      } saja membuat pertidaksamaan tidak lagi ekuivalen dengan soal awal — solusi yang benar berubah. Urungkan langkahmu.`,
+    });
+    setActivePattern("SINGLE_SIDE_OP");
+    setUnlockedHint((prev) => (prev === 0 ? 1 : prev));
+  }
+
+  function handleSingleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const parsed = Number(singleAmount);
+    if (!Number.isFinite(parsed) || !Number.isInteger(parsed)) {
+      setFeedback({
+        tone: "error",
+        message: "Masukkan bilangan bulat untuk operasi timbangan.",
+      });
+      return;
+    }
+    if (parsed === 0) {
+      setFeedback({
+        tone: "error",
+        message: "Masukkan bilangan selain 0 agar operasi memberi perubahan.",
+      });
+      return;
+    }
+    const deltaX =
+      singleKind === "add_x" ? parsed : singleKind === "sub_x" ? -parsed : 0;
+    const deltaC =
+      singleKind === "add_const"
+        ? parsed
+        : singleKind === "sub_const"
+          ? -parsed
+          : 0;
+    executeSingleSide(singleSide, deltaX, deltaC);
   }
 
   function handleUndo() {
@@ -475,100 +529,274 @@ export function InequalityBalanceLab({
 
           {/* Operation Console */}
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-            <div className="border-b border-[var(--border-subtle)] pb-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
-                Operasi Kedua Ruas
-              </p>
-            </div>
-
-            {/* Aksi cepat */}
-            <div className="mt-3">
-              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-subtle)]">
-                Aksi Cepat
-              </div>
-              <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+              <div className="inline-flex rounded-lg bg-[var(--surface-muted)] p-1">
                 <button
                   type="button"
-                  onClick={() => executeBothSides({ kind: "add_const", amount: 1 })}
-                  className="tile-one rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90"
+                  onClick={() => setControlMode("both")}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                    controlMode === "both"
+                      ? "bg-[var(--surface)] text-[var(--cobalt)] shadow-2xs"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
                 >
-                  +1 kedua ruas
+                  <Scale className="h-3.5 w-3.5" />
+                  Operasi Pada Kedua Ruas
                 </button>
                 <button
                   type="button"
-                  onClick={() => executeBothSides({ kind: "sub_const", amount: 1 })}
-                  className="tile-neg-one rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90"
+                  onClick={() => setControlMode("single")}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                    controlMode === "single"
+                      ? "bg-[var(--surface)] text-[var(--vermilion)] shadow-2xs"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
                 >
-                  −1 kedua ruas
-                </button>
-                <button
-                  type="button"
-                  onClick={() => executeBothSides({ kind: "add_x", amount: 1 })}
-                  className="tile-x rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90"
-                >
-                  +x kedua ruas
-                </button>
-                <button
-                  type="button"
-                  onClick={() => executeBothSides({ kind: "sub_x", amount: 1 })}
-                  className="tile-neg-x rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90"
-                >
-                  −x kedua ruas
+                  <FlaskConical className="h-3.5 w-3.5" />
+                  Operasi Pada Satu Ruas
                 </button>
               </div>
             </div>
 
-            {/* Form operasi kustom */}
-            <form
-              onSubmit={handleCustomSubmit}
-              className="flex flex-wrap items-end gap-2 border-t border-[var(--border-subtle)] pt-3"
-            >
-              <div className="min-w-[170px] flex-1">
-                <label
-                  htmlFor="ineq-op-kind"
-                  className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+            {controlMode === "both" ? (
+              <div className="mt-3 space-y-3">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => executeBothSides({ kind: "add_const", amount: 1 })}
+                    className="tile-one rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90"
+                  >
+                    +1 kedua ruas
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => executeBothSides({ kind: "sub_const", amount: 1 })}
+                    className="tile-neg-one rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90"
+                  >
+                    −1 kedua ruas
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => executeBothSides({ kind: "add_x", amount: 1 })}
+                    className="tile-x rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90"
+                  >
+                    +x kedua ruas
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => executeBothSides({ kind: "sub_x", amount: 1 })}
+                    className="tile-neg-x rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90"
+                  >
+                    −x kedua ruas
+                  </button>
+                </div>
+
+                <form
+                  onSubmit={handleCustomSubmit}
+                  className="flex flex-wrap items-end gap-2 border-t border-[var(--border-subtle)] pt-3"
                 >
-                  Jenis Operasi Kedua Ruas
-                </label>
-                <select
-                  id="ineq-op-kind"
-                  value={customKind}
-                  onChange={(e) =>
-                    setCustomKind(e.target.value as BothSidesOp["kind"])
-                  }
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--ink)]"
-                >
-                  <option value="add_const">Tambah konstanta (+)</option>
-                  <option value="sub_const">Kurangi konstanta (−)</option>
-                  <option value="add_x">Tambah variabel (+ax)</option>
-                  <option value="sub_x">Kurangi variabel (−ax)</option>
-                  <option value="mul_const">Kalikan kedua ruas (×)</option>
-                  <option value="div_const">Bagi kedua ruas (÷)</option>
-                </select>
+                  <div className="min-w-[170px] flex-1">
+                    <label
+                      htmlFor="ineq-op-kind"
+                      className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+                    >
+                      Jenis Operasi Kedua Ruas
+                    </label>
+                    <select
+                      id="ineq-op-kind"
+                      value={customKind}
+                      onChange={(e) =>
+                        setCustomKind(e.target.value as BothSidesOp["kind"])
+                      }
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--ink)]"
+                    >
+                      <option value="add_const">Tambah konstanta (+)</option>
+                      <option value="sub_const">Kurangi konstanta (−)</option>
+                      <option value="add_x">Tambah variabel (+ax)</option>
+                      <option value="sub_x">Kurangi variabel (−ax)</option>
+                      <option value="mul_const">Kalikan kedua ruas (×)</option>
+                      <option value="div_const">Bagi kedua ruas (÷)</option>
+                    </select>
+                  </div>
+                  <div className="w-24">
+                    <label
+                      htmlFor="ineq-op-amount"
+                      className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+                    >
+                      Bilangan
+                    </label>
+                    <input
+                      id="ineq-op-amount"
+                      type="number"
+                      step="1"
+                      value={customAmount}
+                      onChange={(e) => setCustomAmount(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs font-semibold text-[var(--ink)]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
+                  >
+                    Terapkan Kedua Ruas
+                  </button>
+                </form>
               </div>
-              <div className="w-28">
-                <label
-                  htmlFor="ineq-op-amount"
-                  className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+            ) : (
+              <div className="mt-3 space-y-3">
+                <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+                  Coba ubah <strong>satu ruas saja</strong> dan lihat bagaimana
+                  solusi pertidaksamaan berbeda dari soal awal.
+                </p>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3">
+                    <div className="mb-2 font-mono text-[11px] font-bold uppercase text-[var(--ink)]">
+                      Hanya Ruas Kiri
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => executeSingleSide("left", 0, 1)}
+                        className="tile-one rounded px-2.5 py-1 font-mono text-xs font-bold transition hover:opacity-90"
+                      >
+                        +1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => executeSingleSide("left", 0, -1)}
+                        className="tile-neg-one rounded px-2.5 py-1 font-mono text-xs font-bold transition hover:opacity-90"
+                      >
+                        −1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => executeSingleSide("left", 1, 0)}
+                        className="tile-x rounded px-2.5 py-1 font-mono text-xs font-bold transition hover:opacity-90"
+                      >
+                        +x
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => executeSingleSide("left", -1, 0)}
+                        className="tile-neg-x rounded px-2.5 py-1 font-mono text-xs font-bold transition hover:opacity-90"
+                      >
+                        −x
+                      </button>
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3">
+                    <div className="mb-2 font-mono text-[11px] font-bold uppercase text-[var(--ink)]">
+                      Hanya Ruas Kanan
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => executeSingleSide("right", 0, 1)}
+                        className="tile-one rounded px-2.5 py-1 font-mono text-xs font-bold transition hover:opacity-90"
+                      >
+                        +1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => executeSingleSide("right", 0, -1)}
+                        className="tile-neg-one rounded px-2.5 py-1 font-mono text-xs font-bold transition hover:opacity-90"
+                      >
+                        −1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => executeSingleSide("right", 1, 0)}
+                        className="tile-x rounded px-2.5 py-1 font-mono text-xs font-bold transition hover:opacity-90"
+                      >
+                        +x
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => executeSingleSide("right", -1, 0)}
+                        className="tile-neg-x rounded px-2.5 py-1 font-mono text-xs font-bold transition hover:opacity-90"
+                      >
+                        −x
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <form
+                  onSubmit={handleSingleSubmit}
+                  className="flex flex-wrap items-end gap-2 border-t border-[var(--border-subtle)] pt-3"
                 >
-                  Bilangan
-                </label>
-                <input
-                  id="ineq-op-amount"
-                  type="number"
-                  step="1"
-                  value={customAmount}
-                  onChange={(e) => setCustomAmount(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-sm text-[var(--ink)]"
-                />
+                  <div className="min-w-[150px] flex-1">
+                    <label
+                      htmlFor="ineq-single-side"
+                      className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+                    >
+                      Ruas yang Diubah
+                    </label>
+                    <select
+                      id="ineq-single-side"
+                      value={singleSide}
+                      onChange={(e) =>
+                        setSingleSide(e.target.value as "left" | "right")
+                      }
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--ink)]"
+                    >
+                      <option value="left">Ruas Kiri Saja</option>
+                      <option value="right">Ruas Kanan Saja</option>
+                    </select>
+                  </div>
+                  <div className="min-w-[170px] flex-1">
+                    <label
+                      htmlFor="ineq-single-kind"
+                      className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+                    >
+                      Jenis Operasi Satu Ruas
+                    </label>
+                    <select
+                      id="ineq-single-kind"
+                      value={singleKind}
+                      onChange={(e) =>
+                        setSingleKind(
+                          e.target.value as
+                            | "add_const"
+                            | "sub_const"
+                            | "add_x"
+                            | "sub_x"
+                        )
+                      }
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--ink)]"
+                    >
+                      <option value="sub_const">Kurangi konstanta (−)</option>
+                      <option value="add_const">Tambah konstanta (+)</option>
+                      <option value="sub_x">Kurangi variabel (−ax)</option>
+                      <option value="add_x">Tambah variabel (+ax)</option>
+                    </select>
+                  </div>
+                  <div className="w-24">
+                    <label
+                      htmlFor="ineq-single-amount"
+                      className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+                    >
+                      Bilangan
+                    </label>
+                    <input
+                      id="ineq-single-amount"
+                      type="number"
+                      step="1"
+                      value={singleAmount}
+                      onChange={(e) => setSingleAmount(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs font-semibold text-[var(--ink)]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
+                  >
+                    Terapkan Satu Ruas
+                  </button>
+                </form>
               </div>
-              <button
-                type="submit"
-                className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-bold text-white transition hover:bg-[var(--cobalt-dark,#1E40AF)]"
-              >
-                Terapkan
-              </button>
-            </form>
+            )}
 
           </div>
         </div>

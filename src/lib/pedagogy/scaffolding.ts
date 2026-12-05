@@ -354,6 +354,7 @@ export type IneqScaffoldPattern =
   | "SIGN_FLIP_NEGATIVE"
   | "DIVIDE_BY_ZERO"
   | "PRODUCES_FRACTION"
+  | "SINGLE_SIDE_OP"
   | "GENERAL_STUCK";
 
 function analyzeInequalityFocus(state: InequalityState): {
@@ -505,6 +506,30 @@ export function getContingentScaffoldingForInequality(
           tag: "Jembatan Konseptual (Anghileri L3)",
           title: "Level 3: Contoh Analog Strategi Efisien",
           body: "Contoh: Pada 5x + 2 > 17, kurangi 2 di kedua ruas dulu → 5x > 15, baru bagi dengan 5 (positif, tanda tetap) → x > 3. Bilangan tetap bulat di setiap langkah.",
+        },
+      ];
+      break;
+
+    case "SINGLE_SIDE_OP":
+      focusTarget = "balance_restoration";
+      allLevels = [
+        {
+          level: 1,
+          tag: "Bantuan Visual (Anghileri L1)",
+          title: "Level 1: Operasi Harus pada Kedua Ruas",
+          body: "Pertidaksamaan hanya ekuivalen (setara) bila operasi yang SAMA diterapkan pada KEDUA ruas. Mengubah satu ruas saja mengubah himpunan penyelesaian — garis bilanganmu bergeser dari soal awal.",
+        },
+        {
+          level: 2,
+          tag: "Pertanyaan Reflektif (Anghileri L2)",
+          title: "Level 2: Pertanyaan Pemandu Kesetaraan",
+          body: "Ruas mana yang baru kamu ubah? Agar solusi tetap sah, terapkan operasi yang sama pada ruas lain — atau Urungkan (Undo) langkahmu lalu gunakan panel Operasi Pada Kedua Ruas.",
+        },
+        {
+          level: 3,
+          tag: "Jembatan Konseptual (Anghileri L3)",
+          title: "Level 3: Contoh Analog Kesetaraan",
+          body: "Contoh: x + 5 > 12 (solusi x > 7). Kurangi 5 hanya di ruas kiri → x > 12 (salah!). Kurangi 5 di kedua ruas → x > 7 (benar, tanda tetap).",
         },
       ];
       break;
