@@ -271,7 +271,8 @@ export default function SandboxPage() {
       {/* Next Step Footer Bar */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
         <div className="text-xs text-[var(--ink-muted)]">
-          Masih bingung dengan langkah-langkahnya? Yuk, tanyakan!
+          Masih ada langkah yang belum dipahami? Jangan ragu untuk bertanya
+          kepada guru atau temanmu!
         </div>
         <div className="flex flex-wrap gap-2">
           {user ? (
