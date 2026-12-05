@@ -49,9 +49,8 @@ export function PertidaksamaanClient() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 md:flex-row md:items-end">
         <div>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
-            Lab Pertidaksamaan Linear
-            <span className="text-[var(--cobalt)]"> Satu Variabel (PtLSV)</span>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
+            Lab Pertidaksamaan Linear Satu Variabel (PtLSV)
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
             Temukan nilai <code className="font-mono font-bold">x</code> dengan
