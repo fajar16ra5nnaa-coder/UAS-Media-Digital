@@ -140,6 +140,11 @@ export function AlgebraBalanceLab({
   const [controlMode, setControlMode] = useState<"both" | "single">("both");
   const [customKind, setCustomKind] = useState<BothSidesOp["kind"]>("sub_const");
   const [customAmount, setCustomAmount] = useState<string>("1");
+  const [singleSide, setSingleSide] = useState<"left" | "right">("left");
+  const [singleKind, setSingleKind] = useState<
+    "add_const" | "sub_const" | "add_x" | "sub_x"
+  >("sub_const");
+  const [singleAmount, setSingleAmount] = useState<string>("1");
   const [feedback, setFeedback] = useState<{
     tone: "info" | "warn" | "error" | "success";
     message: string;
@@ -260,6 +265,34 @@ export function AlgebraBalanceLab({
       return;
     }
     executeBothSides({ kind: customKind, amount: parsed });
+  }
+
+  function handleSingleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const parsed = Number(singleAmount);
+    if (!Number.isFinite(parsed) || !Number.isInteger(parsed)) {
+      setFeedback({
+        tone: "error",
+        message: "Masukkan bilangan bulat untuk operasi timbangan.",
+      });
+      return;
+    }
+    if (parsed === 0) {
+      setFeedback({
+        tone: "error",
+        message: "Masukkan bilangan selain 0 agar operasi memberi perubahan.",
+      });
+      return;
+    }
+    const deltaX =
+      singleKind === "add_x" ? parsed : singleKind === "sub_x" ? -parsed : 0;
+    const deltaC =
+      singleKind === "add_const"
+        ? parsed
+        : singleKind === "sub_const"
+          ? -parsed
+          : 0;
+    executeSingleSide(singleSide, deltaX, deltaC);
   }
 
   function handleUndo() {
@@ -499,7 +532,7 @@ export function AlgebraBalanceLab({
                   }`}
                 >
                   <Scale className="h-3.5 w-3.5" />
-                  Operasi Kedua Ruas (Setara)
+                  Operasi Pada Kedua Ruas
                 </button>
                 <button
                   type="button"
@@ -511,7 +544,7 @@ export function AlgebraBalanceLab({
                   }`}
                 >
                   <FlaskConical className="h-3.5 w-3.5" />
-                  Eksperimen Satu Ruas
+                  Operasi Pada Satu Ruas
                 </button>
               </div>
             </div>
@@ -520,9 +553,6 @@ export function AlgebraBalanceLab({
               <div className="mt-3 space-y-3">
                 {/* Quick Tactile Buttons */}
                 <div>
-                  <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-subtle)]">
-                    Aksi Cepat (Kedua Ruas Sekaligus)
-                  </div>
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
@@ -695,6 +725,81 @@ export function AlgebraBalanceLab({
                     </div>
                   </div>
                 </div>
+
+                {/* Custom Single-Side Operation Form */}
+                <form
+                  onSubmit={handleSingleSubmit}
+                  className="flex flex-wrap items-end gap-2 border-t border-[var(--border-subtle)] pt-3"
+                >
+                  <div className="min-w-[140px] flex-1">
+                    <label
+                      htmlFor="single-side"
+                      className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+                    >
+                      Ruas yang Diubah
+                    </label>
+                    <select
+                      id="single-side"
+                      value={singleSide}
+                      onChange={(e) =>
+                        setSingleSide(e.target.value as "left" | "right")
+                      }
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--ink)]"
+                    >
+                      <option value="left">Ruas Kiri</option>
+                      <option value="right">Ruas Kanan</option>
+                    </select>
+                  </div>
+                  <div className="min-w-[170px] flex-1">
+                    <label
+                      htmlFor="single-kind"
+                      className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+                    >
+                      Jenis Operasi Satu Ruas
+                    </label>
+                    <select
+                      id="single-kind"
+                      value={singleKind}
+                      onChange={(e) =>
+                        setSingleKind(
+                          e.target.value as
+                            | "add_const"
+                            | "sub_const"
+                            | "add_x"
+                            | "sub_x"
+                        )
+                      }
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--ink)]"
+                    >
+                      <option value="add_const">Tambah konstanta (+)</option>
+                      <option value="sub_const">Kurangi konstanta (−)</option>
+                      <option value="add_x">Tambah variabel (+ax)</option>
+                      <option value="sub_x">Kurangi variabel (−ax)</option>
+                    </select>
+                  </div>
+                  <div className="w-24">
+                    <label
+                      htmlFor="single-amount"
+                      className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+                    >
+                      Bilangan
+                    </label>
+                    <input
+                      id="single-amount"
+                      type="number"
+                      step="1"
+                      value={singleAmount}
+                      onChange={(e) => setSingleAmount(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs font-semibold text-[var(--ink)]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
+                  >
+                    Terapkan Satu Ruas
+                  </button>
+                </form>
               </div>
             )}
           </div>
