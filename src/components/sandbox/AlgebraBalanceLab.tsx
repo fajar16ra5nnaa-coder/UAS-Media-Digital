@@ -648,10 +648,8 @@ export function AlgebraBalanceLab({
             ) : (
               <div className="mt-3 space-y-3">
                 <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-                  Mode Eksperimen: Coba ubah <strong>satu ruas saja</strong>{" "}
-                  untuk mengamati secara langsung mengapa operasi tidak simetris
-                  membuat timbangan miring dan merusak tanda{" "}
-                  <code className="font-mono font-bold">=</code>.
+                  Coba ubah <strong>satu ruas saja</strong> dan lihat bagaimana
+                  timbangan menjadi tidak seimbang.
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3">
