@@ -706,7 +706,7 @@ export function AlgebraBalanceLab({
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
               <h3 className="font-display text-sm font-bold text-[var(--ink)]">
-                Jejak Simbolik Persamaan Setara (↔)
+                Langkah-langkah penyelesaian
               </h3>
               <span className="font-mono text-[11px] text-[var(--ink-subtle)]">
                 {current.history.length - 1} langkah
