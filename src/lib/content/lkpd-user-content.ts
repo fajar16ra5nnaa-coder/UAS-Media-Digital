@@ -335,8 +335,8 @@ export const LKS1_CONTENT = {
     statement: "Enam dikurangi suatu bilangan x menghasilkan 2.",
     formula: "6 − x = 2",
     variable: "x",
-    trueClosed: "6 − 4 = 2 (Benar)",
-    falseClosed: "6 − 3 = 2 (Salah)",
+    trueClosed: "6 − 4 = 2",
+    falseClosed: "6 − 5 = 2",
   },
   openSentenceTable: [
     {
@@ -382,16 +382,9 @@ export const LKS1_CONTENT = {
     },
     {
       id: "ag2_3",
-      text: "Untuk mengubah kalimat terbuka menjadi kalimat tertutup dilakukan dengan memberikan nilai pada variabel sehingga dapat ditentukan nilai kebenarannya.",
+      text: "Untuk mengubah kalimat terbuka menjadi kalimat tertutup dilakukan dengan memberikan nilai pada variabel sehingga kalimat tersebut dapat ditentukan nilai kebenarannya (benar atau salah).",
       expected: "ya",
       explanation: "Tepat!",
-    },
-    {
-      id: "ag2_4",
-      text: "Nilai yang menggantikan variabel dan membuat kalimat bernilai benar disebut suatu penyelesaian, dan kumpulan penyelesaian disebut himpunan penyelesaian.",
-      expected: "ya",
-      explanation:
-        "Tepat! Jika tidak ada nilai yang memenuhi, himpunan penyelesaiannya ditulis {} atau ∅.",
     },
   ] as readonly YesNoStatement[],
   plsvClassifyItems: [
@@ -433,18 +426,77 @@ export const LKS1_CONTENT = {
   definitionStatements: [
     {
       id: "def1",
-      text: "Persamaan linear satu variabel (PLSV) adalah kalimat terbuka yang memuat tanda sama dengan (=) dan mengandung satu variabel yang berderajat satu (berpangkat satu), dengan bentuk umum ax + b = c (a ≠ 0).",
+      text: "Persamaan linear satu variabel adalah suatu kalimat terbuka yang memuat tanda sama dengan (=) dan mengandung satu variabel yang berderajat satu atau berpangkat satu.",
       expected: "ya",
       explanation: "Benar! Itulah definisi formal dan bentuk umum PLSV.",
     },
     {
       id: "def2",
-      text: "Kalimat terbuka yang memuat tanda pertidaksamaan (<, >, ≤, ≥) atau variabel berpangkat 2 tetap termasuk PLSV asalkan hanya memiliki satu variabel.",
+      text: "Kalimat terbuka yang memuat tanda pertidaksamaan atau berpangkat lebih dari satu juga termasuk persamaan linear satu variabel selama hanya memuat satu variabel saja.",
       expected: "tidak",
       explanation:
         "Tidak! Tanda pertidaksamaan membentuk PtLSV, sedangkan pangkat 2 membentuk persamaan kuadrat.",
     },
   ] as readonly YesNoStatement[],
+  solutionTable: [
+    {
+      id: "sol1",
+      statement: "Selisih 10 dengan bilangan x sama dengan 3.",
+      open: "10 − x = 3",
+      closed: ["10 − 7 = 3"],
+      solutions: ["x = 7"],
+      solutionSet: "{7}",
+    },
+    {
+      id: "sol2",
+      statement: "Bilangan y merupakan bilangan prima yang kurang dari 8",
+      open: "y < 8, y bilangan prima",
+      closed: [
+        "2 < 8,2 bilangan prima",
+        "3 < 8,3 bilangan prima",
+        "5 < 8,5 bilangan prima",
+        "7 < 8,7 bilangan prima",
+      ],
+      solutions: ["y = 2", "y = 3", "y = 5", "y = 7"],
+      solutionSet: "{2,3,5,7}",
+    },
+    {
+      id: "sol3",
+      statement: "Bilangan z merupakan bilangan positif yang kurang dari nol",
+      open: "z < 0, z bilangan positif",
+      closed: [
+        "Tidak ada z yang memenuhi sehingga menjadi kalimat tertutup yang bernilai benar",
+      ],
+      solutions: ["Tidak ada"],
+      solutionSet: "{} atau ∅",
+    },
+  ],
+  solutionStatements: [
+    {
+      id: "sols1",
+      text: "Suatu pernyataan yang belum dapat ditentukan nilai kebenarannya dapat diubah dalam bentuk kalimat terbuka. Kalimat terbuka mengandung sebuah variabel. Variabel tersebut dapat diganti dengan suatu bilangan dan menjadi suatu kalimat tertutup. Nilai yang menggantikan variabel dan menjadikan kalimat tertutup bernilai benar disebut suatu penyelesaian. Kumpulan dari penyelesaian itu disebut himpunan penyelesaian.",
+      expected: "ya",
+      explanation:
+        "Tepat! Nilai yang memenuhi kalimat tertutup disebut penyelesaian, dan kumpulannya adalah himpunan penyelesaian.",
+    },
+    {
+      id: "sols2",
+      text: "Terdapat kalimat terbuka yang tidak memiliki pengganti nilai variabel sehingga kalimatnya menjadi bernilai benar. Dengan demikian, himpunan penyelesaiannya berupa himpunan kosong dan dituliskan dengan {} atau ∅.",
+      expected: "ya",
+      explanation:
+        "Tepat! Jika tidak ada nilai yang memenuhi, himpunan penyelesaiannya ditulis {} atau ∅.",
+    },
+  ] as readonly YesNoStatement[],
+  plsvExampleEquations: {
+    plsv: [
+      "7 − x = 17",
+      "7y + 1 = 8 − 2y",
+      "20 = x(4 + 1)",
+      "2(v − 8) = 2v + 6",
+      "4 − t = t(a + 1)",
+    ],
+    bukan: ["2x + 8 > 4 − x", "x − 3y = 23", "y² + 1 = 17", "k − 15 ≤ 8", "2 − 3v² = 16"],
+  },
   basketballWorkedExample: {
     equation: "2x + 3 = 9 + x",
     steps: [

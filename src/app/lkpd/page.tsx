@@ -71,6 +71,7 @@ function computeLksScore(
     for (const s of [
       ...LKS1_CONTENT.agreementGroup1,
       ...LKS1_CONTENT.agreementGroup2,
+      ...LKS1_CONTENT.solutionStatements,
       ...LKS1_CONTENT.definitionStatements,
       ...LKS1_CONTENT.equivalenceProperties,
     ]) {

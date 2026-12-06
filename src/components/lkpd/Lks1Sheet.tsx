@@ -18,7 +18,6 @@ import {
 } from "@/lib/content/lkpd-user-content";
 import { NeracaIllustration } from "@/components/math/CurriculumDiagrams";
 import {
-  PlsvClassifyBlock,
   ReflectionBlock,
   SectionBadge,
   StepAuditCard,
@@ -461,140 +460,410 @@ export function Lks1Sheet({
           title="Kalimat Terbuka, Kalimat Tertutup, Himpunan Penyelesaian & Ciri PLSV"
         />
 
-        {/* Open Sentence Table */}
-        <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-          <table className="w-full min-w-[600px] border-collapse text-left text-xs">
-            <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--surface-muted)] font-mono text-[11px] uppercase text-[var(--ink-subtle)]">
-                <th className="p-2.5">Pernyataan</th>
-                <th className="p-2.5">Kalimat Terbuka</th>
-                <th className="p-2.5">Variabel</th>
-                <th className="p-2.5">Contoh Bernilai Benar</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border-subtle)] bg-white">
-              <tr className="bg-[var(--cobalt-soft)]/30">
-                <td className="p-2.5 font-medium">
-                  {LKS1_CONTENT.openSentenceExample.statement}{" "}
-                  <span className="font-mono text-[10px] text-[var(--cobalt)]">
-                    (Contoh)
-                  </span>
-                </td>
-                <td className="p-2.5 font-mono font-bold">
-                  {LKS1_CONTENT.openSentenceExample.formula}
-                </td>
-                <td className="p-2.5 font-mono font-bold">
-                  {LKS1_CONTENT.openSentenceExample.variable}
-                </td>
-                <td className="p-2.5 font-mono">
-                  {LKS1_CONTENT.openSentenceExample.trueClosed}
-                </td>
-              </tr>
-              {LKS1_CONTENT.openSentenceTable.map((row) => {
-                const formulaVal = answers[`${row.id}_f`] ?? "";
-                const varVal = answers[`${row.id}_v`] ?? "";
-                const formulaOk = isAcceptedMathAnswer(
-                  formulaVal,
-                  row.acceptedFormulas
-                );
-                const varOk =
-                  varVal.trim().toLowerCase() === row.expectedVar.toLowerCase();
-
-                return (
-                  <tr key={row.id}>
-                    <td className="p-2.5 text-[var(--ink)]">{row.statement}</td>
-                    <td className="p-2.5">
-                      <input
-                        type="text"
-                        value={formulaVal}
-                        onChange={(e) =>
-                          setAnswer(`${row.id}_f`, e.target.value)
-                        }
-                        placeholder="misal: y + 2 > 15"
-                        className="w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
-                      />
-                      {checked && (
-                        <div
-                          className={`mt-1 text-[11px] font-semibold ${
-                            formulaOk
-                              ? "text-[var(--emerald)]"
-                              : "text-[var(--vermilion)]"
-                          }`}
-                        >
-                          Kunci: {row.expectedFormula}
-                        </div>
-                      )}
-                    </td>
-                    <td className="p-2.5">
-                      <input
-                        type="text"
-                        value={varVal}
-                        onChange={(e) =>
-                          setAnswer(`${row.id}_v`, e.target.value)
-                        }
-                        placeholder="huruf"
-                        className="w-16 rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
-                      />
-                      {checked && (
-                        <div
-                          className={`mt-1 text-[11px] font-semibold ${
-                            varOk
-                              ? "text-[var(--emerald)]"
-                              : "text-[var(--vermilion)]"
-                          }`}
-                        >
-                          {row.expectedVar}
-                        </div>
-                      )}
-                    </td>
-                    <td className="p-2.5">
-                      <input
-                        type="text"
-                        value={answers[`${row.id}_t`] ?? ""}
-                        onChange={(e) =>
-                          setAnswer(`${row.id}_t`, e.target.value)
-                        }
-                        placeholder="ganti variabel..."
-                        className="w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
-                      />
-                      {checked && (
-                        <div className="mt-1 text-[11px] text-[var(--ink-muted)]">
-                          Contoh: {row.sampleTrue}
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        {/* Pengantar kalimat terbuka/tertutup (dokumen asli) */}
+        <div className="space-y-2.5">
+          <h4 className="font-display text-sm font-bold text-[var(--ink)]">
+            Perhatikan pernyataan berikut!
+          </h4>
+          <p className="rounded-lg border-l-4 border-[var(--cobalt)] bg-[var(--cobalt-soft)]/40 px-3 py-2 text-sm font-medium text-[var(--ink)]">
+            &ldquo;Enam dikurangi suatu bilangan x menghasilkan 2&rdquo;.
+          </p>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Pernyataan di atas apabila diubah menjadi kalimat matematika akan
+            menjadi sebagai berikut.
+          </p>
+          <p className="text-center font-mono text-base font-bold text-[var(--ink)]">
+            6 &minus; x = 2
+          </p>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Kita tidak dapat menentukan nilai kebenaran kalimat matematika di
+            atas karena masih mengandung variabel x. Dengan demikian, kalimat
+            itu disebut sebagai{" "}
+            <strong className="font-semibold text-[var(--ink)]">
+              kalimat terbuka
+            </strong>
+            .
+          </p>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Apabila kita mengganti variabel x dengan 4, maka kalimat tersebut
+            menjadi bernilai benar. Hal ini karena{" "}
+            <span className="font-mono font-semibold text-[var(--ink)]">
+              6 &minus; 4 = 2
+            </span>{" "}
+            itu benar. Sementara itu, jika variabel x diganti dengan 3, maka
+            kalimat tersebut menjadi bernilai salah. Hal ini karena,{" "}
+            <span className="font-mono font-semibold text-[var(--ink)]">
+              6 &minus; 3 = 2
+            </span>{" "}
+            itu salah. Kalimat yang bernilai benar atau bernilai salah itu
+            disebut{" "}
+            <strong className="font-semibold text-[var(--ink)]">
+              kalimat tertutup
+            </strong>
+            .
+          </p>
         </div>
 
+        {/* Lengkapilah tabel berikut (dokumen asli) */}
+        <div>
+          <h4 className="mb-2 font-display text-sm font-bold text-[var(--ink)]">
+            Lengkapilah tabel berikut!
+          </h4>
+          <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table className="w-full min-w-[760px] border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--border)] bg-[var(--surface-muted)] font-mono text-[11px] uppercase text-[var(--ink-subtle)]">
+                  <th className="p-2.5">Pernyataan</th>
+                  <th className="p-2.5">Kalimat Terbuka</th>
+                  <th className="p-2.5">Variabel</th>
+                  <th className="p-2.5">Kalimat Tertutup</th>
+                  <th className="p-2.5">Nilai Kebenaran</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)] bg-white">
+                <tr className="bg-[var(--cobalt-soft)]/30">
+                  <td className="p-2.5 text-[var(--ink)]">
+                    {LKS1_CONTENT.openSentenceExample.statement}{" "}
+                    <span className="font-mono text-[10px] text-[var(--cobalt)]">
+                      (Contoh)
+                    </span>
+                  </td>
+                  <td className="p-2.5 font-mono font-bold">
+                    {LKS1_CONTENT.openSentenceExample.formula}
+                  </td>
+                  <td className="p-2.5 font-mono font-bold">
+                    {LKS1_CONTENT.openSentenceExample.variable}
+                  </td>
+                  <td className="p-2.5 font-mono font-bold">
+                    <div>{LKS1_CONTENT.openSentenceExample.trueClosed}</div>
+                    <div className="mt-1.5">
+                      {LKS1_CONTENT.openSentenceExample.falseClosed}
+                    </div>
+                  </td>
+                  <td className="p-2.5 text-[var(--ink)]">
+                    <div>Benar</div>
+                    <div className="mt-1.5">Salah</div>
+                  </td>
+                </tr>
+                {LKS1_CONTENT.openSentenceTable.map((row) => {
+                  const formulaVal = answers[`${row.id}_f`] ?? "";
+                  const varVal = answers[`${row.id}_v`] ?? "";
+                  const trueVal = answers[`${row.id}_t`] ?? "";
+                  const falseVal = answers[`${row.id}_fc`] ?? "";
+                  const formulaOk = isAcceptedMathAnswer(
+                    formulaVal,
+                    row.acceptedFormulas
+                  );
+                  const varOk =
+                    varVal.trim().toLowerCase() ===
+                    row.expectedVar.toLowerCase();
+
+                  return (
+                    <tr key={row.id}>
+                      <td className="p-2.5 text-[var(--ink)]">
+                        {row.statement}
+                      </td>
+                      <td className="p-2.5">
+                        <input
+                          type="text"
+                          value={formulaVal}
+                          onChange={(e) =>
+                            setAnswer(`${row.id}_f`, e.target.value)
+                          }
+                          placeholder="misal: y + 2 > 15"
+                          className="w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
+                        />
+                        {checked && (
+                          <div
+                            className={`mt-1 text-[11px] font-semibold ${
+                              formulaOk
+                                ? "text-[var(--emerald)]"
+                                : "text-[var(--vermilion)]"
+                            }`}
+                          >
+                            Kunci: {row.expectedFormula}
+                          </div>
+                        )}
+                      </td>
+                      <td className="p-2.5">
+                        <input
+                          type="text"
+                          value={varVal}
+                          onChange={(e) =>
+                            setAnswer(`${row.id}_v`, e.target.value)
+                          }
+                          placeholder="huruf"
+                          className="w-16 rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
+                        />
+                        {checked && (
+                          <div
+                            className={`mt-1 text-[11px] font-semibold ${
+                              varOk
+                                ? "text-[var(--emerald)]"
+                                : "text-[var(--vermilion)]"
+                            }`}
+                          >
+                            {row.expectedVar}
+                          </div>
+                        )}
+                      </td>
+                      <td className="p-2.5">
+                        <input
+                          type="text"
+                          value={trueVal}
+                          onChange={(e) =>
+                            setAnswer(`${row.id}_t`, e.target.value)
+                          }
+                          placeholder="contoh bernilai benar"
+                          className="w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
+                        />
+                        <input
+                          type="text"
+                          value={falseVal}
+                          onChange={(e) =>
+                            setAnswer(`${row.id}_fc`, e.target.value)
+                          }
+                          placeholder="contoh bernilai salah"
+                          className="mt-1.5 w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
+                        />
+                        {checked && (
+                          <div className="mt-1 text-[11px] text-[var(--ink-muted)]">
+                            Contoh: {row.sampleTrue} · {row.sampleFalse}
+                          </div>
+                        )}
+                      </td>
+                      <td className="p-2.5 text-[var(--ink)]">
+                        <div>Benar</div>
+                        <div className="mt-1.5">Salah</div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Kotak pernyataan 1 */}
         <YesNoChecklist
+          title="Apakah kalian setuju dengan pernyataan-pernyataan berikut?"
           items={LKS1_CONTENT.agreementGroup2}
           values={answers}
           onChange={setAnswer}
           checked={checked}
         />
 
+        {/* Tabel penyelesaian & himpunan penyelesaian (dokumen asli) */}
         <div>
           <h4 className="mb-2 font-display text-sm font-bold text-[var(--ink)]">
-            Identifikasi: Manakah yang Termasuk PLSV dan Bukan PLSV?
+            Perhatikan tabel berikut!
           </h4>
-          <PlsvClassifyBlock
-            items={LKS1_CONTENT.plsvClassifyItems}
-            values={answers}
-            onChange={setAnswer}
-            checked={checked}
-          />
+          <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table className="w-full min-w-[760px] border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--border)] bg-[var(--surface-muted)] font-mono text-[11px] uppercase text-[var(--ink-subtle)]">
+                  <th className="p-2.5">Pernyataan</th>
+                  <th className="p-2.5">Kalimat Terbuka</th>
+                  <th className="p-2.5">
+                    Kalimat Tertutup yang Bernilai Benar
+                  </th>
+                  <th className="p-2.5">Penyelesaian</th>
+                  <th className="p-2.5">Himpunan Penyelesaian</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)] bg-white">
+                {LKS1_CONTENT.solutionTable.map((row) => (
+                  <tr key={row.id}>
+                    <td className="p-2.5 text-[var(--ink)]">{row.statement}</td>
+                    <td className="p-2.5 font-mono font-semibold text-[var(--ink)]">
+                      {row.open}
+                    </td>
+                    <td className="p-2.5 text-[var(--ink)]">
+                      {row.closed.map((c) => (
+                        <div key={c}>{c}</div>
+                      ))}
+                    </td>
+                    <td className="p-2.5 text-[var(--ink)]">
+                      {row.solutions.map((sol) => (
+                        <div key={sol}>{sol}</div>
+                      ))}
+                    </td>
+                    <td className="p-2.5 font-mono font-bold text-[var(--ink)]">
+                      {row.solutionSet}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
+        {/* Kotak pernyataan 2 */}
         <YesNoChecklist
-          items={LKS1_CONTENT.definitionStatements}
+          title="Apakah kalian setuju dengan pernyataan-pernyataan berikut?"
+          items={LKS1_CONTENT.solutionStatements}
           values={answers}
           onChange={setAnswer}
           checked={checked}
         />
+
+        {/* Contoh PLSV vs bukan PLSV (dokumen asli) */}
+        <div>
+          <h4 className="mb-2 font-display text-sm font-bold text-[var(--ink)]">
+            Perhatikan tabel berikut!
+          </h4>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="overflow-hidden rounded-xl border border-[var(--border)]">
+              <div className="bg-[var(--emerald-soft)] px-3 py-2 text-center font-display text-sm font-bold text-[var(--emerald)]">
+                Persamaan Linear Satu Variabel
+              </div>
+              <ul className="divide-y divide-[var(--border-subtle)] bg-white text-center font-mono text-sm text-[var(--ink)]">
+                {LKS1_CONTENT.plsvExampleEquations.plsv.map((eq) => (
+                  <li key={eq} className="px-3 py-2">
+                    {eq}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-[var(--border)]">
+              <div className="bg-[var(--ochre-bg)] px-3 py-2 text-center font-display text-sm font-bold text-[var(--ochre-ink)]">
+                Bukan Persamaan Linear Satu Variabel
+              </div>
+              <ul className="divide-y divide-[var(--border-subtle)] bg-white text-center font-mono text-sm text-[var(--ink)]">
+                {LKS1_CONTENT.plsvExampleEquations.bukan.map((eq) => (
+                  <li key={eq} className="px-3 py-2">
+                    {eq}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+          Berdasarkan pengamatanmu pada tabel di atas. Tentukanlah apakah kalimat
+          matematika ini termasuk persamaan linear satu variabel!
+        </p>
+
+        {/* Identifikasi Ya / Bukan (tabel sesuai dokumen) */}
+        <div className="overflow-hidden rounded-xl border border-[var(--border)]">
+          <div className="grid grid-cols-12 border-b border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 font-mono text-[11px] font-bold uppercase text-[var(--ink-subtle)]">
+            <div className="col-span-8 sm:col-span-6">
+              Persamaan Linear Satu Variabel
+            </div>
+            <div className="col-span-2 text-center sm:col-span-3">Ya</div>
+            <div className="col-span-2 text-center sm:col-span-3">Bukan</div>
+          </div>
+          <div className="divide-y divide-[var(--border-subtle)] bg-white">
+            {LKS1_CONTENT.plsvClassifyItems.map((item) => {
+              const val = answers[item.id];
+              const answered = val === "plsv" || val === "bukan";
+              const isCorrect = answered && (val === "plsv") === item.isPlsv;
+              return (
+                <div key={item.id} className="p-3">
+                  <div className="grid items-center gap-2 grid-cols-12">
+                    <div className="col-span-8 font-mono text-sm font-bold text-[var(--ink)] sm:col-span-6">
+                      {item.expression}
+                    </div>
+                    <div className="col-span-2 flex justify-center sm:col-span-3">
+                      <button
+                        type="button"
+                        onClick={() => setAnswer(item.id, "plsv")}
+                        className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+                          val === "plsv"
+                            ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                            : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:bg-[var(--surface-muted)]"
+                        }`}
+                      >
+                        Ya
+                      </button>
+                    </div>
+                    <div className="col-span-2 flex justify-center sm:col-span-3">
+                      <button
+                        type="button"
+                        onClick={() => setAnswer(item.id, "bukan")}
+                        className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+                          val === "bukan"
+                            ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                            : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:bg-[var(--surface-muted)]"
+                        }`}
+                      >
+                        Bukan
+                      </button>
+                    </div>
+                  </div>
+                  {checked && (
+                    <p
+                      className={`mt-2 rounded-md p-2 text-xs ${
+                        isCorrect
+                          ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                          : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
+                      }`}
+                    >
+                      <strong>Kunci: {item.isPlsv ? "Ya" : "Bukan"}.</strong>{" "}
+                      {item.explanation}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Kotak pendapat (Benar / Salah) */}
+        <YesNoChecklist
+          title="Kemukakan pendapatmu mengenai pernyataan-pernyataan berikut?"
+          items={LKS1_CONTENT.definitionStatements}
+          values={answers}
+          onChange={setAnswer}
+          checked={checked}
+          optionLabels={["benar", "salah"]}
+          columnLabel="Pilihan (Benar / Salah)"
+        />
+
+        {/* Uraian bentuk umum PLSV (dokumen asli) */}
+        <div className="space-y-2.5">
+          <h4 className="font-display text-sm font-bold text-[var(--ink)]">
+            Perhatikan uraian berikut!
+          </h4>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Bentuk umum persamaan linear satu variabel dapat dinyatakan sebagai
+            berikut.
+          </p>
+          <p className="text-center font-mono text-lg font-bold text-[var(--ink)]">
+            ax + b = c
+          </p>
+          <div className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            <p>Dengan,</p>
+            <p className="font-mono text-xs">x = variabel</p>
+            <p className="font-mono text-xs">a = koefisien</p>
+            <p className="font-mono text-xs">b, c = konstanta</p>
+          </div>
+        </div>
+
+        {/* Kutipan motivasi (dokumen asli) */}
+        <div className="flex justify-center pt-1">
+          <div
+            className="w-full max-w-2xl bg-[var(--ochre-border)] p-[2px]"
+            style={{
+              clipPath:
+                "polygon(3% 0, 97% 0, 100% 50%, 97% 100%, 3% 100%, 0 50%)",
+            }}
+          >
+            <div
+              className="bg-[var(--ochre-bg)] px-8 py-3.5 text-center"
+              style={{
+                clipPath:
+                  "polygon(3% 0, 97% 0, 100% 50%, 97% 100%, 3% 100%, 0 50%)",
+              }}
+            >
+              <p className="font-display text-sm font-bold text-[var(--ochre-ink)]">
+                &ldquo;Keingintahuan adalah kekuatan pendorong di balik setiap
+                inovasi dan penemuan&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Ayo Berdiskusi: Neraca Setimbang */}

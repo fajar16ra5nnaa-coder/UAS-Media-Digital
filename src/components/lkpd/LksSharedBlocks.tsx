@@ -32,24 +32,35 @@ export function YesNoChecklist({
   values,
   onChange,
   checked,
+  title,
+  optionLabels = ["ya", "tidak"],
+  columnLabel = "Pilihan (Ya / Tidak)",
 }: {
   items: readonly YesNoStatement[];
   values: Record<string, string>;
   onChange: (id: string, val: "ya" | "tidak") => void;
   checked: boolean;
+  title?: string;
+  optionLabels?: readonly [string, string];
+  columnLabel?: string;
 }) {
   return (
     <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white">
+      {title && (
+        <div className="border-b border-[var(--border)] bg-[var(--ochre-bg)] px-3 py-2.5 font-display text-sm font-bold text-[var(--ochre-ink)]">
+          {title}
+        </div>
+      )}
       <div className="grid grid-cols-12 border-b border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 font-mono text-[11px] font-bold uppercase text-[var(--ink-subtle)]">
         <div className="col-span-8 sm:col-span-9">Pernyataan</div>
-        <div className="col-span-4 text-center sm:col-span-3">
-          Pilihan (Ya / Tidak)
-        </div>
+        <div className="col-span-4 text-center sm:col-span-3">{columnLabel}</div>
       </div>
       <div className="divide-y divide-[var(--border-subtle)]">
         {items.map((item) => {
           const val = values[item.id];
           const isCorrect = val === item.expected;
+          const expectedLabel =
+            item.expected === "ya" ? optionLabels[0] : optionLabels[1];
           return (
             <div key={item.id} className="p-3">
               <div className="grid items-center gap-2 grid-cols-12">
@@ -57,7 +68,7 @@ export function YesNoChecklist({
                   {item.text}
                 </p>
                 <div className="col-span-4 flex justify-center gap-1.5 sm:col-span-3">
-                  {(["ya", "tidak"] as const).map((opt) => (
+                  {(["ya", "tidak"] as const).map((opt, idx) => (
                     <button
                       key={opt}
                       type="button"
@@ -68,7 +79,7 @@ export function YesNoChecklist({
                           : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:bg-[var(--surface-muted)]"
                       }`}
                     >
-                      {opt}
+                      {optionLabels[idx]}
                     </button>
                   ))}
                 </div>
@@ -87,7 +98,7 @@ export function YesNoChecklist({
                     <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   )}
                   <span>
-                    <strong>Kunci: {item.expected.toUpperCase()}.</strong>{" "}
+                    <strong>Kunci: {expectedLabel.toUpperCase()}.</strong>{" "}
                     {item.explanation}
                   </span>
                 </div>
