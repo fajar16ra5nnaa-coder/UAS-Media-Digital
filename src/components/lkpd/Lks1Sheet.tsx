@@ -71,6 +71,25 @@ const RECALL_HINT_TIERS: {
   },
 ];
 
+const SPEAKER_STYLE: Record<string, string> = {
+  Moderator: "text-[var(--cobalt)]",
+  "Andi (Tim A)": "text-[var(--emerald)]",
+  "Sari (Tim B)": "text-[var(--ochre-ink)]",
+};
+
+// Teks transkrip: potongan ~...~ dirender sebagai huruf miring (sesuai dokumen)
+function renderItalicSegments(text: string) {
+  return text.split("~").map((seg, i) =>
+    i % 2 === 1 ? (
+      <em key={i} className="italic">
+        {seg}
+      </em>
+    ) : (
+      <React.Fragment key={i}>{seg}</React.Fragment>
+    )
+  );
+}
+
 export function Lks1Sheet({
   answers,
   setAnswer,
@@ -318,9 +337,38 @@ export function Lks1Sheet({
           title={LKS1_CONTENT.quizDialogueSummary.title}
         />
         <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-          Cermati pengelompokan kalimat dari transkrip kuis{" "}
-          <em>Jelajah Tata Surya</em> di bawah ini, lalu nyatakan apakah kamu
-          setuju dengan kesimpulan sifat tiap kelompok kalimat:
+          Cermatilah percakapan moderator, tim A, dan tim B yang sedang melakukan
+          quiz berikut!
+        </p>
+
+        {/* Transkrip kuis Jelajah Tata Surya (verbatim dokumen) */}
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 p-4">
+          <div className="space-y-2">
+            {LKS1_CONTENT.quizDialogueSummary.transcript.map((line, i) => (
+              <div key={i} className="flex gap-2">
+                <span
+                  className={`w-[84px] shrink-0 text-[11px] font-semibold sm:w-[104px] sm:text-xs ${
+                    SPEAKER_STYLE[line.speaker] ?? "text-[var(--ink)]"
+                  }`}
+                >
+                  {line.speaker}
+                </span>
+                <span className="text-[11px] text-[var(--ink-subtle)] sm:text-xs">
+                  :
+                </span>
+                <span className="flex-1 text-xs leading-relaxed text-[var(--ink)] sm:text-[13px]">
+                  {renderItalicSegments(line.text)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+          Berdasarkan percakapan di atas, terdapat tiga kelompok kalimat yaitu
+          kalimat yang tidak dapat dinilai kebenarannya, kalimat yang bernilai
+          benar, dan kalimat yang bernilai salah. Perhatikan pengelompokan
+          kalimat berikut!
         </p>
         <div className="grid gap-3 md:grid-cols-3">
           {LKS1_CONTENT.quizDialogueSummary.groups.map((grp) => (
@@ -340,12 +388,20 @@ export function Lks1Sheet({
           ))}
         </div>
 
-        <YesNoChecklist
-          items={LKS1_CONTENT.agreementGroup1}
-          values={answers}
-          onChange={setAnswer}
-          checked={checked}
-        />
+        <div>
+          <p className="text-sm font-semibold text-[var(--ink)]">
+            Dengan demikian, setujukah kalian dengan pernyataan-pernyataan
+            berikut?
+          </p>
+          <div className="mt-2">
+            <YesNoChecklist
+              items={LKS1_CONTENT.agreementGroup1}
+              values={answers}
+              onChange={setAnswer}
+              checked={checked}
+            />
+          </div>
+        </div>
       </section>
 
       {/* Ayo Mencari Tahu */}

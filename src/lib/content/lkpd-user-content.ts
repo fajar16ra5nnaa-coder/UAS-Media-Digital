@@ -142,32 +142,169 @@ export const LKS1_CONTENT = {
   ] as readonly Lks1RecallItem[],
   quizDialogueSummary: {
     title: "Kuis Jelajah Tata Surya (Moderator, Andi Tim A, & Sari Tim B)",
+    // Transkrip verbatim dokumen LKPD hal. "Ayo Mengamati!" — potongan ~...~ dirender miring
+    transcript: [
+      {
+        speaker: "Moderator",
+        text: "“Selamat malam dan selamat datang di acara ~Jelajah Tata Surya~. Pada malam ini, dua tim akan berdua dalam menjawab teka-teki mengenai tata surya. Tim pertama, ~Tim A~, yang dipimpin oleh Andi. Selamat datang, Andi!”",
+      },
+      {
+        speaker: "Andi (Tim A)",
+        text: "“Terima kasih, moderator. Kami siap untuk tantangan ini!”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Dan tim kedua, ~Tim B~, yang dipimpin oleh Sari. Selamat datang, Sari!”",
+      },
+      {
+        speaker: "Sari (Tim B)",
+        text: "“Terima kasih, kami akan berusaha sebaik mungkin!”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Baik, langsung saja kita mulai. Pertanyaan pertama untuk ~Tim A~. Tim A, apakah kalian siap?”",
+      },
+      { speaker: "Andi (Tim A)", text: "“Siap!”" },
+      {
+        speaker: "Moderator",
+        text: "“Berikut teka-tekinya: ~Peristiwa x merupakan perputaran bumi pada porosnya. Apakah peristiwa x itu?~”",
+      },
+      {
+        speaker: "Andi (Tim A)",
+        text: "“Peristiwa revolusi bumi adalah perputaran bumi pada porosnya!”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Jawaban Anda salah, Tim A. Jawaban yang benar adalah rotasi bumi. Skor sementara, Tim A-0, Tim B-0.”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Sekarang giliran Tim B. Apakah Tim B siap?”",
+      },
+      { speaker: "Sari (Tim B)", text: "“Siap!”" },
+      {
+        speaker: "Moderator",
+        text: "“Teka-teki untuk Tim B: ~Planet y dikenal sebagai ‘Planet Merah’? Siapakah planet y?~”",
+      },
+      {
+        speaker: "Sari (Tim B)",
+        text: "“Planet Mars merupakan planet yang dikenal sebagai ‘Planet Merah’!”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Jawaban Anda benar, Tim B! Skor sementara, Tim A-0, Tim B-1”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Lanjut ke pertanyaan kedua untuk Tim A. Apakah kalian siap?”",
+      },
+      { speaker: "Andi (Tim A)", text: "“Siap!”" },
+      {
+        speaker: "Moderator",
+        text: "“Teka-tekinya yaitu: ~Planet a,b,c, dan d adalah planet-planet yang termasuk planet dalam! Siapakah planet a, b, c, dan d?~”",
+      },
+      {
+        speaker: "Andi (Tim A)",
+        text: "“Planet yang termasuk planet dalam adalah Merkurius, Venus, Bumi, dan Mars!”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Jawaban Anda benar, Tim A! Skor sementara, Tim A-1, Tim B-1.”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Sekarang, pertanyaan ketiga untuk Tim B. Apakah kalian siap?”",
+      },
+      { speaker: "Sari (Tim B)", text: "“Siap!”" },
+      {
+        speaker: "Moderator",
+        text: "“Berikut teka-tekinya: ~Sabuk h adalah wilayah di antara orbit Mars dan Jupiter yang dipenuhi oleh jutaan asteroid atau batuan luar angkasa yang berukuran kecil. Siapakah sabuk h itu?~”",
+      },
+      {
+        speaker: "Sari (Tim B)",
+        text: "“Sabuk asteroid merupakan wilayah di antara orbit Mars dan Jupiter yang dipenuhi oleh jutaan asteroid atau batuan luar angkasa yang berukuran kecil.”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Jawaban Anda benar, Tim B! Skor sementara, Tim A-1, Tim B-2”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Lanjut ke pertanyaan keempat untuk Tim A. Apakah kalian siap?”",
+      },
+      { speaker: "Andi (Tim A)", text: "“Siap!”" },
+      {
+        speaker: "Moderator",
+        text: "“Teka-teki berikut: ~Planet q memiliki cincin yang paling indah di tata surya. Siapakah planet q?~”",
+      },
+      {
+        speaker: "Andi (Tim A)",
+        text: "“Planet yang memiliki cincin yang paling indah adalah Uranus!”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Jawaban Anda salah, Tim A. Jawaban yang benar adalah Saturnus. Skor sementara, Tim A-1, Tim B-2.”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Sekarang giliran Tim B. Pertanyaan terakhir, untuk menentukan pemenang. Apakah kalian siap?”",
+      },
+      { speaker: "Sari (Tim B)", text: "“Siap!”" },
+      {
+        speaker: "Moderator",
+        text: "“Teka-teki ini: ~Planet r merupakan planet terbesar di tata surya. Siapakah planet r?~”",
+      },
+      {
+        speaker: "Sari (Tim B)",
+        text: "“Planet terbesar di tata surya adalah Jupiter!”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Jawaban Anda benar, Tim B! Skor akhir, Tim A-1, Tim B-3.”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Dan dengan itu, Tim B memenangkan pertandingan malam ini dengan skor 3-1!”",
+      },
+      {
+        speaker: "Sari (Tim B)",
+        text: "“Terima kasih! Kami sangat senang bisa menang!”",
+      },
+      {
+        speaker: "Andi (Tim A)",
+        text: "“Selamat kepada Tim B. Kami akan lebih siap lagi di quiz berikutnya!”",
+      },
+      {
+        speaker: "Moderator",
+        text: "“Terima kasih kepada kedua tim yang telah berpartisipasi malam ini. Sampai jumpa di ~Quiz~ berikutnya!”",
+      },
+    ],
     groups: [
       {
-        heading: "Kalimat yang Belum Dapat Dinilai Kebenarannya (Kalimat Terbuka)",
+        heading: "Kalimat yang tidak dapat dinilai kebenarannya",
         items: [
           "Peristiwa x merupakan perputaran bumi pada porosnya.",
           "Planet y dikenal sebagai 'Planet Merah'.",
-          "Planet a, b, c, dan d adalah planet-planet yang termasuk planet dalam.",
-          "Sabuk h adalah wilayah di antara orbit Mars dan Jupiter yang dipenuhi jutaan asteroid.",
-          "Planet q memiliki cincin yang paling indah di tata surya.",
+          "Planet a,b,c, dan d adalah planet-planet yang termasuk planet dalam!",
+          "Sabuk h adalah wilayah di antara orbit Mars dan Jupiter yang dipenuhi oleh jutaan asteroid atau batuan luar angkasa yang berukuran kecil.",
+          "Planet q memiliki cincin yang paling indah di tata surya. Siapakah planet q?",
           "Planet r merupakan planet terbesar di tata surya.",
         ],
       },
       {
-        heading: "Kalimat yang Bernilai Benar (Kalimat Tertutup Benar)",
+        heading: "Kalimat yang bernilai benar",
         items: [
-          "Planet Mars merupakan planet yang dikenal sebagai 'Planet Merah'.",
-          "Planet yang termasuk planet dalam adalah Merkurius, Venus, Bumi, dan Mars.",
-          "Sabuk asteroid adalah wilayah di antara orbit Mars dan Jupiter yang dipenuhi jutaan asteroid.",
-          "Planet terbesar di tata surya adalah Jupiter.",
+          "Planet Mars merupakan planet yang dikenal sebagai 'Planet Merah'!",
+          "Planet yang termasuk planet dalam adalah Merkurius, Venus, Bumi, dan Mars!",
+          "Sabuk asteroid merupakan wilayah di antara orbit Mars dan Jupiter yang dipenuhi oleh jutaan asteroid atau batuan luar angkasa yang berukuran kecil.",
+          "Planet terbesar di tata surya adalah Jupiter!",
         ],
       },
       {
-        heading: "Kalimat yang Bernilai Salah (Kalimat Tertutup Salah)",
+        heading: "Kalimat yang bernilai salah",
         items: [
-          "Peristiwa revolusi bumi adalah perputaran bumi pada porosnya. (Salah, seharusnya rotasi bumi)",
-          "Planet yang memiliki cincin yang paling indah adalah Uranus. (Salah, seharusnya Saturnus)",
+          "Peristiwa revolusi bumi adalah perputaran bumi pada porosnya!",
+          "Planet yang memiliki cincin yang paling indah adalah Uranus!",
         ],
       },
     ],
