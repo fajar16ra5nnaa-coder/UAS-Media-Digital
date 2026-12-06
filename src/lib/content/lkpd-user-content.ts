@@ -146,7 +146,7 @@ export const LKS1_CONTENT = {
     transcript: [
       {
         speaker: "Moderator",
-        text: "“Selamat malam dan selamat datang di acara ~Jelajah Tata Surya~. Pada malam ini, dua tim akan berdua dalam menjawab teka-teki mengenai tata surya. Tim pertama, ~Tim A~, yang dipimpin oleh Andi. Selamat datang, Andi!”",
+        text: "“Selamat malam dan selamat datang di acara ~Jelajah Tata Surya~. Pada malam ini, dua tim akan beradu dalam menjawab teka-teki mengenai tata surya. Tim pertama, ~Tim A~, yang dipimpin oleh Andi. Selamat datang, Andi!”",
       },
       {
         speaker: "Andi (Tim A)",
@@ -184,7 +184,7 @@ export const LKS1_CONTENT = {
       { speaker: "Sari (Tim B)", text: "“Siap!”" },
       {
         speaker: "Moderator",
-        text: "“Teka-teki untuk Tim B: ~Planet y dikenal sebagai ‘Planet Merah’? Siapakah planet y?~”",
+        text: "“Teka-teki untuk Tim B: ~Planet y dikenal sebagai ’Planet Merah’? Siapakah planet y?~”",
       },
       {
         speaker: "Sari (Tim B)",
@@ -284,7 +284,7 @@ export const LKS1_CONTENT = {
         heading: "Kalimat yang tidak dapat dinilai kebenarannya",
         items: [
           "Peristiwa x merupakan perputaran bumi pada porosnya.",
-          "Planet y dikenal sebagai 'Planet Merah'.",
+          "Planet y dikenal sebagai ’Planet Merah’.",
           "Planet a,b,c, dan d adalah planet-planet yang termasuk planet dalam!",
           "Sabuk h adalah wilayah di antara orbit Mars dan Jupiter yang dipenuhi oleh jutaan asteroid atau batuan luar angkasa yang berukuran kecil.",
           "Planet q memiliki cincin yang paling indah di tata surya. Siapakah planet q?",
