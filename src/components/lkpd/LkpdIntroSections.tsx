@@ -12,7 +12,7 @@ import { Lightbulb, Music } from "lucide-react";
  */
 export function LkpdPengantar() {
   return (
-    <div className="mb-6 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
       {/* Kicker — pola yang sama dengan section lain di situs */}
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
         <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--cobalt)]">
@@ -91,7 +91,7 @@ export function LkpdPengantar() {
 
 export function LkpdTahukah() {
   return (
-    <div className="mb-6 rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-4">
+    <div className="rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="flex-1">
           <div className="flex items-center gap-2">

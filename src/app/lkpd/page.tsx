@@ -23,7 +23,6 @@ import type { ScaffoldingLevel } from "@/lib/pedagogy/scaffolding";
 import { Lks1Sheet } from "@/components/lkpd/Lks1Sheet";
 import { Lks2Sheet } from "@/components/lkpd/Lks2Sheet";
 import { Lks3Sheet } from "@/components/lkpd/Lks3Sheet";
-import { LkpdPengantar, LkpdTahukah } from "@/components/lkpd/LkpdIntroSections";
 import { useAuth } from "@/components/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 
@@ -630,12 +629,6 @@ export default function LkpdPage() {
           </li>
         </ol>
       </div>
-
-      {/* Pengantar LKPD (dokumen asli hal. 161) */}
-      <LkpdPengantar />
-
-      {/* Tahukah kalian? (dokumen asli hal. 161) */}
-      <LkpdTahukah />
 
       {/* 3-LKS Stepper Tabs */}
       <div className="mb-6 grid gap-2.5 md:grid-cols-3">

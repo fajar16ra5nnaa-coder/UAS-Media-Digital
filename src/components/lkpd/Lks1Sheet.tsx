@@ -15,6 +15,7 @@ import {
   StepAuditCard,
   YesNoChecklist,
 } from "./LksSharedBlocks";
+import { LkpdPengantar, LkpdTahukah } from "./LkpdIntroSections";
 
 export function Lks1Sheet({
   answers,
@@ -47,15 +48,18 @@ export function Lks1Sheet({
         </div>
       </div>
 
-      {/* Pengantar Album rosie */}
+      {/* Pengantar (dokumen asli hal. 161) — khusus LKS 1 */}
+      <LkpdPengantar />
+
+      {/* Tahukah kalian? (dokumen asli hal. 161) — khusus LKS 1 */}
+      <LkpdTahukah />
+
+      {/* Pengantar Kontekstual — cerita sudah tampil di kartu Pengantar di atas */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <SectionBadge
           label="Pengantar Kontekstual"
           title={LKS1_CONTENT.introContext.title}
         />
-        <p className="text-sm leading-relaxed text-[var(--ink)]">
-          {LKS1_CONTENT.introContext.story}
-        </p>
         <textarea
           rows={2}
           value={answers.lks1_intro ?? ""}
