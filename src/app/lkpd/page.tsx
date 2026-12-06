@@ -8,15 +8,12 @@ import {
   CheckCircle2,
   Cloud,
   HelpCircle,
-  Lightbulb,
   RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import {
   LKS1_CONTENT,
   LKS2_CONTENT,
   LKS3_CONTENT,
-  LKS_SCAFFOLDING,
   isAcceptedMathAnswer,
 } from "@/lib/content/lkpd-user-content";
 import type { ScaffoldingLevel } from "@/lib/pedagogy/scaffolding";
@@ -481,29 +478,6 @@ export default function LkpdPage() {
   }
 
   const completedCount = Object.values(completedLks).filter(Boolean).length;
-  const curScaff = scaffoldingByLks[activeLks];
-  const curHints = LKS_SCAFFOLDING[activeLks];
-  const hintTiers = [
-    {
-      level: 1 as const,
-      tag: "Level 1 · Arahan Konseptual",
-      title: "Petunjuk Fokus Konsep",
-      body: curHints.level1,
-    },
-    {
-      level: 2 as const,
-      tag: "Level 2 · Strategi Pemodelan",
-      title: "Bantuan Penyusunan Model",
-      body: curHints.level2,
-    },
-    {
-      level: 3 as const,
-      tag: "Level 3 · Contoh Langkah Utuh",
-      title: "Contoh Analog Terbimbing",
-      body: curHints.level3,
-    },
-  ].filter((t) => t.level <= curScaff.unlockedLevel);
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Page Header */}
@@ -698,15 +672,17 @@ export default function LkpdPage() {
         })}
       </div>
 
-      {/* Main Content + Sticky Scaffolding Sidebar */}
+      {/* Main Content */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
+        <div className="space-y-6 lg:col-span-12">
           {activeLks === 1 && (
             <Lks1Sheet
               answers={answersByLks[1]}
               setAnswer={setAnswer}
               checked={checkedByLks[1]}
               onSubmitIntro={handleSubmitIntro}
+              scaffLevel={scaffoldingByLks[1].unlockedLevel}
+              onUnlockScaff={handleUnlockNextScaffolding}
             />
           )}
           {activeLks === 2 && (
@@ -784,95 +760,6 @@ export default function LkpdPage() {
           </div>
         </div>
 
-        {/* Sticky Scaffolding & Navigation Column */}
-        <aside className="space-y-4 lg:col-span-4">
-          <div className="space-y-4 lg:sticky lg:top-20">
-            {/* 3-Level Contingent Scaffolding Drawer for LKS */}
-            <div className="rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-md bg-white/80 text-[var(--ochre-ink)]">
-                    <Lightbulb className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-sm font-bold text-[var(--ochre-ink)]">
-                      Scaffolding LKS {activeLks}
-                    </h3>
-                    <p className="text-[11px] text-[var(--ochre-ink)]/80">
-                      Petunjuk bertingkat 3 level (Anghileri, 2006)
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-3">
-                {curScaff.unlockedLevel < 3 ? (
-                  <button
-                    type="button"
-                    onClick={handleUnlockNextScaffolding}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--ochre-ink)]/30 bg-white px-3 py-2 text-xs font-semibold text-[var(--ochre-ink)] transition hover:bg-[var(--ochre-ink)] hover:text-white"
-                  >
-                    <HelpCircle className="h-3.5 w-3.5" />
-                    {curScaff.unlockedLevel === 0
-                      ? "Minta Petunjuk Level 1"
-                      : `Buka Petunjuk Level ${curScaff.unlockedLevel + 1}`}
-                  </button>
-                ) : (
-                  <div className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-white/80 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--ochre-ink)]">
-                    <Sparkles className="h-3 w-3" />
-                    Semua 3 Level Petunjuk Terbuka
-                  </div>
-                )}
-              </div>
-
-              {hintTiers.length > 0 && (
-                <div className="mt-3 space-y-2.5">
-                  {hintTiers.map((tier) => (
-                    <div
-                      key={tier.level}
-                      className="rounded-lg border border-[var(--ochre-border)] bg-white/95 p-3"
-                    >
-                      <span className="rounded bg-[var(--ochre-bg)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ochre-ink)]">
-                        {tier.tag}
-                      </span>
-                      <div className="mt-1 font-display text-xs font-bold text-[var(--ink)]">
-                        {tier.title}
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
-                        {tier.body}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
-                Panduan Pengerjaan LKS
-              </div>
-              <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-xs text-[var(--ink-muted)]">
-                <li>
-                  Baca masalah kontekstual di awal LKS dan tuliskan dugaan
-                  awalmu.
-                </li>
-                <li>
-                  Kerjakan semua kotak isian, pilihan ceklis, dan uraian
-                  diskusi.
-                </li>
-                <li>
-                  Jika menemui kesulitan, buka{" "}
-                  <strong>Scaffolding Bertingkat</strong> dari Level 1 ke Level
-                  3 secara berurutan.
-                </li>
-                <li>
-                  Tekan <strong>Periksa Pembahasan &amp; Simpan</strong> agar
-                  hasilmu tercatat di Panel Guru.
-                </li>
-              </ol>
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
   );

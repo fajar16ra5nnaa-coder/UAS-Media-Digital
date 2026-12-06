@@ -2,7 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Scale, XCircle } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  HelpCircle,
+  Lightbulb,
+  Scale,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
+import type { ScaffoldingLevel } from "@/lib/pedagogy/scaffolding";
 import {
   LKS1_CONTENT,
   isAcceptedMathAnswer,
@@ -17,17 +26,70 @@ import {
 } from "./LksSharedBlocks";
 import { LkpdPengantar, LkpdTahukah } from "./LkpdIntroSections";
 
+const RECALL_LETTERS = ["a", "b"] as const;
+
+const RECALL_GROUPS: {
+  num: number;
+  instruction: string;
+  itemIds: readonly string[];
+}[] = [
+  {
+    num: 1,
+    instruction: "Tentukan hasil operasi bilangan di bawah ini!",
+    itemIds: ["r1a", "r1b"],
+  },
+  {
+    num: 2,
+    instruction: "Sederhanakanlah bentuk aljabar di bawah ini!",
+    itemIds: ["r2a", "r2b"],
+  },
+];
+
+const RECALL_HINT_TIERS: {
+  level: 1 | 2 | 3;
+  tag: string;
+  title: string;
+  body: string;
+}[] = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Urutan Operasi",
+    body: "Ingat urutan kerja: yang di dalam kurung dulu, lalu perkalian/pembagian, terakhir penjumlahan/pengurangan. Untuk bilangan bulat, dua tanda sama (− dengan −) menjadi +, sedangkan dua tanda berbeda menjadi −.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Contoh Operasi Bilangan",
+    body: "23 + (−6) − 2: karena + dengan − menjadi −, maka 23 − 6 = 17, lalu 17 − 2 = 15. Untuk (−13) − 4 + 20: −13 − 4 = −17, kemudian −17 + 20 = 3.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Contoh Langkah Utuh",
+    title: "Sederhanakan Bentuk Aljabar",
+    body: "x − 16 + 3x + 7: kelompokkan suku sejenis → (x + 3x) + (−16 + 7) = 4x − 9. Untuk 9y − 3(y + 4): distribusikan −3 → 9y − 3y − 12 = 6y − 12.",
+  },
+];
+
 export function Lks1Sheet({
   answers,
   setAnswer,
   checked,
   onSubmitIntro,
+  scaffLevel,
+  onUnlockScaff,
 }: {
   answers: Record<string, string>;
   setAnswer: (key: string, val: string) => void;
   checked: boolean;
   onSubmitIntro: () => Promise<string>;
+  scaffLevel: 0 | ScaffoldingLevel;
+  onUnlockScaff: () => void;
 }) {
+  const visibleHintTiers = RECALL_HINT_TIERS.filter(
+    (t) => t.level <= scaffLevel
+  );
+
   return (
     <div className="space-y-7">
       {/* Header & Objectives */}
@@ -67,50 +129,139 @@ export function Lks1Sheet({
           label="Ayo Mengingat Kembali"
           title="Operasi Bilangan Bulat & Bentuk Aljabar"
         />
-        <div className="grid gap-3 sm:grid-cols-2">
-          {LKS1_CONTENT.recallItems.map((item) => {
-            const val = answers[item.id] ?? "";
-            const ok = isAcceptedMathAnswer(val, item.acceptedAnswers);
-            return (
-              <div
-                key={item.id}
-                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 p-3.5"
-              >
-                <div className="font-mono text-[11px] font-semibold text-[var(--ink-subtle)]">
-                  {item.label}
-                </div>
-                <div className="mt-1 font-mono text-base font-bold text-[var(--ink)]">
-                  {item.expression} = ?
-                </div>
-                <input
-                  type="text"
-                  value={val}
-                  onChange={(e) => setAnswer(item.id, e.target.value)}
-                  placeholder="Tulis hasil..."
-                  className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 font-mono text-sm focus:border-[var(--cobalt)] focus:outline-none"
-                />
-                {checked && (
-                  <div
-                    className={`mt-2 flex items-start gap-1.5 rounded-md p-2 text-xs ${
-                      ok
-                        ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                        : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                    }`}
-                  >
-                    {ok ? (
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    ) : (
-                      <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    )}
-                    <span>
-                      <strong>Kunci: {item.canonicalAnswer}.</strong>{" "}
-                      {item.explanation}
-                    </span>
-                  </div>
-                )}
+        <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+          Kalian telah mempelajari materi bilangan bulat dan aljabar sebelumnya,
+          masih ingatkah kalian cara untuk mengoperasikan bilangan dan
+          menyederhanakan bentuk aljabar? Sebelum mempelajari konsep persamaan
+          linear satu variabel, jawablah pertanyaan-pertanyaan berikut!
+        </p>
+
+        <div className="mt-4 space-y-3">
+          {RECALL_GROUPS.map((grp) => (
+            <div
+              key={grp.num}
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 p-3.5"
+            >
+              <p className="text-sm font-semibold text-[var(--ink)]">
+                <span className="font-mono text-[var(--cobalt)]">
+                  {grp.num}.
+                </span>{" "}
+                {grp.instruction}
+              </p>
+              <div className="mt-3 space-y-2.5">
+                {grp.itemIds.map((id, idx) => {
+                  const item = LKS1_CONTENT.recallItems.find(
+                    (r) => r.id === id
+                  );
+                  if (!item) return null;
+                  const val = answers[item.id] ?? "";
+                  const ok = isAcceptedMathAnswer(val, item.acceptedAnswers);
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3"
+                    >
+                      <div className="flex items-center gap-2 sm:w-52 sm:shrink-0 sm:pt-1.5">
+                        <span className="font-mono text-xs font-bold text-[var(--cobalt)]">
+                          {RECALL_LETTERS[idx]})
+                        </span>
+                        <span className="font-mono text-sm font-bold text-[var(--ink)]">
+                          {item.expression}
+                        </span>
+                      </div>
+                      <div className="flex-1">
+                        <input
+                          type="text"
+                          value={val}
+                          onChange={(e) => setAnswer(item.id, e.target.value)}
+                          placeholder="Tulis hasil..."
+                          aria-label={`Jawaban ${item.label}`}
+                          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 font-mono text-sm focus:border-[var(--cobalt)] focus:outline-none"
+                        />
+                        {checked && (
+                          <div
+                            className={`mt-1.5 flex items-start gap-1.5 rounded-md p-2 text-xs ${
+                              ok
+                                ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                                : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
+                            }`}
+                          >
+                            {ok ? (
+                              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                            ) : (
+                              <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                            )}
+                            <span>
+                              <strong>Kunci: {item.canonicalAnswer}.</strong>{" "}
+                              {item.explanation}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
+            </div>
+          ))}
+        </div>
+
+        {/* Scaffolding khusus bagian ini */}
+        <div className="mt-4 rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-4">
+          <div className="flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-white/80 text-[var(--ochre-ink)]">
+              <Lightbulb className="h-4 w-4" />
+            </div>
+            <div>
+              <h3 className="font-display text-sm font-bold text-[var(--ochre-ink)]">
+                Scaffolding: Ayo Mengingat Kembali
+              </h3>
+              <p className="text-[11px] text-[var(--ochre-ink)]/80">
+                Petunjuk bertingkat 3 level (Anghileri, 2006)
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3">
+            {scaffLevel < 3 ? (
+              <button
+                type="button"
+                onClick={onUnlockScaff}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--ochre-ink)]/30 bg-white px-3 py-2 text-xs font-semibold text-[var(--ochre-ink)] transition hover:bg-[var(--ochre-ink)] hover:text-white"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+                {scaffLevel === 0
+                  ? "Minta Petunjuk Level 1"
+                  : `Buka Petunjuk Level ${scaffLevel + 1}`}
+              </button>
+            ) : (
+              <div className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-white/80 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--ochre-ink)]">
+                <Sparkles className="h-3 w-3" />
+                Semua 3 Level Petunjuk Terbuka
+              </div>
+            )}
+          </div>
+
+          {visibleHintTiers.length > 0 && (
+            <div className="mt-3 space-y-2.5">
+              {visibleHintTiers.map((tier) => (
+                <div
+                  key={tier.level}
+                  className="rounded-lg border border-[var(--ochre-border)] bg-white/95 p-3"
+                >
+                  <span className="rounded bg-[var(--ochre-bg)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ochre-ink)]">
+                    {tier.tag}
+                  </span>
+                  <div className="mt-1 font-display text-xs font-bold text-[var(--ink)]">
+                    {tier.title}
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                    {tier.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
