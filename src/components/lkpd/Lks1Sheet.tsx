@@ -21,10 +21,12 @@ export function Lks1Sheet({
   answers,
   setAnswer,
   checked,
+  onSubmitIntro,
 }: {
   answers: Record<string, string>;
   setAnswer: (key: string, val: string) => void;
   checked: boolean;
+  onSubmitIntro: () => Promise<string>;
 }) {
   return (
     <div className="space-y-7">
@@ -48,31 +50,16 @@ export function Lks1Sheet({
         </div>
       </div>
 
-      {/* Pengantar (dokumen asli hal. 161) — khusus LKS 1 */}
-      <LkpdPengantar />
+      {/* Pengantar (dokumen asli hal. 161) — khusus LKS 1; memuat isian pendapat */}
+      <LkpdPengantar
+        value={answers.lks1_intro ?? ""}
+        onChange={(val) => setAnswer("lks1_intro", val)}
+        onSubmit={onSubmitIntro}
+        checked={checked}
+      />
 
       {/* Tahukah kalian? (dokumen asli hal. 161) — khusus LKS 1 */}
       <LkpdTahukah />
-
-      {/* Pengantar Kontekstual — cerita sudah tampil di kartu Pengantar di atas */}
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <SectionBadge
-          label="Pengantar Kontekstual"
-          title={LKS1_CONTENT.introContext.title}
-        />
-        <textarea
-          rows={2}
-          value={answers.lks1_intro ?? ""}
-          onChange={(e) => setAnswer("lks1_intro", e.target.value)}
-          placeholder="Tuliskan pendapat awalmu: apakah Raya bisa membeli album rosie? Bagaimana cara menuliskannya dalam bentuk aljabar?"
-          className="mt-3 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--cobalt)] focus:outline-none"
-        />
-        {checked && (
-          <div className="mt-2 rounded-lg bg-[var(--cobalt-soft)]/70 p-3 text-xs text-[var(--ink)]">
-            <strong>Koneksi PLSV:</strong> {LKS1_CONTENT.introContext.modelHint}
-          </div>
-        )}
-      </section>
 
       {/* Ayo Mengingat Kembali */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">

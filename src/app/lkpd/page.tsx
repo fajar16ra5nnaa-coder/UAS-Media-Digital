@@ -363,6 +363,32 @@ export default function LkpdPage() {
     }
   }
 
+  // Kirim pendapat awal (kartu Pengantar LKS 1) tanpa membuka feedback
+  async function handleSubmitIntro(): Promise<string> {
+    const text = (answersByLks[1].lks1_intro ?? "").trim();
+    if (!text) return "Tuliskan pendapatmu terlebih dahulu.";
+    if (!user) return "Masuk akun untuk mengirim pendapatmu kepada Guru.";
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.from("lkpd_submissions").upsert(
+        {
+          user_id: user.id,
+          stage_number: 1,
+          answers: answersByLks[1],
+          scaffolding_used: scaffoldingByLks[1].counts,
+          score: computeLksScore(1, answersByLks[1]),
+          is_completed: completedLks[1],
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id,stage_number" }
+      );
+      if (error) return `Gagal mengirim: ${error.message}`;
+      return "Terkirim — pendapatmu tersimpan dan dapat dilihat Guru.";
+    } catch {
+      return "Pendapat gagal dikirim. Coba kirim lagi.";
+    }
+  }
+
   function handleResetLks() {
     setCheckedByLks((prev) => ({ ...prev, [activeLks]: false }));
     setSaveMessage(null);
@@ -680,6 +706,7 @@ export default function LkpdPage() {
               answers={answersByLks[1]}
               setAnswer={setAnswer}
               checked={checkedByLks[1]}
+              onSubmitIntro={handleSubmitIntro}
             />
           )}
           {activeLks === 2 && (

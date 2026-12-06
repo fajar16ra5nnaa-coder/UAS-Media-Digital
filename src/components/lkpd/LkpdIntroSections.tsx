@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { Lightbulb, Music } from "lucide-react";
+import { LKS1_CONTENT } from "@/lib/content/lkpd-user-content";
 
 /**
  * Bagian pembuka LKPD yang mengikuti dokumen LKPD asli (hal. 161):
@@ -10,7 +11,31 @@ import { Lightbulb, Music } from "lucide-react";
  * Konten teks sama persis dengan dokumen; pola & warna memakai design
  * system situs (kartu putih, kicker cobalt, aksen ochre).
  */
-export function LkpdPengantar() {
+export function LkpdPengantar({
+  value,
+  onChange,
+  onSubmit,
+  checked,
+}: {
+  value: string;
+  onChange: (val: string) => void;
+  onSubmit: () => Promise<string>;
+  checked: boolean;
+}) {
+  const [message, setMessage] = React.useState<string | null>(null);
+  const [sending, setSending] = React.useState(false);
+
+  async function handleSend() {
+    setSending(true);
+    try {
+      setMessage(await onSubmit());
+    } catch {
+      setMessage("Terjadi kesalahan. Coba kirim lagi.");
+    } finally {
+      setSending(false);
+    }
+  }
+
   return (
     <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
       {/* Kicker — pola yang sama dengan section lain di situs */}
@@ -50,6 +75,41 @@ export function LkpdPengantar() {
             </strong>
           </p>
         </div>
+      </div>
+
+      {/* Kolom isian pendapat + tombol kirim */}
+      <div className="mx-4 mt-3">
+        <textarea
+          rows={2}
+          value={value}
+          onChange={(e) => {
+            setMessage(null);
+            onChange(e.target.value);
+          }}
+          placeholder="Tuliskan pendapat awalmu: apakah Raya bisa membeli album rosie? Bagaimana cara menuliskannya dalam bentuk aljabar?"
+          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--cobalt)] focus:outline-none"
+        />
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={handleSend}
+            disabled={sending}
+            className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
+          >
+            {sending ? "Mengirim..." : "Kirim"}
+          </button>
+          {message && (
+            <p role="status" className="text-xs text-[var(--ink-muted)]">
+              {message}
+            </p>
+          )}
+        </div>
+        {checked && (
+          <div className="mt-2 rounded-lg bg-[var(--cobalt-soft)]/70 p-3 text-xs text-[var(--ink)]">
+            <strong>Koneksi PLSV:</strong>{" "}
+            {LKS1_CONTENT.introContext.modelHint}
+          </div>
+        )}
       </div>
 
       {/* Dialog komik (kiri) + kotak tujuan belajar (kanan) */}
