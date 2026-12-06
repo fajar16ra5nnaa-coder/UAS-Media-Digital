@@ -38,25 +38,21 @@ const LKS_TABS: readonly {
   num: LksNumber;
   code: string;
   label: string;
-  subtitle: string;
 }[] = [
   {
     num: 1,
     code: LKS1_CONTENT.code,
     label: LKS1_CONTENT.shortTitle,
-    subtitle: "Kalimat Terbuka, Ciri PLSV & Neraca Setimbang",
   },
   {
     num: 2,
     code: LKS2_CONTENT.code,
     label: LKS2_CONTENT.shortTitle,
-    subtitle: "Audit PLSV, Geometri, Tanda PtLSV & 3 Cara HP",
   },
   {
     num: 3,
     code: LKS3_CONTENT.code,
     label: LKS3_CONTENT.shortTitle,
-    subtitle: "Sifat Tanda Berbalik, Timbangan Telur & Limbah Pabrik",
   },
 ];
 
@@ -675,9 +671,6 @@ export default function LkpdPage() {
               </div>
               <div className="mt-1 font-display text-sm font-bold text-[var(--ink)]">
                 {tab.label}
-              </div>
-              <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
-                {tab.subtitle}
               </div>
             </button>
           );
