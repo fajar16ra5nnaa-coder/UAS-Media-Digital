@@ -196,6 +196,9 @@ export default function LkpdPage() {
   });
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [groupNames, setGroupNames] = useState("");
+  const [sendingGroup, setSendingGroup] = useState(false);
+  const [groupMessage, setGroupMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -243,6 +246,33 @@ export default function LkpdPage() {
           2: { ...restored[2], ...prev[2] },
           3: { ...restored[3], ...prev[3] },
         }));
+      });
+    return () => {
+      active = false;
+    };
+  }, [user]);
+
+  // Muat daftar nama anggota kelompok yang pernah dikirim
+  useEffect(() => {
+    if (!user) {
+      setGroupNames("");
+      setGroupMessage(null);
+      return;
+    }
+    let active = true;
+    const supabase = createClient();
+    supabase
+      .from("lkpd_groups")
+      .select("member_names")
+      .eq("user_id", user.id)
+      .limit(1)
+      .then(({ data }) => {
+        if (!active || !data || data.length === 0) return;
+        const raw = (data[0] as { member_names?: unknown }).member_names;
+        const names = Array.isArray(raw)
+          ? raw.filter((n): n is string => typeof n === "string")
+          : [];
+        setGroupNames(names.join(", "));
       });
     return () => {
       active = false;
@@ -327,6 +357,48 @@ export default function LkpdPage() {
     setSaveMessage(null);
   }
 
+  async function handleGroupSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const names = groupNames
+      .split(/[\n,]+/)
+      .map((n) => n.trim())
+      .filter(Boolean);
+    if (names.length === 0) {
+      setGroupMessage("Masukkan minimal satu nama anggota kelompok.");
+      return;
+    }
+    if (!user) {
+      setGroupMessage(
+        "Masuk akun untuk mengirim daftar nama anggota kelompok ke Guru."
+      );
+      return;
+    }
+    setSendingGroup(true);
+    setGroupMessage(null);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.from("lkpd_groups").upsert(
+        {
+          user_id: user.id,
+          member_names: names,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id" }
+      );
+      if (error) {
+        setGroupMessage(`Pengiriman gagal: ${error.message}`);
+      } else {
+        setGroupMessage(
+          `Terkirim — ${names.length} nama anggota kelompok tersimpan dan dapat dilihat Guru.`
+        );
+      }
+    } catch {
+      setGroupMessage("Pengiriman gagal. Coba lagi.");
+    } finally {
+      setSendingGroup(false);
+    }
+  }
+
   const completedCount = Object.values(completedLks).filter(Boolean).length;
   const curScaff = scaffoldingByLks[activeLks];
   const curHints = LKS_SCAFFOLDING[activeLks];
@@ -355,18 +427,47 @@ export default function LkpdPage() {
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Page Header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--cobalt)]">
-            Modul 2 · LKPD Digital Interaktif (3 LKS · PLSV &amp; PtLSV)
-          </span>
-          <h1 className="mt-1 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
+        <div className="min-w-[280px] flex-1 max-w-2xl">
+          <h1 className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
             Lembar Kerja Peserta Didik Digital
           </h1>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">
-            Alur inkuiri terstruktur: <em>Ayo Mengingat → Ayo Mengamati → Ayo
-            Mencari Tahu → Ayo Berdiskusi → Ayo Menyimpulkan &amp; Bertanya</em>,
-            dilengkapi scaffolding 3 level dan simpan progres otomatis.
-          </p>
+
+          <form
+            onSubmit={handleGroupSubmit}
+            className="mt-3 flex flex-wrap items-end gap-2"
+          >
+            <div className="min-w-[240px] flex-1">
+              <label
+                htmlFor="group-members"
+                className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
+              >
+                Daftar anggota kelompok
+              </label>
+              <textarea
+                id="group-members"
+                rows={2}
+                value={groupNames}
+                onChange={(e) => setGroupNames(e.target.value)}
+                placeholder="Pisahkan nama dengan koma, mis. Budi, Siti, Andi"
+                className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={sendingGroup}
+              className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
+            >
+              {sendingGroup ? "Mengirim..." : "Kirim"}
+            </button>
+          </form>
+          {groupMessage && (
+            <p
+              role="status"
+              className="mt-1.5 text-xs text-[var(--ink-muted)]"
+            >
+              {groupMessage}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2">
