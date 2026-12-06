@@ -76,6 +76,7 @@ export function Lks1Sheet({
   setAnswer,
   checked,
   onSubmitIntro,
+  onSubmitRecall,
   scaffLevel,
   onUnlockScaff,
 }: {
@@ -83,12 +84,26 @@ export function Lks1Sheet({
   setAnswer: (key: string, val: string) => void;
   checked: boolean;
   onSubmitIntro: () => Promise<string>;
+  onSubmitRecall: () => Promise<string>;
   scaffLevel: 0 | ScaffoldingLevel;
   onUnlockScaff: () => void;
 }) {
   const visibleHintTiers = RECALL_HINT_TIERS.filter(
     (t) => t.level <= scaffLevel
   );
+  const [recallMessage, setRecallMessage] = React.useState<string | null>(null);
+  const [sendingRecall, setSendingRecall] = React.useState(false);
+
+  async function handleSendRecall() {
+    setSendingRecall(true);
+    try {
+      setRecallMessage(await onSubmitRecall());
+    } catch {
+      setRecallMessage("Terjadi kesalahan. Coba kirim lagi.");
+    } finally {
+      setSendingRecall(false);
+    }
+  }
 
   return (
     <div className="space-y-7">
@@ -173,7 +188,10 @@ export function Lks1Sheet({
                         <input
                           type="text"
                           value={val}
-                          onChange={(e) => setAnswer(item.id, e.target.value)}
+                          onChange={(e) => {
+                            setRecallMessage(null);
+                            setAnswer(item.id, e.target.value);
+                          }}
                           placeholder="Tulis hasil..."
                           aria-label={`Jawaban ${item.label}`}
                           className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 font-mono text-sm focus:border-[var(--cobalt)] focus:outline-none"
@@ -204,6 +222,23 @@ export function Lks1Sheet({
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Tombol kirim jawaban */}
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={handleSendRecall}
+            disabled={sendingRecall}
+            className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
+          >
+            {sendingRecall ? "Mengirim..." : "Kirim"}
+          </button>
+          {recallMessage && (
+            <p role="status" className="text-xs text-[var(--ink-muted)]">
+              {recallMessage}
+            </p>
+          )}
         </div>
 
         {/* Scaffolding khusus bagian ini */}

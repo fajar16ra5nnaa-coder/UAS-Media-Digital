@@ -360,11 +360,20 @@ export default function LkpdPage() {
     }
   }
 
-  // Kirim pendapat awal (kartu Pengantar LKS 1) tanpa membuka feedback
-  async function handleSubmitIntro(): Promise<string> {
-    const text = (answersByLks[1].lks1_intro ?? "").trim();
-    if (!text) return "Tuliskan pendapatmu terlebih dahulu.";
-    if (!user) return "Masuk akun untuk mengirim pendapatmu kepada Guru.";
+  // Kirim jawaban LKS 1 (kartu Pengantar / Ayo Mengingat Kembali) tanpa membuka feedback
+  async function handleSubmitLks1(kind: "intro" | "recall"): Promise<string> {
+    const filled =
+      kind === "intro"
+        ? Boolean((answersByLks[1].lks1_intro ?? "").trim())
+        : LKS1_CONTENT.recallItems.some((r) =>
+            (answersByLks[1][r.id] ?? "").trim()
+          );
+    if (!filled) {
+      return kind === "intro"
+        ? "Tuliskan pendapatmu terlebih dahulu."
+        : "Tuliskan jawabanmu terlebih dahulu.";
+    }
+    if (!user) return "Masuk akun untuk mengirim jawabanmu kepada Guru.";
     try {
       const supabase = createClient();
       const { error } = await supabase.from("lkpd_submissions").upsert(
@@ -380,11 +389,14 @@ export default function LkpdPage() {
         { onConflict: "user_id,stage_number" }
       );
       if (error) return `Gagal mengirim: ${error.message}`;
-      return "Terkirim — pendapatmu tersimpan dan dapat dilihat Guru.";
+      return "Terkirim — jawabanmu tersimpan dan dapat dilihat Guru.";
     } catch {
-      return "Pendapat gagal dikirim. Coba kirim lagi.";
+      return "Jawaban gagal dikirim. Coba kirim lagi.";
     }
   }
+
+  const handleSubmitIntro = () => handleSubmitLks1("intro");
+  const handleSubmitRecall = () => handleSubmitLks1("recall");
 
   function handleResetLks() {
     setCheckedByLks((prev) => ({ ...prev, [activeLks]: false }));
@@ -681,6 +693,7 @@ export default function LkpdPage() {
               setAnswer={setAnswer}
               checked={checkedByLks[1]}
               onSubmitIntro={handleSubmitIntro}
+              onSubmitRecall={handleSubmitRecall}
               scaffLevel={scaffoldingByLks[1].unlockedLevel}
               onUnlockScaff={handleUnlockNextScaffolding}
             />
