@@ -356,18 +356,25 @@ export default function LkpdPage() {
     }
   }
 
-  // Kirim jawaban LKS 1 (kartu Pengantar / Ayo Mengingat Kembali) tanpa membuka feedback
-  async function handleSubmitLks1(kind: "intro" | "recall"): Promise<string> {
+  // Kirim jawaban LKS 1 (Pengantar / Ayo Mengingat Kembali / daftar pernyataan) tanpa membuka feedback
+  async function handleSubmitLks1(
+    kind: "intro" | "recall" | "agreement"
+  ): Promise<string> {
     const filled =
       kind === "intro"
         ? Boolean((answersByLks[1].lks1_intro ?? "").trim())
-        : LKS1_CONTENT.recallItems.every((r) =>
-            (answersByLks[1][r.id] ?? "").trim()
-          );
+        : kind === "agreement"
+          ? LKS1_CONTENT.agreementGroup1.every((s) =>
+              (answersByLks[1][s.id] ?? "").trim()
+            )
+          : LKS1_CONTENT.recallItems.every((r) =>
+              (answersByLks[1][r.id] ?? "").trim()
+            );
     if (!filled) {
-      return kind === "intro"
-        ? "Tuliskan pendapatmu terlebih dahulu."
-        : "Jawab keempat soal terlebih dahulu.";
+      if (kind === "intro") return "Tuliskan pendapatmu terlebih dahulu.";
+      if (kind === "agreement")
+        return "Pilih jawaban untuk ketiga pernyataan terlebih dahulu.";
+      return "Jawab keempat soal terlebih dahulu.";
     }
     if (!user) return "Masuk akun untuk mengirim jawabanmu kepada Guru.";
     try {
@@ -393,6 +400,7 @@ export default function LkpdPage() {
 
   const handleSubmitIntro = () => handleSubmitLks1("intro");
   const handleSubmitRecall = () => handleSubmitLks1("recall");
+  const handleSubmitAgreement = () => handleSubmitLks1("agreement");
 
   function handleResetLks() {
     setCheckedByLks((prev) => ({ ...prev, [activeLks]: false }));
@@ -687,6 +695,7 @@ export default function LkpdPage() {
               checked={checkedByLks[1]}
               onSubmitIntro={handleSubmitIntro}
               onSubmitRecall={handleSubmitRecall}
+              onSubmitAgreement={handleSubmitAgreement}
               scaffLevel={scaffoldingByLks[1].unlockedLevel}
               onUnlockScaff={handleUnlockNextScaffolding}
             />

@@ -96,6 +96,7 @@ export function Lks1Sheet({
   checked,
   onSubmitIntro,
   onSubmitRecall,
+  onSubmitAgreement,
   scaffLevel,
   onUnlockScaff,
 }: {
@@ -104,6 +105,7 @@ export function Lks1Sheet({
   checked: boolean;
   onSubmitIntro: () => Promise<string>;
   onSubmitRecall: () => Promise<string>;
+  onSubmitAgreement: () => Promise<string>;
   scaffLevel: 0 | ScaffoldingLevel;
   onUnlockScaff: () => void;
 }) {
@@ -113,8 +115,16 @@ export function Lks1Sheet({
   const [recallMessage, setRecallMessage] = React.useState<string | null>(null);
   const [sendingRecall, setSendingRecall] = React.useState(false);
   const [recallFeedback, setRecallFeedback] = React.useState(false);
+  const [agreementMessage, setAgreementMessage] = React.useState<string | null>(
+    null
+  );
+  const [sendingAgreement, setSendingAgreement] = React.useState(false);
+  const [agreementFeedback, setAgreementFeedback] = React.useState(false);
   const allRecallAnswered = RECALL_GROUPS.every((grp) =>
     grp.itemIds.every((id) => (answers[id] ?? "").trim())
+  );
+  const allAgreementAnswered = LKS1_CONTENT.agreementGroup1.every((s) =>
+    (answers[s.id] ?? "").trim()
   );
 
   async function handleSendRecall() {
@@ -126,6 +136,18 @@ export function Lks1Sheet({
       setRecallMessage("Terjadi kesalahan. Coba kirim lagi.");
     } finally {
       setSendingRecall(false);
+    }
+  }
+
+  async function handleSendAgreement() {
+    setSendingAgreement(true);
+    setAgreementFeedback(true);
+    try {
+      setAgreementMessage(await onSubmitAgreement());
+    } catch {
+      setAgreementMessage("Terjadi kesalahan. Coba kirim lagi.");
+    } finally {
+      setSendingAgreement(false);
     }
   }
 
@@ -397,9 +419,37 @@ export function Lks1Sheet({
             <YesNoChecklist
               items={LKS1_CONTENT.agreementGroup1}
               values={answers}
-              onChange={setAnswer}
-              checked={checked}
+              onChange={(id, val) => {
+                setAgreementMessage(null);
+                setAnswer(id, val);
+              }}
+              checked={checked || agreementFeedback}
             />
+          </div>
+          {/* Tombol kirim jawaban pernyataan */}
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleSendAgreement}
+              disabled={sendingAgreement || !allAgreementAnswered}
+              className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
+            >
+              {sendingAgreement ? "Mengirim..." : "Kirim"}
+            </button>
+            {!allAgreementAnswered ? (
+              <p className="text-xs text-[var(--ink-muted)]">
+                Pilih jawaban untuk ketiga pernyataan dulu untuk mengirim.
+              </p>
+            ) : (
+              agreementMessage && (
+                <p
+                  role="status"
+                  className="text-xs text-[var(--ink-muted)]"
+                >
+                  {agreementMessage}
+                </p>
+              )
+            )}
           </div>
         </div>
       </section>
