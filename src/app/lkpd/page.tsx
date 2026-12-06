@@ -365,13 +365,13 @@ export default function LkpdPage() {
     const filled =
       kind === "intro"
         ? Boolean((answersByLks[1].lks1_intro ?? "").trim())
-        : LKS1_CONTENT.recallItems.some((r) =>
+        : LKS1_CONTENT.recallItems.every((r) =>
             (answersByLks[1][r.id] ?? "").trim()
           );
     if (!filled) {
       return kind === "intro"
         ? "Tuliskan pendapatmu terlebih dahulu."
-        : "Tuliskan jawabanmu terlebih dahulu.";
+        : "Jawab keempat soal terlebih dahulu.";
     }
     if (!user) return "Masuk akun untuk mengirim jawabanmu kepada Guru.";
     try {

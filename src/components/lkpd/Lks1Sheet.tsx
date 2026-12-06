@@ -93,9 +93,14 @@ export function Lks1Sheet({
   );
   const [recallMessage, setRecallMessage] = React.useState<string | null>(null);
   const [sendingRecall, setSendingRecall] = React.useState(false);
+  const [recallFeedback, setRecallFeedback] = React.useState(false);
+  const allRecallAnswered = RECALL_GROUPS.every((grp) =>
+    grp.itemIds.every((id) => (answers[id] ?? "").trim())
+  );
 
   async function handleSendRecall() {
     setSendingRecall(true);
+    setRecallFeedback(true);
     try {
       setRecallMessage(await onSubmitRecall());
     } catch {
@@ -196,7 +201,7 @@ export function Lks1Sheet({
                           aria-label={`Jawaban ${item.label}`}
                           className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 font-mono text-sm focus:border-[var(--cobalt)] focus:outline-none"
                         />
-                        {checked && (
+                        {(checked || recallFeedback) && (
                           <div
                             className={`mt-1.5 flex items-start gap-1.5 rounded-md p-2 text-xs ${
                               ok
@@ -229,15 +234,21 @@ export function Lks1Sheet({
           <button
             type="button"
             onClick={handleSendRecall}
-            disabled={sendingRecall}
+            disabled={sendingRecall || !allRecallAnswered}
             className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
           >
             {sendingRecall ? "Mengirim..." : "Kirim"}
           </button>
-          {recallMessage && (
-            <p role="status" className="text-xs text-[var(--ink-muted)]">
-              {recallMessage}
+          {!allRecallAnswered ? (
+            <p className="text-xs text-[var(--ink-muted)]">
+              Isi keempat jawaban dulu untuk mengirim.
             </p>
+          ) : (
+            recallMessage && (
+              <p role="status" className="text-xs text-[var(--ink-muted)]">
+                {recallMessage}
+              </p>
+            )
           )}
         </div>
 
