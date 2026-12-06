@@ -490,7 +490,7 @@ export default function LkpdPage() {
           <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-4">
             <form onSubmit={handleGroupSubmit} className="min-w-[240px] flex-1">
               <span className="mb-1.5 block text-[11px] font-semibold text-[var(--ink-muted)]">
-                Daftar anggota kelompok
+                Masukkan nama anggota kelompok
               </span>
               <div className="space-y-1.5">
                 {groupRows.map((row, i) => (
@@ -528,7 +528,7 @@ export default function LkpdPage() {
             {submittedNames && (
               <div className="min-w-[220px] flex-1">
                 <span className="mb-1.5 block text-[11px] font-semibold text-[var(--ink-muted)]">
-                  Anggota terkirim
+                  Daftar nama anggota kelompok
                 </span>
                 <ol className="space-y-1.5">
                   {submittedNames.map((name, i) => (
