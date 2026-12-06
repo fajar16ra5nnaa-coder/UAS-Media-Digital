@@ -566,6 +566,70 @@ export default function LkpdPage() {
         </div>
       </div>
 
+      {/* Petunjuk LKPD */}
+      <div className="mb-6 rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-4">
+        <div className="flex items-center gap-2">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-white/80 text-[var(--ochre-ink)]">
+            <HelpCircle className="h-4 w-4" />
+          </div>
+          <h2 className="font-display text-sm font-bold text-[var(--ochre-ink)]">
+            PETUNJUK
+          </h2>
+        </div>
+        <ol className="mt-3 space-y-1.5 text-sm text-[var(--ink)]">
+          <li className="flex gap-2">
+            <span className="shrink-0 font-semibold text-[var(--ochre-ink)]">
+              1)
+            </span>
+            <span>Mulailah pembelajaran dengan berdoa.</span>
+          </li>
+          <li className="flex gap-2">
+            <span className="shrink-0 font-semibold text-[var(--ochre-ink)]">
+              2)
+            </span>
+            <span>
+              Perhatikan instruksi dari guru sebelum memulai Lembar Kegiatan
+              Siswa ini.
+            </span>
+          </li>
+          <li className="flex gap-2">
+            <span className="shrink-0 font-semibold text-[var(--ochre-ink)]">
+              3)
+            </span>
+            <span>
+              Pahami petunjuk yang ada dan ikuti langkah-langkah yang telah
+              disediakan dalam setiap kegiatan.
+            </span>
+          </li>
+          <li className="flex gap-2">
+            <span className="shrink-0 font-semibold text-[var(--ochre-ink)]">
+              4)
+            </span>
+            <span>
+              Diskusikan bersama kelompokmu untuk memahami masalah dan mencari
+              solusinya.
+            </span>
+          </li>
+          <li className="flex gap-2">
+            <span className="shrink-0 font-semibold text-[var(--ochre-ink)]">
+              5)
+            </span>
+            <span>
+              Ajukan pertanyaan kepada guru jika ada hal-hal yang kurang jelas
+              dalam Lembar Kegiatan Siswa ini.
+            </span>
+          </li>
+          <li className="flex gap-2">
+            <span className="shrink-0 font-semibold text-[var(--ochre-ink)]">
+              6)
+            </span>
+            <span>
+              Presentasikan hasil diskusi kelompok kalian di depan kelas.
+            </span>
+          </li>
+        </ol>
+      </div>
+
       {/* 3-LKS Stepper Tabs */}
       <div className="mb-6 grid gap-2.5 md:grid-cols-3">
         {LKS_TABS.map((tab) => {
