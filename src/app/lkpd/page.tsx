@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -196,9 +196,11 @@ export default function LkpdPage() {
   });
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
-  const [groupNames, setGroupNames] = useState("");
+  const [groupRows, setGroupRows] = useState<string[]>(["", "", "", ""]);
+  const [submittedNames, setSubmittedNames] = useState<string[] | null>(null);
   const [sendingGroup, setSendingGroup] = useState(false);
   const [groupMessage, setGroupMessage] = useState<string | null>(null);
+  const lastSavedNamesRef = useRef<string[] | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -255,7 +257,9 @@ export default function LkpdPage() {
   // Muat daftar nama anggota kelompok yang pernah dikirim
   useEffect(() => {
     if (!user) {
-      setGroupNames("");
+      setSubmittedNames(null);
+      setGroupRows(["", "", "", ""]);
+      lastSavedNamesRef.current = null;
       setGroupMessage(null);
       return;
     }
@@ -270,9 +274,16 @@ export default function LkpdPage() {
         if (!active || !data || data.length === 0) return;
         const raw = (data[0] as { member_names?: unknown }).member_names;
         const names = Array.isArray(raw)
-          ? raw.filter((n): n is string => typeof n === "string")
+          ? raw
+              .filter((n): n is string => typeof n === "string")
+              .map((n) => n.trim())
+              .filter(Boolean)
           : [];
-        setGroupNames(names.join(", "));
+        if (names.length > 0) {
+          lastSavedNamesRef.current = names;
+          setSubmittedNames(names);
+          setGroupRows(["", "", "", ""]);
+        }
       });
     return () => {
       active = false;
@@ -359,10 +370,7 @@ export default function LkpdPage() {
 
   async function handleGroupSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const names = groupNames
-      .split(/[\n,]+/)
-      .map((n) => n.trim())
-      .filter(Boolean);
+    const names = groupRows.map((r) => r.trim()).filter(Boolean);
     if (names.length === 0) {
       setGroupMessage("Masukkan minimal satu nama anggota kelompok.");
       return;
@@ -388,6 +396,9 @@ export default function LkpdPage() {
       if (error) {
         setGroupMessage(`Pengiriman gagal: ${error.message}`);
       } else {
+        lastSavedNamesRef.current = names;
+        setSubmittedNames(names);
+        setGroupRows(["", "", "", ""]);
         setGroupMessage(
           `Terkirim — ${names.length} nama anggota kelompok tersimpan dan dapat dilihat Guru.`
         );
@@ -396,6 +407,50 @@ export default function LkpdPage() {
       setGroupMessage("Pengiriman gagal. Coba lagi.");
     } finally {
       setSendingGroup(false);
+    }
+  }
+
+  function handleEditName(index: number, value: string) {
+    setSubmittedNames((prev) =>
+      prev ? prev.map((n, i) => (i === index ? value : n)) : prev
+    );
+  }
+
+  // Simpan hasil edit nama (upsert menimpa — daftar tidak pernah bertumpuk)
+  async function handleEditNamesBlur() {
+    if (!user || !submittedNames) return;
+    const names = submittedNames.map((n) => n.trim()).filter(Boolean);
+    const last = lastSavedNamesRef.current;
+    if (
+      last &&
+      names.length === last.length &&
+      names.every((n, i) => n === last[i])
+    ) {
+      return; // tidak ada perubahan nyata — cegah simpan berulang
+    }
+    if (names.length === 0) {
+      setGroupMessage("Minimal satu nama anggota kelompok.");
+      return;
+    }
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.from("lkpd_groups").upsert(
+        {
+          user_id: user.id,
+          member_names: names,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id" }
+      );
+      if (error) {
+        setGroupMessage(`Gagal menyimpan perubahan: ${error.message}`);
+      } else {
+        lastSavedNamesRef.current = names;
+        setSubmittedNames(names);
+        setGroupMessage("Perubahan nama tersimpan.");
+      }
+    } catch {
+      setGroupMessage("Gagal menyimpan perubahan. Coba lagi.");
     }
   }
 
@@ -427,44 +482,77 @@ export default function LkpdPage() {
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Page Header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-[280px] flex-1 max-w-2xl">
+        <div className="min-w-[280px] flex-1 max-w-4xl">
           <h1 className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
             Lembar Kerja Peserta Didik Digital
           </h1>
 
-          <form
-            onSubmit={handleGroupSubmit}
-            className="mt-3 flex flex-wrap items-end gap-2"
-          >
-            <div className="min-w-[240px] flex-1">
-              <label
-                htmlFor="group-members"
-                className="mb-1 block text-[11px] font-semibold text-[var(--ink-muted)]"
-              >
+          <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-4">
+            <form onSubmit={handleGroupSubmit} className="min-w-[240px] flex-1">
+              <span className="mb-1.5 block text-[11px] font-semibold text-[var(--ink-muted)]">
                 Daftar anggota kelompok
-              </label>
-              <textarea
-                id="group-members"
-                rows={2}
-                value={groupNames}
-                onChange={(e) => setGroupNames(e.target.value)}
-                placeholder="Pisahkan nama dengan koma, mis. Budi, Siti, Andi"
-                className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={sendingGroup}
-              className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
-            >
-              {sendingGroup ? "Mengirim..." : "Kirim"}
-            </button>
-          </form>
+              </span>
+              <div className="space-y-1.5">
+                {groupRows.map((row, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <span className="w-4 shrink-0 font-mono text-xs font-bold text-[var(--ink-subtle)]">
+                      {i + 1}.
+                    </span>
+                    <input
+                      type="text"
+                      value={row}
+                      disabled={submittedNames !== null}
+                      onChange={(e) =>
+                        setGroupRows((prev) =>
+                          prev.map((r, idx) =>
+                            idx === i ? e.target.value : r
+                          )
+                        )
+                      }
+                      placeholder={i === 0 ? "Nama anggota" : ""}
+                      aria-label={`Anggota kelompok baris ${i + 1}`}
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--ink)] disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:text-[var(--ink-muted)]"
+                    />
+                  </div>
+                ))}
+              </div>
+              <button
+                type="submit"
+                disabled={sendingGroup || submittedNames !== null}
+                className="mt-2 rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
+              >
+                {sendingGroup ? "Mengirim..." : "Kirim"}
+              </button>
+            </form>
+
+            {submittedNames && (
+              <div className="min-w-[220px] flex-1">
+                <span className="mb-1.5 block text-[11px] font-semibold text-[var(--ink-muted)]">
+                  Anggota terkirim
+                </span>
+                <ol className="space-y-1.5">
+                  {submittedNames.map((name, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <span className="w-4 shrink-0 font-mono text-xs font-bold text-[var(--cobalt)]">
+                        {i + 1}.
+                      </span>
+                      <input
+                        type="text"
+                        value={name}
+                        onChange={(e) => handleEditName(i, e.target.value)}
+                        onBlur={handleEditNamesBlur}
+                        aria-label={`Nama terkirim baris ${i + 1}`}
+                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--ink)]"
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </div>
+
           {groupMessage && (
-            <p
-              role="status"
-              className="mt-1.5 text-xs text-[var(--ink-muted)]"
-            >
+            <p role="status" className="mt-1.5 text-xs text-[var(--ink-muted)]">
               {groupMessage}
             </p>
           )}
