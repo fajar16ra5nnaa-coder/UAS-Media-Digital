@@ -179,21 +179,45 @@ export function NeracaDragDrop() {
         />
         <div
           ref={leftRef}
-          className={`absolute flex items-end justify-center gap-1 rounded-xl transition ${
-            drag ? "bg-[var(--cobalt-soft)]/50" : ""
-          }`}
-          style={{ left: "1%", top: "58%", width: "46%", height: "32%" }}
+          className="absolute flex items-end justify-center gap-1.5"
+          style={{ left: "1%", top: "36%", width: "46%", height: "46%" }}
         >
-          {left.map(pieceButton)}
+          {left.filter((p) => p.type === "box").length > 0 && (
+            <div className="flex items-end gap-1">
+              {left
+                .filter((p) => p.type === "box")
+                .map(pieceButton)}
+            </div>
+          )}
+          {left.filter((p) => p.type === "weight").length > 0 && (
+            <div className="flex flex-col items-center gap-0.5">
+              {left
+                .filter((p) => p.type === "weight")
+                .reverse()
+                .map(pieceButton)}
+            </div>
+          )}
         </div>
         <div
           ref={rightRef}
-          className={`absolute flex items-end justify-center gap-1 rounded-xl transition ${
-            drag ? "bg-[var(--cobalt-soft)]/50" : ""
-          }`}
-          style={{ right: "1%", top: "58%", width: "46%", height: "32%" }}
+          className="absolute flex items-end justify-center gap-1.5"
+          style={{ right: "1%", top: "36%", width: "46%", height: "46%" }}
         >
-          {right.map(pieceButton)}
+          {right.filter((p) => p.type === "box").length > 0 && (
+            <div className="flex items-end gap-1">
+              {right
+                .filter((p) => p.type === "box")
+                .map(pieceButton)}
+            </div>
+          )}
+          {right.filter((p) => p.type === "weight").length > 0 && (
+            <div className="flex flex-col items-center gap-0.5">
+              {right
+                .filter((p) => p.type === "weight")
+                .reverse()
+                .map(pieceButton)}
+            </div>
+          )}
         </div>
       </div>
 
