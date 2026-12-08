@@ -23,6 +23,7 @@ import {
   YesNoChecklist,
 } from "./LksSharedBlocks";
 import { LkpdPengantar, LkpdTahukah } from "./LkpdIntroSections";
+import { NeracaDragDrop } from "./NeracaDragDrop";
 
 function OpinionInput({
   id,
@@ -983,15 +984,7 @@ export function Lks1Sheet({
             Coba ilustrasikanlah persamaan 2x + 3 = 4 + x dalam sebuah neraca
             setimbang!
           </p>
-          <div className="flex justify-center">
-            <Image
-              src="/images/neraca-kosong.png"
-              alt="Neraca kosong, siap diilustrasikan dengan persamaan 2x + 3 = 4 + x"
-              width={187}
-              height={138}
-              className="h-auto w-44 select-none sm:w-48"
-            />
-          </div>
+          <NeracaDragDrop />
           <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
             <div className="font-display text-sm font-bold text-[var(--ink)]">
               Tentukan berat 1 kotak (x) pada neraca 2x + 3 = 4 + x
