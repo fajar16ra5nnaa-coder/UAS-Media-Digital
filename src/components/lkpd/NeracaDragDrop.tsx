@@ -25,13 +25,23 @@ function createPieces(): Piece[] {
 
 function PieceVisual({ type }: { type: PieceType }) {
   return type === "box" ? (
-    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--ochre-ink)] font-mono text-[11px] font-bold text-white shadow-xs">
-      x
-    </span>
+    <Image
+      src="/images/kotak.png"
+      alt=""
+      width={48}
+      height={38}
+      draggable={false}
+      className="h-auto w-8 select-none"
+    />
   ) : (
-    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--ochre-border)] shadow-xs ring-2 ring-[var(--ochre-ink)]/30">
-      <span className="h-2 w-2 rounded-full bg-[var(--ochre-ink)]/45" />
-    </span>
+    <Image
+      src="/images/bandul.png"
+      alt=""
+      width={33}
+      height={33}
+      draggable={false}
+      className="h-auto w-5 select-none"
+    />
   );
 }
 
