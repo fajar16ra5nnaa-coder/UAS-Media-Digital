@@ -28,8 +28,8 @@ function PieceVisual({ type }: { type: PieceType }) {
     <Image
       src="/images/kotak.png"
       alt=""
-      width={48}
-      height={38}
+      width={190}
+      height={172}
       draggable={false}
       className="h-auto w-8 select-none"
     />
@@ -37,8 +37,8 @@ function PieceVisual({ type }: { type: PieceType }) {
     <Image
       src="/images/bandul.png"
       alt=""
-      width={33}
-      height={33}
+      width={110}
+      height={140}
       draggable={false}
       className="h-auto w-5 select-none"
     />
