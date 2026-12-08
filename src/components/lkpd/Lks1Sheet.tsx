@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
@@ -16,13 +17,34 @@ import {
   LKS1_CONTENT,
   isAcceptedMathAnswer,
 } from "@/lib/content/lkpd-user-content";
-import { NeracaIllustration } from "@/components/math/CurriculumDiagrams";
 import {
   ReflectionBlock,
   SectionBadge,
   YesNoChecklist,
 } from "./LksSharedBlocks";
 import { LkpdPengantar, LkpdTahukah } from "./LkpdIntroSections";
+
+function OpinionInput({
+  id,
+  value,
+  onChange,
+}: {
+  id: string;
+  value: string;
+  onChange: (key: string, value: string) => void;
+}) {
+  return (
+    <textarea
+      id={id}
+      rows={2}
+      value={value}
+      onChange={(e) => onChange(id, e.target.value)}
+      placeholder="..............."
+      aria-label="Tuliskan pendapatmu"
+      className="w-full resize-none rounded-none border-x-0 border-t-0 border-b-2 border-dotted border-[var(--ink-subtle)] bg-transparent px-0.5 pb-1 text-sm leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+    />
+  );
+}
 
 const RECALL_LETTERS = ["a", "b"] as const;
 
@@ -901,11 +923,12 @@ export function Lks1Sheet({
             Perhatikan uraian berikut!
           </h4>
           <div className="flex justify-center">
-            <NeracaIllustration
-              leftBoxes={0}
-              leftWeights={2}
-              rightBoxes={0}
-              rightWeights={2}
+            <Image
+              src="/images/neraca-pertanyaan.png"
+              alt="Neraca setimbang dengan satu bandul di setiap piringan"
+              width={175}
+              height={130}
+              className="w-40 select-none sm:w-44"
             />
           </div>
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
@@ -913,6 +936,11 @@ export function Lks1Sheet({
             Informasi apa yang kamu peroleh ketika melihat sebuah neraca
             setimbang?
           </p>
+          <OpinionInput
+            id="lks1_neraca_pendapat1"
+            value={answers.lks1_neraca_pendapat1 ?? ""}
+            onChange={setAnswer}
+          />
           <div className="border-t border-dashed border-[var(--border)]" />
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
             Sebuah persamaan linear satu variabel dapat diilustrasikan sebagai
@@ -921,24 +949,31 @@ export function Lks1Sheet({
             bandul yang berjumlah 5 buah.
           </p>
           <div className="flex justify-center">
-            <NeracaIllustration
-              leftBoxes={1}
-              leftWeights={0}
-              rightBoxes={0}
-              rightWeights={5}
+            <Image
+              src="/images/neraca-x5.png"
+              alt="Neraca setimbang: satu kotak di piringan kiri dan lima bandul di piringan kanan"
+              width={177}
+              height={130}
+              className="w-40 select-none sm:w-44"
             />
           </div>
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
             Persamaan apakah yang diilustrasikan oleh neraca setimbang berikut?
           </p>
           <div className="flex justify-center">
-            <NeracaIllustration
-              leftBoxes={0}
-              leftWeights={5}
-              rightBoxes={1}
-              rightWeights={0}
+            <Image
+              src="/images/neraca-x5-balik.png"
+              alt="Neraca setimbang: lima bandul di piringan kiri dan satu kotak di piringan kanan"
+              width={184}
+              height={138}
+              className="w-40 select-none sm:w-44"
             />
           </div>
+          <OpinionInput
+            id="lks1_neraca_pendapat2"
+            value={answers.lks1_neraca_pendapat2 ?? ""}
+            onChange={setAnswer}
+          />
           <div className="border-t border-dashed border-[var(--border)]" />
         </div>
 
@@ -949,61 +984,51 @@ export function Lks1Sheet({
             setimbang!
           </p>
           <div className="flex justify-center">
-            <NeracaIllustration
-              leftBoxes={0}
-              leftWeights={0}
-              rightBoxes={0}
-              rightWeights={0}
+            <Image
+              src="/images/neraca-kosong.png"
+              alt="Neraca kosong, siap diilustrasikan dengan persamaan 2x + 3 = 4 + x"
+              width={187}
+              height={138}
+              className="w-44 select-none sm:w-48"
             />
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <NeracaIllustration
-              leftBoxes={2}
-              leftWeights={3}
-              rightBoxes={1}
-              rightWeights={4}
-              caption="Neraca Latihan: 2x + 3 = 4 + x"
-            />
-            <div className="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/50 p-3.5">
-              <div>
-                <div className="font-display text-sm font-bold text-[var(--ink)]">
-                  Tentukan berat 1 kotak (x) pada neraca 2x + 3 = 4 + x
-                </div>
-                <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                  Ambil 1 kotak (x) dari kedua piringan, lalu ambil 3 bandul dari
-                  kedua piringan agar tetap setimbang!
-                </p>
-                <div className="mt-2.5 flex items-center gap-2">
-                  <label
-                    htmlFor="lks1_neraca_x"
-                    className="font-mono text-xs font-bold text-[var(--ink)]"
-                  >
-                    Nilai x =
-                  </label>
-                  <input
-                    id="lks1_neraca_x"
-                    type="text"
-                    value={answers.lks1_neraca_x ?? ""}
-                    onChange={(e) => setAnswer("lks1_neraca_x", e.target.value)}
-                    placeholder="angka"
-                    className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm"
-                  />
-                  <span className="text-xs text-[var(--ink-muted)]">bandul</span>
-                </div>
-              </div>
-              {checked && (
-                <div
-                  className={`mt-2 rounded-md p-2 text-xs ${
-                    isAcceptedMathAnswer(answers.lks1_neraca_x ?? "", ["1", "x=1"])
-                      ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                      : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                  }`}
-                >
-                  <strong>Kunci: x = 1 bandul.</strong> 2x + 3 = 4 + x ↔ x + 3 = 4
-                  ↔ x = 1. Himpunan penyelesaian = {"{1}"}.
-                </div>
-              )}
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/50 p-3.5">
+            <div className="font-display text-sm font-bold text-[var(--ink)]">
+              Tentukan berat 1 kotak (x) pada neraca 2x + 3 = 4 + x
             </div>
+            <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              Ambil 1 kotak (x) dari kedua piringan, lalu ambil 3 bandul dari
+              kedua piringan agar tetap setimbang!
+            </p>
+            <div className="mt-2.5 flex items-center gap-2">
+              <label
+                htmlFor="lks1_neraca_x"
+                className="font-mono text-xs font-bold text-[var(--ink)]"
+              >
+                Nilai x =
+              </label>
+              <input
+                id="lks1_neraca_x"
+                type="text"
+                value={answers.lks1_neraca_x ?? ""}
+                onChange={(e) => setAnswer("lks1_neraca_x", e.target.value)}
+                placeholder="angka"
+                className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm"
+              />
+              <span className="text-xs text-[var(--ink-muted)]">bandul</span>
+            </div>
+            {checked && (
+              <div
+                className={`mt-2 rounded-md p-2 text-xs ${
+                  isAcceptedMathAnswer(answers.lks1_neraca_x ?? "", ["1", "x=1"])
+                    ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                    : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
+                }`}
+              >
+                <strong>Kunci: x = 1 bandul.</strong> 2x + 3 = 4 + x ↔ x + 3 = 4
+                ↔ x = 1. Himpunan penyelesaian = {"{1}"}.
+              </div>
+            )}
           </div>
         </div>
 
@@ -1013,18 +1038,23 @@ export function Lks1Sheet({
             Perhatikan uraian berikut!
           </h4>
           <div className="flex justify-center">
-            <NeracaIllustration
-              leftBoxes={2}
-              leftWeights={3}
-              rightBoxes={1}
-              rightWeights={9}
-              caption="Neraca Bola Basket: 2x + 3 = 9 + x"
+            <Image
+              src="/images/neraca-bola.png"
+              alt="Neraca setimbang: dua bola basket dan tiga bandul di piringan kiri, satu bola basket dan sembilan bandul di piringan kanan"
+              width={183}
+              height={135}
+              className="w-44 select-none sm:w-48"
             />
           </div>
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
             Menurutmu, bagaimana kita bisa mengetahui berat bola basket pada
             neraca tersebut?
           </p>
+          <OpinionInput
+            id="lks1_neraca_pendapat3"
+            value={answers.lks1_neraca_pendapat3 ?? ""}
+            onChange={setAnswer}
+          />
           <div className="border-t border-dashed border-[var(--border)]" />
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
             Menyelesaikan persamaan linear satu variabel dapat diilustrasikan
@@ -1035,41 +1065,56 @@ export function Lks1Sheet({
 
         {/* Contoh langkah bola basket (dokumen hal. 167) */}
         <div className="space-y-3">
-          {LKS1_CONTENT.basketballWorkedExample.stages.map((st, idx) => (
-            <div
-              key={st.caption}
-              className="grid gap-3 rounded-xl border border-[var(--border)] bg-white p-4 md:grid-cols-2"
-            >
-              <div className="flex flex-col items-center gap-2">
-                <NeracaIllustration
-                  leftBoxes={st.leftBoxes}
-                  leftWeights={st.leftWeights}
-                  rightBoxes={st.rightBoxes}
-                  rightWeights={st.rightWeights}
-                />
-                <p className="text-center font-display text-xs font-bold text-[var(--cobalt)]">
+          {LKS1_CONTENT.basketballWorkedExample.stages.map((st) =>
+            st.image ? (
+              <div
+                key={st.caption}
+                className="grid gap-4 rounded-xl border border-[var(--border)] bg-white p-4 md:grid-cols-2"
+              >
+                <div className="flex flex-col items-center gap-2">
+                  <p className="text-center font-display text-xs font-bold text-[var(--cobalt)]">
+                    {st.caption}
+                  </p>
+                  <Image
+                    src={st.image}
+                    alt={st.caption}
+                    width={202}
+                    height={154}
+                    className="w-44 select-none sm:w-48"
+                  />
+                </div>
+                <div className="flex flex-col justify-center gap-2">
+                  {st.lines.map((ln) => {
+                    const isProse = /^[A-Za-z]{2,}\s/.test(ln);
+                    return (
+                      <p
+                        key={ln}
+                        className={
+                          isProse
+                            ? "text-sm leading-relaxed text-[var(--ink-muted)]"
+                            : "font-mono text-sm font-bold text-[var(--ink)]"
+                        }
+                      >
+                        {ln}
+                      </p>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <div
+                key={st.caption}
+                className="rounded-xl border border-[var(--emerald)]/40 bg-[var(--emerald-soft)]/60 p-4 text-center"
+              >
+                <p className="font-display text-sm font-bold text-[var(--ink)]">
                   {st.caption}
                 </p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
+                  {st.lines[0]}
+                </p>
               </div>
-              <div className="flex flex-col justify-center gap-2">
-                {st.lines.map((ln) => {
-                  const isProse = /^[A-Za-z]{2,}\s/.test(ln);
-                  return (
-                    <p
-                      key={ln}
-                      className={
-                        isProse
-                          ? "text-sm leading-relaxed text-[var(--ink-muted)]"
-                          : "font-mono text-sm font-bold text-[var(--ink)]"
-                      }
-                    >
-                      {ln}
-                    </p>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+            )
+          )}
         </div>
 
         {/* Analisis langkah penyelesaian (dokumen hal. 168) */}

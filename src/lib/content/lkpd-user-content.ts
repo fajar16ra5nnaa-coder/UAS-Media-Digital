@@ -502,10 +502,7 @@ export const LKS1_CONTENT = {
     stages: [
       {
         caption: "Mencari berat bola basket dalam neraca setimbang",
-        leftBoxes: 2,
-        leftWeights: 3,
-        rightBoxes: 1,
-        rightWeights: 9,
+        image: "/images/tahap-1.png",
         lines: [
           "Bola basket mengilustrasikan variabel x dan bandul sebagai konstanta dalam sebuah persamaan linear satu variabel.",
           "2x + 3 = 9 + x",
@@ -513,26 +510,17 @@ export const LKS1_CONTENT = {
       },
       {
         caption: "Mengambil satu bola basket dari kedua sisi neraca",
-        leftBoxes: 1,
-        leftWeights: 3,
-        rightBoxes: 0,
-        rightWeights: 9,
+        image: "/images/tahap-2.png",
         lines: ["Kedua ruas dikurangi x", "2x + 3 − x = 9 + x − x", "x + 3 = 9"],
       },
       {
         caption: "Mengambil tiga bandul dari kedua sisi neraca",
-        leftBoxes: 1,
-        leftWeights: 0,
-        rightBoxes: 0,
-        rightWeights: 6,
+        image: "/images/tahap-3.png",
         lines: ["Kedua ruas dikurangi 3", "x + 3 − 3 = 9 − 3", "x = 6"],
       },
       {
         caption: "Jadi, berat bola basket tersebut adalah 6 bandul",
-        leftBoxes: 1,
-        leftWeights: 0,
-        rightBoxes: 0,
-        rightWeights: 6,
+        image: null,
         lines: [
           "Jadi, x = 6. Dengan kata lain himpunan penyelesaian persamaan 2x + 3 = 9 + x adalah {6}.",
         ],
