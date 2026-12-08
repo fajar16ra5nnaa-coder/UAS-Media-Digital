@@ -499,37 +499,72 @@ export const LKS1_CONTENT = {
   },
   basketballWorkedExample: {
     equation: "2x + 3 = 9 + x",
-    steps: [
-      "2x + 3 = 9 + x",
-      "↔ 2x + 3 − x = 9 + x − x   (ambil 1 bola basket dari kedua sisi)",
-      "↔ x + 3 = 9",
-      "↔ x + 3 − 3 = 9 − 3   (ambil 3 bandul dari kedua sisi)",
-      "↔ x = 6",
+    stages: [
+      {
+        caption: "Mencari berat bola basket dalam neraca setimbang",
+        leftBoxes: 2,
+        leftWeights: 3,
+        rightBoxes: 1,
+        rightWeights: 9,
+        lines: [
+          "Bola basket mengilustrasikan variabel x dan bandul sebagai konstanta dalam sebuah persamaan linear satu variabel.",
+          "2x + 3 = 9 + x",
+        ],
+      },
+      {
+        caption: "Mengambil satu bola basket dari kedua sisi neraca",
+        leftBoxes: 1,
+        leftWeights: 3,
+        rightBoxes: 0,
+        rightWeights: 9,
+        lines: ["Kedua ruas dikurangi x", "2x + 3 − x = 9 + x − x", "x + 3 = 9"],
+      },
+      {
+        caption: "Mengambil tiga bandul dari kedua sisi neraca",
+        leftBoxes: 1,
+        leftWeights: 0,
+        rightBoxes: 0,
+        rightWeights: 6,
+        lines: ["Kedua ruas dikurangi 3", "x + 3 − 3 = 9 − 3", "x = 6"],
+      },
+      {
+        caption: "Jadi, berat bola basket tersebut adalah 6 bandul",
+        leftBoxes: 1,
+        leftWeights: 0,
+        rightBoxes: 0,
+        rightWeights: 6,
+        lines: [
+          "Jadi, x = 6. Dengan kata lain himpunan penyelesaian persamaan 2x + 3 = 9 + x adalah {6}.",
+        ],
+      },
     ],
     solutionValue: 6,
     conclusion:
       "Jadi, berat 1 bola basket adalah 6 bandul (x = 6), sehingga himpunan penyelesaiannya adalah {6}. Cek kesetaraan: 2(6) + 3 = 15 dan 9 + 6 = 15 (Setimbang!).",
   },
-  balanceStepReview: [
+  analysisCases: [
     {
       id: "lks1_sr1",
-      title: "Kasus 1: 2x + 18 = 12 − 4x",
-      equation: "2x + 18 = 12 − 4x",
-      steps: [
+      no: "1.",
+      groups: [
         {
-          math: "2x + 18 − 12 = 12 − 4x − 12  →  2x + 6 = −4x",
+          lines: [
+            "2x + 18 = 12 − 4x",
+            "2x + 18 *− 12* = 12 − 4x *− 12*",
+            "2x + 6 = −4x",
+          ],
           note: "Kedua ruas dikurangi 12",
         },
         {
-          math: "2x + 6 + 4x = −4x + 4x  →  6x + 6 = 0",
+          lines: ["2x + 6 *+ 4x* = −4x *+ 4x*", "6x + 6 = 0"],
           note: "Kedua ruas ditambah 4x",
         },
         {
-          math: "6x + 6 − 6 = 0 − 6  →  6x = −6",
+          lines: ["6x + 6 *− 6* = 0 *− 6*", "6x = −6"],
           note: "Kedua ruas dikurangi 6",
         },
         {
-          math: "6x / 6 = −6 / 6  →  x = −1",
+          lines: ["*6x / 6* = *− 6 / 6*", "x = −1"],
           note: "Kedua ruas dibagi 6",
         },
       ],
@@ -539,45 +574,44 @@ export const LKS1_CONTENT = {
     },
     {
       id: "lks1_sr2",
-      title: "Kasus 2: 9 − (1/3)y = 2",
-      equation: "9 − (1/3)y = 2",
-      steps: [
+      no: "2.",
+      groups: [
         {
-          math: "9 − (1/3)y − 9 = 2 − 9  →  −(1/3)y = −7",
+          lines: ["9 − ⅓y = 2", "9 − ⅓y *− 9* = 2 *− 9*", "−⅓y = −7"],
           note: "Kedua ruas dikurangi 9",
         },
         {
-          math: "−(1/3)y × (−3) = −7 × (−3)  →  y = 21",
+          lines: ["−⅓y *× (−3)* = −7 *× (−3)*", "y = 21"],
           note: "Kedua ruas dikali −3",
         },
       ],
       isAllCorrect: true,
       expectedAnswerText:
-        "Seluruh langkah BENAR. Mengalikan kedua ruas dengan −3 mengubah koefisien −1/3 menjadi 1. Uji substitusi: 9 − (1/3)(21) = 9 − 7 = 2 (Setara!).",
+        "Seluruh langkah BENAR. Mengalikan kedua ruas dengan −3 mengubah koefisien −⅓ menjadi 1. Uji substitusi: 9 − ⅓(21) = 9 − 7 = 2 (Setara!).",
     },
-  ] as readonly StepReviewCase[],
+  ],
   equivalenceProperties: [
     {
       id: "eqp1",
-      text: "Apabila sebuah PLSV ditambah dengan nilai yang sama pada kedua ruasnya, persamaan tetap setara/setimbang.",
+      text: "Apabila sebuah persamaan linear satu variabel ditambah dengan nilai yang sama pada kedua ruasnya akan tetap sama atau setimbang.",
       expected: "ya",
       explanation: "Benar (Sifat Penjumlahan Kesetaraan).",
     },
     {
       id: "eqp2",
-      text: "Apabila sebuah PLSV dikurang dengan nilai yang sama pada kedua ruasnya, persamaan tetap setara/setimbang.",
+      text: "Apabila sebuah persamaan linear satu variabel dikurang dengan nilai yang sama pada kedua ruasnya akan tetap sama atau setimbang.",
       expected: "ya",
       explanation: "Benar (Sifat Pengurangan Kesetaraan).",
     },
     {
       id: "eqp3",
-      text: "Apabila sebuah PLSV dikali dengan nilai tak nol yang sama pada kedua ruasnya, persamaan tetap setara/setimbang.",
+      text: "Apabila sebuah persamaan linear satu variabel dikali dengan nilai yang sama pada kedua ruasnya akan tetap sama atau setimbang.",
       expected: "ya",
       explanation: "Benar (Sifat Perkalian Kesetaraan untuk bilangan ≠ 0).",
     },
     {
       id: "eqp4",
-      text: "Apabila sebuah PLSV dibagi dengan nilai tak nol yang sama pada kedua ruasnya, persamaan tetap setara/setimbang.",
+      text: "Apabila sebuah persamaan linear satu variabel dibagi dengan nilai yang sama pada kedua ruasnya akan tetap sama atau setimbang.",
       expected: "ya",
       explanation: "Benar (Sifat Pembagian Kesetaraan untuk bilangan ≠ 0).",
     },

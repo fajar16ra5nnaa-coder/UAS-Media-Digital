@@ -20,7 +20,6 @@ import { NeracaIllustration } from "@/components/math/CurriculumDiagrams";
 import {
   ReflectionBlock,
   SectionBadge,
-  StepAuditCard,
   YesNoChecklist,
 } from "./LksSharedBlocks";
 import { LkpdPengantar, LkpdTahukah } from "./LkpdIntroSections";
@@ -83,6 +82,19 @@ function renderItalicSegments(text: string) {
       <em key={i} className="italic">
         {seg}
       </em>
+    ) : (
+      <React.Fragment key={i}>{seg}</React.Fragment>
+    )
+  );
+}
+
+// Tabel langkah: potongan *...* dirender merah (operasi menurut dokumen)
+function renderHighlightSegments(text: string) {
+  return text.split("*").map((seg, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="font-semibold text-[var(--vermilion)]">
+        {seg}
+      </span>
     ) : (
       <React.Fragment key={i}>{seg}</React.Fragment>
     )
@@ -870,7 +882,7 @@ export function Lks1Sheet({
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <SectionBadge
-            label="Ayo Berdiskusi · Analogi Neraca Setimbang"
+            label="Ayo Berdiskusi"
             title="Menemukan Sifat Kesetaraan Kedua Ruas"
           />
           <Link
@@ -883,116 +895,302 @@ export function Lks1Sheet({
           </Link>
         </div>
 
-        {/* Visual Neraca 1: 2x + 3 = 4 + x */}
-        <div className="grid gap-4 md:grid-cols-2">
-          <NeracaIllustration
-            leftBoxes={2}
-            leftWeights={3}
-            rightBoxes={1}
-            rightWeights={4}
-            caption="Neraca Latihan: 2x + 3 = x + 4"
-          />
-          <div className="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/50 p-3.5">
-            <div>
-              <div className="font-display text-sm font-bold text-[var(--ink)]">
-                Tentukan berat 1 kotak (x) pada neraca 2x + 3 = 4 + x
-              </div>
-              <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                Ambil 1 kotak (x) dari kedua piringan, lalu ambil 3 bandul dari
-                kedua piringan agar tetap setimbang!
-              </p>
-              <div className="mt-2.5 flex items-center gap-2">
-                <label
-                  htmlFor="lks1_neraca_x"
-                  className="font-mono text-xs font-bold text-[var(--ink)]"
-                >
-                  Nilai x =
-                </label>
-                <input
-                  id="lks1_neraca_x"
-                  type="text"
-                  value={answers.lks1_neraca_x ?? ""}
-                  onChange={(e) => setAnswer("lks1_neraca_x", e.target.value)}
-                  placeholder="angka"
-                  className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm"
-                />
-                <span className="text-xs text-[var(--ink-muted)]">bandul</span>
-              </div>
-            </div>
-            {checked && (
-              <div
-                className={`mt-2 rounded-md p-2 text-xs ${
-                  isAcceptedMathAnswer(answers.lks1_neraca_x ?? "", ["1", "x=1"])
-                    ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                    : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                }`}
-              >
-                <strong>Kunci: x = 1 bandul.</strong> 2x + 3 = 4 + x ↔ x + 3 = 4
-                ↔ x = 1. Himpunan penyelesaian = {"{1}"}.
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Contoh Neraca Bola Basket (Fixed x = 6!) */}
-        <div className="rounded-xl border border-[var(--cobalt)]/25 bg-[var(--cobalt-soft)]/30 p-4">
-          <div className="font-display text-sm font-bold text-[var(--cobalt)]">
-            Contoh Terbimbing: Neraca Bola Basket (2x + 3 = 9 + x)
-          </div>
-          <div className="mt-3 grid items-center gap-4 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <NeracaIllustration
-                leftBoxes={2}
-                leftWeights={3}
-                rightBoxes={1}
-                rightWeights={9}
-                boxLabel="B"
-                caption="2 bola + 3 bandul = 1 bola + 9 bandul"
-              />
-            </div>
-            <div className="space-y-1.5 md:col-span-7">
-              <div className="rounded-lg bg-white p-3 font-mono text-xs text-[var(--ink)] space-y-1">
-                {LKS1_CONTENT.basketballWorkedExample.steps.map((st, idx) => (
-                  <div key={idx}>{st}</div>
-                ))}
-              </div>
-              <p className="text-xs font-medium text-[var(--emerald)]">
-                {LKS1_CONTENT.basketballWorkedExample.conclusion}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Step Review 2x + 18 = 12 - 4x and 9 - (1/3)y = 2 */}
+        {/* Uraian pembuka: neraca setimbang & persamaan x = 5 (dokumen hal. 166) */}
         <div className="space-y-3">
           <h4 className="font-display text-sm font-bold text-[var(--ink)]">
-            Analisis Langkah Penyelesaian PLSV Tanpa Neraca
+            Perhatikan uraian berikut!
           </h4>
-          {LKS1_CONTENT.balanceStepReview.map((c) => (
-            <StepAuditCard
-              key={c.id}
-              item={c}
-              verdict={answers[`${c.id}_v`] ?? ""}
-              reason={answers[`${c.id}_r`] ?? ""}
-              onVerdictChange={(v) => setAnswer(`${c.id}_v`, v)}
-              onReasonChange={(r) => setAnswer(`${c.id}_r`, r)}
-              checked={checked}
+          <div className="flex justify-center">
+            <NeracaIllustration
+              leftBoxes={0}
+              leftWeights={2}
+              rightBoxes={0}
+              rightWeights={2}
             />
+          </div>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Pernahkah kalian melihat neraca setimbang seperti gambar di atas?
+            Informasi apa yang kamu peroleh ketika melihat sebuah neraca
+            setimbang?
+          </p>
+          <div className="border-t border-dashed border-[var(--border)]" />
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Sebuah persamaan linear satu variabel dapat diilustrasikan sebagai
+            sebuah neraca setimbang. Contohnya persamaan x = 5, variabel x
+            diilustrasikan sebagai kotak dan konstanta 5 diibaratkan sebagai
+            bandul yang berjumlah 5 buah.
+          </p>
+          <div className="flex justify-center">
+            <NeracaIllustration
+              leftBoxes={1}
+              leftWeights={0}
+              rightBoxes={0}
+              rightWeights={5}
+            />
+          </div>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Persamaan apakah yang diilustrasikan oleh neraca setimbang berikut?
+          </p>
+          <div className="flex justify-center">
+            <NeracaIllustration
+              leftBoxes={0}
+              leftWeights={5}
+              rightBoxes={1}
+              rightWeights={0}
+            />
+          </div>
+          <div className="border-t border-dashed border-[var(--border)]" />
+        </div>
+
+        {/* Latihan ilustrasi 2x + 3 = 4 + x + tentukan berat kotak (interaktif) */}
+        <div className="space-y-3">
+          <p className="text-sm font-semibold leading-relaxed text-[var(--ink)]">
+            Coba ilustrasikanlah persamaan 2x + 3 = 4 + x dalam sebuah neraca
+            setimbang!
+          </p>
+          <div className="flex justify-center">
+            <NeracaIllustration
+              leftBoxes={0}
+              leftWeights={0}
+              rightBoxes={0}
+              rightWeights={0}
+            />
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <NeracaIllustration
+              leftBoxes={2}
+              leftWeights={3}
+              rightBoxes={1}
+              rightWeights={4}
+              caption="Neraca Latihan: 2x + 3 = 4 + x"
+            />
+            <div className="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/50 p-3.5">
+              <div>
+                <div className="font-display text-sm font-bold text-[var(--ink)]">
+                  Tentukan berat 1 kotak (x) pada neraca 2x + 3 = 4 + x
+                </div>
+                <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                  Ambil 1 kotak (x) dari kedua piringan, lalu ambil 3 bandul dari
+                  kedua piringan agar tetap setimbang!
+                </p>
+                <div className="mt-2.5 flex items-center gap-2">
+                  <label
+                    htmlFor="lks1_neraca_x"
+                    className="font-mono text-xs font-bold text-[var(--ink)]"
+                  >
+                    Nilai x =
+                  </label>
+                  <input
+                    id="lks1_neraca_x"
+                    type="text"
+                    value={answers.lks1_neraca_x ?? ""}
+                    onChange={(e) => setAnswer("lks1_neraca_x", e.target.value)}
+                    placeholder="angka"
+                    className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm"
+                  />
+                  <span className="text-xs text-[var(--ink-muted)]">bandul</span>
+                </div>
+              </div>
+              {checked && (
+                <div
+                  className={`mt-2 rounded-md p-2 text-xs ${
+                    isAcceptedMathAnswer(answers.lks1_neraca_x ?? "", ["1", "x=1"])
+                      ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                      : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
+                  }`}
+                >
+                  <strong>Kunci: x = 1 bandul.</strong> 2x + 3 = 4 + x ↔ x + 3 = 4
+                  ↔ x = 1. Himpunan penyelesaian = {"{1}"}.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Menuju contoh bola basket (dokumen hal. 166) */}
+        <div className="space-y-3">
+          <h4 className="font-display text-sm font-bold text-[var(--ink)]">
+            Perhatikan uraian berikut!
+          </h4>
+          <div className="flex justify-center">
+            <NeracaIllustration
+              leftBoxes={2}
+              leftWeights={3}
+              rightBoxes={1}
+              rightWeights={9}
+              caption="Neraca Bola Basket: 2x + 3 = 9 + x"
+            />
+          </div>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Menurutmu, bagaimana kita bisa mengetahui berat bola basket pada
+            neraca tersebut?
+          </p>
+          <div className="border-t border-dashed border-[var(--border)]" />
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Menyelesaikan persamaan linear satu variabel dapat diilustrasikan
+            dengan mengetahui berat satu benda dalam sebuah neraca dengan
+            membuatnya tetap setimbang. Perhatikan contoh berikut!
+          </p>
+        </div>
+
+        {/* Contoh langkah bola basket (dokumen hal. 167) */}
+        <div className="space-y-3">
+          {LKS1_CONTENT.basketballWorkedExample.stages.map((st, idx) => (
+            <div
+              key={st.caption}
+              className="grid gap-3 rounded-xl border border-[var(--border)] bg-white p-4 md:grid-cols-2"
+            >
+              <div className="flex flex-col items-center gap-2">
+                <NeracaIllustration
+                  leftBoxes={st.leftBoxes}
+                  leftWeights={st.leftWeights}
+                  rightBoxes={st.rightBoxes}
+                  rightWeights={st.rightWeights}
+                />
+                <p className="text-center font-display text-xs font-bold text-[var(--cobalt)]">
+                  {st.caption}
+                </p>
+              </div>
+              <div className="flex flex-col justify-center gap-2">
+                {st.lines.map((ln) => {
+                  const isProse = /^[A-Za-z]{2,}\s/.test(ln);
+                  return (
+                    <p
+                      key={ln}
+                      className={
+                        isProse
+                          ? "text-sm leading-relaxed text-[var(--ink-muted)]"
+                          : "font-mono text-sm font-bold text-[var(--ink)]"
+                      }
+                    >
+                      {ln}
+                    </p>
+                  );
+                })}
+              </div>
+            </div>
           ))}
         </div>
 
-        {/* 4 Sifat Kesetaraan */}
-        <div>
-          <h4 className="mb-2 font-display text-sm font-bold text-[var(--ink)]">
-            Cek Pemahaman: Sifat-Sifat Kesetaraan PLSV
-          </h4>
-          <YesNoChecklist
-            items={LKS1_CONTENT.equivalenceProperties}
-            values={answers}
-            onChange={setAnswer}
-            checked={checked}
-          />
+        {/* Analisis langkah penyelesaian (dokumen hal. 168) */}
+        <div className="space-y-3">
+          <p className="text-sm font-medium leading-relaxed text-[var(--ink)]">
+            Cermatilah langkah-langkah penentuan himpunan penyelesaian dari
+            persamaan berikut. Menurutmu, apakah langkah-langkah tersebut benar?
+            Tuliskan pendapatmu!
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table className="w-full min-w-[860px] border-collapse text-left text-xs">
+              <thead>
+                <tr className="bg-[var(--surface-muted)] font-mono text-[11px] font-bold uppercase text-[var(--ink-subtle)]">
+                  <th className="border border-[var(--border)] p-2.5">No</th>
+                  <th className="border border-[var(--border)] p-2.5">
+                    Langkah Penyelesaian
+                  </th>
+                  <th className="border border-[var(--border)] p-2.5">
+                    Keterangan
+                  </th>
+                  <th className="border border-[var(--border)] p-2.5">
+                    Tuliskan pendapatmu!
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="bg-white">
+                {LKS1_CONTENT.analysisCases.map((c) => (
+                  <React.Fragment key={c.id}>
+                    {c.groups.map((g, gi) => {
+                      const verdict = answers[`${c.id}_v`] ?? "";
+                      const verdictOk =
+                        verdict === (c.isAllCorrect ? "benar" : "salah");
+                      return (
+                        <tr key={`${c.id}_${gi}`}>
+                          {gi === 0 && (
+                            <td
+                              rowSpan={c.groups.length}
+                              className="border border-[var(--border)] p-2.5 align-top font-mono font-bold text-[var(--ink)]"
+                            >
+                              {c.no}
+                            </td>
+                          )}
+                          <td className="border border-[var(--border)] p-2.5 align-top">
+                            <div className="space-y-1">
+                              {g.lines.map((ln) => (
+                                <div
+                                  key={ln}
+                                  className="font-mono text-[13px] text-[var(--ink)]"
+                                >
+                                  {renderHighlightSegments(ln)}
+                                </div>
+                              ))}
+                            </div>
+                          </td>
+                          <td className="border border-[var(--border)] p-2.5 align-top text-[var(--ink-muted)]">
+                            {g.note}
+                          </td>
+                          {gi === 0 && (
+                            <td
+                              rowSpan={c.groups.length}
+                              className="border border-[var(--border)] p-2.5 align-top"
+                            >
+                              <div className="flex flex-col gap-1.5">
+                                {(["benar", "salah"] as const).map((opt) => (
+                                  <button
+                                    key={opt}
+                                    type="button"
+                                    onClick={() => setAnswer(`${c.id}_v`, opt)}
+                                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                                      verdict === opt
+                                        ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                                        : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:bg-[var(--surface-muted)]"
+                                    }`}
+                                  >
+                                    {opt === "benar"
+                                      ? "Semua Langkah Benar"
+                                      : "Ada Kesalahan Langkah"}
+                                  </button>
+                                ))}
+                              </div>
+                              <textarea
+                                rows={3}
+                                value={answers[`${c.id}_r`] ?? ""}
+                                onChange={(e) =>
+                                  setAnswer(`${c.id}_r`, e.target.value)
+                                }
+                                placeholder="Tuliskan pendapatmu tentang langkah-langkah di atas..."
+                                className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--cobalt)] focus:outline-none"
+                              />
+                              {checked && (
+                                <div
+                                  className={`mt-2 rounded-md p-2 text-xs ${
+                                    verdictOk
+                                      ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                                      : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
+                                  }`}
+                                >
+                                  <strong>Pembahasan:</strong>{" "}
+                                  {c.expectedAnswerText}
+                                </div>
+                              )}
+                            </td>
+                          )}
+                        </tr>
+                      );
+                    })}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
+
+        {/* Kotak pernyataan sifat kesetaraan (dokumen hal. 168) */}
+        <YesNoChecklist
+          title="Dengan demikian, setujukah kalian dengan pernyataan berikut?"
+          items={LKS1_CONTENT.equivalenceProperties}
+          values={answers}
+          onChange={setAnswer}
+          checked={checked}
+        />
       </section>
 
       <ReflectionBlock
