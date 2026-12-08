@@ -45,6 +45,52 @@ function PieceVisual({ type }: { type: PieceType }) {
   );
 }
 
+// Susunan bandul seperti piramida: baris bawah paling lebar, ke atas menyempit
+function pyramidRows(n: number): number[] {
+  const rows: number[] = [];
+  let remaining = n;
+  let width = n <= 3 ? Math.min(2, n) : 3;
+  while (remaining > 0) {
+    const take = Math.min(width, remaining);
+    rows.push(take);
+    remaining -= take;
+    width = Math.max(1, take - 1);
+  }
+  return rows;
+}
+
+function WeightPyramid({
+  weights,
+  renderPiece,
+}: {
+  weights: Piece[];
+  renderPiece: (piece: Piece) => React.ReactNode;
+}) {
+  const rowsBottomFirst = pyramidRows(weights.length);
+  let idx = 0;
+  const rows = rowsBottomFirst.map((count) => {
+    const items = weights.slice(idx, idx + count);
+    idx += count;
+    return items;
+  });
+  // render dari baris teratas agar tumpukan terlihat bertingkat
+  const ordered = rows.slice().reverse();
+  return (
+    <div className="flex flex-col items-center">
+      {ordered.map((items, ri) => (
+        <div
+          key={ri}
+          className={`flex items-end justify-center gap-0.5 ${
+            ri === 0 ? "" : "-mt-1.5"
+          }`}
+        >
+          {items.map(renderPiece)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function NeracaDragDrop() {
   const [pieces, setPieces] = useState<Piece[]>(createPieces);
   const [drag, setDrag] = useState<{
@@ -190,12 +236,10 @@ export function NeracaDragDrop() {
             </div>
           )}
           {left.filter((p) => p.type === "weight").length > 0 && (
-            <div className="flex flex-col items-center gap-0.5">
-              {left
-                .filter((p) => p.type === "weight")
-                .reverse()
-                .map(pieceButton)}
-            </div>
+            <WeightPyramid
+              weights={left.filter((p) => p.type === "weight")}
+              renderPiece={pieceButton}
+            />
           )}
         </div>
         <div
@@ -211,12 +255,10 @@ export function NeracaDragDrop() {
             </div>
           )}
           {right.filter((p) => p.type === "weight").length > 0 && (
-            <div className="flex flex-col items-center gap-0.5">
-              {right
-                .filter((p) => p.type === "weight")
-                .reverse()
-                .map(pieceButton)}
-            </div>
+            <WeightPyramid
+              weights={right.filter((p) => p.type === "weight")}
+              renderPiece={pieceButton}
+            />
           )}
         </div>
       </div>
