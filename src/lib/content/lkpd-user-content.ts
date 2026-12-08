@@ -511,12 +511,12 @@ export const LKS1_CONTENT = {
       {
         caption: "Mengambil satu bola basket dari kedua sisi neraca",
         image: "/images/tahap-2.png",
-        lines: ["Kedua ruas dikurangi x", "2x + 3 − x = 9 + x − x", "x + 3 = 9"],
+        lines: ["Kedua ruas dikurangi x", "2x + 3 *− x* = 9 + x *− x*", "x + 3 = 9"],
       },
       {
         caption: "Mengambil tiga bandul dari kedua sisi neraca",
         image: "/images/tahap-3.png",
-        lines: ["Kedua ruas dikurangi 3", "x + 3 − 3 = 9 − 3", "x = 6"],
+        lines: ["Kedua ruas dikurangi 3", "x + 3 *− 3* = 9 *− 3*", "x = 6"],
       },
       {
         caption: "Jadi, berat bola basket tersebut adalah 6 bandul",
