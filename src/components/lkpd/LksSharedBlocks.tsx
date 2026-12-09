@@ -327,6 +327,7 @@ export type HintTier = {
   tag: string;
   title: string;
   body: string;
+  placeholder?: string;
 };
 
 // Petunjuk bertingkat 3 level (pola yang sama dengan bagian Ayo Mengingat Kembali)
@@ -338,6 +339,7 @@ export function HintLadder({
   tiers: readonly HintTier[];
 }) {
   const [level, setLevel] = React.useState(0);
+  const [drafts, setDrafts] = React.useState<Record<number, string>>({});
   const visible = tiers.filter((t) => t.level <= level);
 
   return (
@@ -392,6 +394,19 @@ export function HintLadder({
               <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
                 {tier.body}
               </p>
+              <input
+                type="text"
+                value={drafts[tier.level] ?? ""}
+                onChange={(e) =>
+                  setDrafts((prev) => ({
+                    ...prev,
+                    [tier.level]: e.target.value,
+                  }))
+                }
+                placeholder={tier.placeholder ?? "Tulis jawabanmu di sini..."}
+                aria-label={`Jawaban petunjuk level ${tier.level}`}
+                className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-xs text-[var(--ink)] placeholder:italic placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+              />
             </div>
           ))}
         </div>

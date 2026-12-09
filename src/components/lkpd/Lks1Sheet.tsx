@@ -52,20 +52,23 @@ const TABLE_HINTS = [
   {
     level: 1,
     tag: "Level 1 · Arahan Konseptual",
-    title: "Mengenal kalimat terbuka dan tertutup",
-    body: "Kalimat terbuka masih memuat variabel (seperti x atau y), sehingga nilai kebenarannya belum dapat ditentukan. Kalimat tertutup sudah tidak memuat variabel dan pasti bernilai benar atau salah.",
+    title: "Menemukan variabel",
+    body: "Coba perhatikan pernyataan pada kolom pertama. Huruf apa yang mewakili bilangan yang belum diketahui? Tulis huruf itu, lalu isikan pada kolom Variabel.",
+    placeholder: "Tulis variabelnya di sini...",
   },
   {
     level: 2,
     tag: "Level 2 · Strategi Pengerjaan",
-    title: "Mengubah pernyataan menjadi kalimat matematika",
-    body: "Tulis pernyataan sebagai kalimat matematika, tentukan variabelnya, lalu ganti variabel dengan bilangan untuk membuat dua kalimat tertutup: satu yang bernilai benar dan satu yang bernilai salah.",
+    title: "Menyusun kalimat matematika",
+    body: "Kalimat matematika apa yang menggambarkan pernyataan tersebut? Gunakan variabel yang sudah kamu temukan, lalu isikan pada kolom Kalimat Terbuka.",
+    placeholder: "misal: y + 2 > 15",
   },
   {
     level: 3,
-    tag: "Level 3 · Contoh Langkah Utuh",
-    title: "Contoh satu baris lengkap",
-    body: "“Enam dikurangi suatu bilangan x menghasilkan 2” menjadi kalimat terbuka 6 − x = 2 dengan variabel x. Jika x = 4, kalimat tertutupnya 6 − 4 = 2 bernilai benar; jika x = 5, kalimat 6 − 5 = 2 bernilai salah.",
+    tag: "Level 3 · Mengisi Nilai Kebenaran",
+    title: "Menguji dengan bilangan",
+    body: "Ganti variabel dengan bilangan berbeda. Kalimat tertutup mana yang bernilai benar dan mana yang bernilai salah? Isikan keduanya pada kolom Kalimat Tertutup.",
+    placeholder: "Tulis dua kalimat tertutupmu...",
   },
 ];
 
@@ -74,19 +77,22 @@ const NERACA_HINTS = [
     level: 1,
     tag: "Level 1 · Arahan Konseptual",
     title: "Makna neraca setimbang",
-    body: "Neraca setimbang berarti berat kedua piringannya sama. Kotak mewakili variabel x dan bandul mewakili bilangan 1.",
+    body: "Apa yang diwakili oleh kotak dan bandul pada neraca? Jelaskan dengan kata-katamu sendiri.",
+    placeholder: "Kotak mewakili... bandul mewakili...",
   },
   {
     level: 2,
     tag: "Level 2 · Strategi Pengerjaan",
-    title: "Memisahkan kedua ruas",
-    body: "Pisahkan persamaan menjadi ruas kiri dan ruas kanan. Ruas kiri 2x + 3 berarti 2 kotak dan 3 bandul; ruas kanan 4 + x berarti 4 bandul dan 1 kotak.",
+    title: "Menghitung ruas kiri",
+    body: "Berapa banyak kotak dan bandul yang dibutuhkan untuk menggambarkan ruas kiri 2x + 3? Tulis jawabanmu.",
+    placeholder: "misal: ... kotak dan ... bandul",
   },
   {
     level: 3,
-    tag: "Level 3 · Contoh Langkah Utuh",
-    title: "Contoh susunan yang benar",
-    body: "Letakkan 2 kotak dan 3 bandul di piringan kiri, lalu 1 kotak dan 4 bandul di piringan kanan. Jika timbangan seimbang, susunan itu menggambarkan persamaan 2x + 3 = 4 + x.",
+    tag: "Level 3 · Mengisi Ruas Kanan",
+    title: "Menghitung ruas kanan",
+    body: "Berapa banyak kotak dan bandul yang dibutuhkan untuk menggambarkan ruas kanan 4 + x? Tulis, lalu susun di piringan kanan.",
+    placeholder: "misal: ... kotak dan ... bandul",
   },
 ];
 
@@ -720,6 +726,10 @@ export function Lks1Sheet({
               </tbody>
             </table>
           </div>
+          <HintLadder
+            title="Scaffolding: Melengkapi Tabel Pernyataan"
+            tiers={TABLE_HINTS}
+          />
         </div>
 
         {/* Kotak pernyataan 1 */}
@@ -774,7 +784,6 @@ export function Lks1Sheet({
               </tbody>
             </table>
           </div>
-          <HintLadder title="Scaffolding: Melengkapi Tabel Pernyataan" tiers={TABLE_HINTS} />
         </div>
 
         {/* Kotak pernyataan 2 */}
