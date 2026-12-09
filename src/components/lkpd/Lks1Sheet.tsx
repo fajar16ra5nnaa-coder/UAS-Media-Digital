@@ -55,6 +55,10 @@ const TABLE_HINTS = [
     title: "Menemukan variabel",
     body: "Coba perhatikan pernyataan pada kolom pertama. Huruf apa yang mewakili bilangan yang belum diketahui? Tulis huruf itu, lalu isikan pada kolom Variabel.",
     placeholder: "Tulis variabelnya di sini...",
+    accept: /^[a-z]$/i,
+    kunci:
+      "Benar! Huruf itu adalah variabelnya — inilah yang harus kamu isikan pada kolom Variabel.",
+    retry: "Tulis satu huruf saja, misalnya y atau x.",
   },
   {
     level: 2,
@@ -62,6 +66,9 @@ const TABLE_HINTS = [
     title: "Menyusun kalimat matematika",
     body: "Kalimat matematika apa yang menggambarkan pernyataan tersebut? Gunakan variabel yang sudah kamu temukan, lalu isikan pada kolom Kalimat Terbuka.",
     placeholder: "misal: y + 2 > 15",
+    accept: /^[a-z]\s*\+\s*2\s*[><≥≤]\s*15$/i,
+    kunci: "Benar! Kalimat terbukanya y + 2 > 15.",
+    retry: "Gunakan bentuk variabel + operasi + tanda, misalnya y + 2 > 15.",
   },
   {
     level: 3,
@@ -69,6 +76,11 @@ const TABLE_HINTS = [
     title: "Menguji dengan bilangan",
     body: "Ganti variabel dengan bilangan berbeda. Kalimat tertutup mana yang bernilai benar dan mana yang bernilai salah? Isikan keduanya pada kolom Kalimat Tertutup.",
     placeholder: "Tulis dua kalimat tertutupmu...",
+    accept: /=[\s\S]*=/,
+    kunci:
+      "Benar! Dua kalimat tertutup itu sudah kamu tulis — satu bernilai benar dan satu bernilai salah.",
+    retry:
+      "Tulis dua kalimat tertutup, misalnya 6 − 4 = 2 dan 6 − 5 = 2.",
   },
 ];
 
@@ -79,6 +91,10 @@ const NERACA_HINTS = [
     title: "Makna neraca setimbang",
     body: "Apa yang diwakili oleh kotak dan bandul pada neraca? Jelaskan dengan kata-katamu sendiri.",
     placeholder: "Kotak mewakili... bandul mewakili...",
+    accept: /.{8,}/,
+    kunci:
+      "Benar! Kotak mewakili variabel x dan bandul mewakili bilangan 1.",
+    retry: "Jelaskan singkat: apa arti kotak dan apa arti bandul pada neraca?",
   },
   {
     level: 2,
@@ -86,6 +102,9 @@ const NERACA_HINTS = [
     title: "Menghitung ruas kiri",
     body: "Berapa banyak kotak dan bandul yang dibutuhkan untuk menggambarkan ruas kiri 2x + 3? Tulis jawabanmu.",
     placeholder: "misal: ... kotak dan ... bandul",
+    accept: /2[\s\S]*3|3[\s\S]*2/,
+    kunci: "Benar! Ruas kiri 2x + 3 berarti 2 kotak dan 3 bandul.",
+    retry: "Hitung koefisien x dan konstanta pada ruas kiri 2x + 3.",
   },
   {
     level: 3,
@@ -93,6 +112,9 @@ const NERACA_HINTS = [
     title: "Menghitung ruas kanan",
     body: "Berapa banyak kotak dan bandul yang dibutuhkan untuk menggambarkan ruas kanan 4 + x? Tulis, lalu susun di piringan kanan.",
     placeholder: "misal: ... kotak dan ... bandul",
+    accept: /1[\s\S]*4|4[\s\S]*1/,
+    kunci: "Benar! Ruas kanan 4 + x berarti 1 kotak dan 4 bandul.",
+    retry: "Hitung koefisien x dan konstanta pada ruas kanan 4 + x.",
   },
 ];
 

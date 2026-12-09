@@ -328,6 +328,11 @@ export type HintTier = {
   title: string;
   body: string;
   placeholder?: string;
+  // Jawaban dianggap benar bila cocok dengan pola ini
+  accept: RegExp;
+  // Umpan balik saat benar / saat belum tepat
+  kunci: string;
+  retry: string;
 };
 
 // Petunjuk bertingkat 3 level (pola yang sama dengan bagian Ayo Mengingat Kembali)
@@ -340,7 +345,18 @@ export function HintLadder({
 }) {
   const [level, setLevel] = React.useState(0);
   const [drafts, setDrafts] = React.useState<Record<number, string>>({});
+  const [results, setResults] = React.useState<
+    Record<number, "benar" | "salah">
+  >({});
   const visible = tiers.filter((t) => t.level <= level);
+
+  function checkTier(tier: HintTier) {
+    const value = (drafts[tier.level] ?? "").trim();
+    setResults((prev) => ({
+      ...prev,
+      [tier.level]: tier.accept.test(value) ? "benar" : "salah",
+    }));
+  }
 
   return (
     <div className="mt-4 rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-4">
@@ -394,19 +410,45 @@ export function HintLadder({
               <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
                 {tier.body}
               </p>
-              <input
-                type="text"
-                value={drafts[tier.level] ?? ""}
-                onChange={(e) =>
-                  setDrafts((prev) => ({
-                    ...prev,
-                    [tier.level]: e.target.value,
-                  }))
-                }
-                placeholder={tier.placeholder ?? "Tulis jawabanmu di sini..."}
-                aria-label={`Jawaban petunjuk level ${tier.level}`}
-                className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-xs text-[var(--ink)] placeholder:italic placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
-              />
+              <form
+                className="mt-2 flex gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  checkTier(tier);
+                }}
+              >
+                <input
+                  type="text"
+                  value={drafts[tier.level] ?? ""}
+                  onChange={(e) =>
+                    setDrafts((prev) => ({
+                      ...prev,
+                      [tier.level]: e.target.value,
+                    }))
+                  }
+                  placeholder={tier.placeholder ?? "Tulis jawabanmu di sini..."}
+                  aria-label={`Jawaban petunjuk level ${tier.level}`}
+                  className="w-full rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-xs text-[var(--ink)] placeholder:italic placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="shrink-0 rounded-lg bg-[var(--cobalt)] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
+                >
+                  Periksa
+                </button>
+              </form>
+              {results[tier.level] && (
+                <div
+                  role="status"
+                  className={`mt-2 rounded-md px-2.5 py-2 text-xs leading-relaxed ${
+                    results[tier.level] === "benar"
+                      ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                      : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
+                  }`}
+                >
+                  {results[tier.level] === "benar" ? tier.kunci : tier.retry}
+                </div>
+              )}
             </div>
           ))}
         </div>
