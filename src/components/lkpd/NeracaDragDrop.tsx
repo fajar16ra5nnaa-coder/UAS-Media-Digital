@@ -134,9 +134,7 @@ export function NeracaDragDrop() {
   const angle = diff === 0 ? 0 : Math.max(-8, Math.min(8, -diff * 2.5));
 
   function moveTo(id: string, loc: PieceLoc) {
-    setPieces((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, loc } : p))
-    );
+    setPieces((prev) => prev.map((p) => (p.id === id ? { ...p, loc } : p)));
   }
 
   function handleDown(piece: Piece, e: React.PointerEvent) {
@@ -164,7 +162,7 @@ export function NeracaDragDrop() {
               Math.abs(e.clientX - prev.startX) > 4 ||
               Math.abs(e.clientY - prev.startY) > 4,
           }
-        : prev
+        : prev,
     );
   }
 
@@ -200,9 +198,7 @@ export function NeracaDragDrop() {
       <button
         key={piece.id}
         type="button"
-        aria-label={
-          piece.type === "box" ? "Kotak x" : "Bandul 1"
-        }
+        aria-label={piece.type === "box" ? "Kotak x" : "Bandul 1"}
         onPointerDown={(e) => handleDown(piece, e)}
         onPointerMove={handleMove}
         onPointerUp={handleUp}
@@ -258,7 +254,11 @@ export function NeracaDragDrop() {
               />
               <circle cx="26" cy="42" r="4" />
               <circle cx="161" cy="42" r="4" />
-              <path d="M27 42 L9 104 M27 42 L64 104" fill="none" strokeWidth="2.5" />
+              <path
+                d="M27 42 L9 104 M27 42 L64 104"
+                fill="none"
+                strokeWidth="2.5"
+              />
               <path
                 d="M160 42 L123 104 M160 42 L178 104"
                 fill="none"
@@ -276,9 +276,7 @@ export function NeracaDragDrop() {
           >
             {left.filter((p) => p.type === "box").length > 0 && (
               <div className="flex items-end gap-1">
-                {left
-                  .filter((p) => p.type === "box")
-                  .map(pieceButton)}
+                {left.filter((p) => p.type === "box").map(pieceButton)}
               </div>
             )}
             {left.filter((p) => p.type === "weight").length > 0 && (
@@ -296,9 +294,7 @@ export function NeracaDragDrop() {
           >
             {right.filter((p) => p.type === "box").length > 0 && (
               <div className="flex items-end gap-1">
-                {right
-                  .filter((p) => p.type === "box")
-                  .map(pieceButton)}
+                {right.filter((p) => p.type === "box").map(pieceButton)}
               </div>
             )}
             {right.filter((p) => p.type === "weight").length > 0 && (

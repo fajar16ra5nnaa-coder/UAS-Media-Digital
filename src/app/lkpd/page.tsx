@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Cloud,
   HelpCircle,
-  RotateCcw,
 } from "lucide-react";
 import {
   LKS1_CONTENT,
@@ -62,10 +61,7 @@ const LKS_TABS: readonly {
   },
 ];
 
-function computeLksScore(
-  lks: LksNumber,
-  ans: Record<string, string>
-): number {
+function computeLksScore(lks: LksNumber, ans: Record<string, string>): number {
   let correct = 0;
   let total = 0;
 
@@ -115,7 +111,7 @@ function computeLksScore(
     if (
       isAcceptedMathAnswer(
         ans.lks2_jjg_x ?? "",
-        LKS2_CONTENT.contextualDiskusi.jajargenjang.acceptedX
+        LKS2_CONTENT.contextualDiskusi.jajargenjang.acceptedX,
       )
     ) {
       correct++;
@@ -124,7 +120,7 @@ function computeLksScore(
     if (
       isAcceptedMathAnswer(
         ans.lks2_sampah_k ?? "",
-        LKS2_CONTENT.contextualDiskusi.bankSampah.acceptedKeluarga
+        LKS2_CONTENT.contextualDiskusi.bankSampah.acceptedKeluarga,
       )
     ) {
       correct++;
@@ -138,7 +134,7 @@ function computeLksScore(
     if (
       isAcceptedMathAnswer(
         ans.lks3_limbah_jam ?? "",
-        LKS3_CONTENT.diskusiProblems.limbahPabrik.acceptedMaxHours
+        LKS3_CONTENT.diskusiProblems.limbahPabrik.acceptedMaxHours,
       )
     ) {
       correct++;
@@ -147,7 +143,7 @@ function computeLksScore(
     if (
       isAcceptedMathAnswer(
         ans.lks3_pabrik_luas ?? "",
-        LKS3_CONTENT.diskusiProblems.pabrikBaru.acceptedMaxArea
+        LKS3_CONTENT.diskusiProblems.pabrikBaru.acceptedMaxArea,
       )
     ) {
       correct++;
@@ -172,11 +168,6 @@ export default function LkpdPage() {
   const [answersByLks, setAnswersByLks] = useState<
     Record<LksNumber, Record<string, string>>
   >({ 1: {}, 2: {}, 3: {} });
-  const [checkedByLks, setCheckedByLks] = useState<Record<LksNumber, boolean>>({
-    1: false,
-    2: false,
-    3: false,
-  });
   const [completedLks, setCompletedLks] = useState<Record<LksNumber, boolean>>({
     1: false,
     2: false,
@@ -213,7 +204,11 @@ export default function LkpdPage() {
       .eq("user_id", user.id)
       .then(({ data }) => {
         if (!active || !data) return;
-        const done: Record<LksNumber, boolean> = { 1: false, 2: false, 3: false };
+        const done: Record<LksNumber, boolean> = {
+          1: false,
+          2: false,
+          3: false,
+        };
         const scores: Record<LksNumber, number | null> = {
           1: null,
           2: null,
@@ -240,7 +235,7 @@ export default function LkpdPage() {
             if (row.answers && typeof row.answers === "object") {
               const strMap: Record<string, string> = {};
               for (const [k, v] of Object.entries(
-                row.answers as Record<string, unknown>
+                row.answers as Record<string, unknown>,
               )) {
                 if (typeof v === "string") strMap[k] = v;
               }
@@ -342,58 +337,11 @@ export default function LkpdPage() {
     });
   }
 
-  async function handleCheckAndSave() {
-    const currentAnswers = answersByLks[activeLks];
-    const score = computeLksScore(activeLks, currentAnswers);
-
-    setCheckedByLks((prev) => ({ ...prev, [activeLks]: true }));
-    setCompletedLks((prev) => ({ ...prev, [activeLks]: true }));
-    setScoresByLks((prev) => ({ ...prev, [activeLks]: score }));
-    setSaveMessage(null);
-
-    if (!user) {
-      setSaveMessage(
-        `Feedback LKS ${activeLks} terbuka (capaian cek otomatis: ${score}%). Masuk akun untuk menyimpan lembar kerjamu ke Panel Guru.`
-      );
-      return;
-    }
-
-    setSaving(true);
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.from("lkpd_submissions").upsert(
-        {
-          user_id: user.id,
-          stage_number: activeLks,
-          answers: currentAnswers,
-          scaffolding_used: scaffoldingByLks[activeLks].counts,
-          score,
-          is_completed: true,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "user_id,stage_number" }
-      );
-      if (error) {
-        setSaveMessage(
-          `Feedback terbuka, namun simpan awan gagal: ${error.message}`
-        );
-      } else {
-        setSaveMessage(
-          `LKS ${activeLks} tersimpan ke Supabase (capaian cek otomatis: ${score}%) dan dapat ditinjau Guru pada Panel Guru.`
-        );
-      }
-    } catch {
-      setSaveMessage("Feedback terbuka secara lokal.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
   // Kirim satu grup jawaban (per LKS) tanpa membuka kunci/benar-salah
   async function submitGroup(
     lks: LksNumber,
     groupId: string,
-    keys: string[]
+    keys: string[],
   ): Promise<string> {
     const answers = answersByLks[lks];
     if (!keys.every((k) => (answers[k] ?? "").trim())) {
@@ -412,7 +360,7 @@ export default function LkpdPage() {
           is_completed: completedLks[lks],
           updated_at: new Date().toISOString(),
         },
-        { onConflict: "user_id,stage_number" }
+        { onConflict: "user_id,stage_number" },
       );
       if (error) return `Gagal mengirim: ${error.message}`;
       setSentGroups((prev) => ({
@@ -458,7 +406,7 @@ export default function LkpdPage() {
           is_completed: true,
           updated_at: new Date().toISOString(),
         },
-        { onConflict: "user_id,stage_number" }
+        { onConflict: "user_id,stage_number" },
       );
       if (error) {
         setSaveMessage(`Gagal mengumpulkan: ${error.message}`);
@@ -466,18 +414,13 @@ export default function LkpdPage() {
       }
       setCompletedLks((prev) => ({ ...prev, [activeLks]: true }));
       setSaveMessage(
-        `LKPD LKS ${activeLks} terkumpul. Guru dapat meninjaunya di Panel Guru.`
+        `LKPD LKS ${activeLks} terkumpul. Guru dapat meninjaunya di Panel Guru.`,
       );
     } catch {
       setSaveMessage("LKPD gagal dikumpulkan. Coba lagi.");
     } finally {
       setSaving(false);
     }
-  }
-
-  function handleResetLks() {
-    setCheckedByLks((prev) => ({ ...prev, [activeLks]: false }));
-    setSaveMessage(null);
   }
 
   async function handleGroupSubmit(e: React.FormEvent) {
@@ -489,7 +432,7 @@ export default function LkpdPage() {
     }
     if (!user) {
       setGroupMessage(
-        "Masuk akun untuk mengirim daftar nama anggota kelompok ke Guru."
+        "Masuk akun untuk mengirim daftar nama anggota kelompok ke Guru.",
       );
       return;
     }
@@ -503,7 +446,7 @@ export default function LkpdPage() {
           member_names: names,
           updated_at: new Date().toISOString(),
         },
-        { onConflict: "user_id" }
+        { onConflict: "user_id" },
       );
       if (error) {
         setGroupMessage(`Pengiriman gagal: ${error.message}`);
@@ -512,7 +455,7 @@ export default function LkpdPage() {
         setSubmittedNames(names);
         setGroupRows(["", "", "", ""]);
         setGroupMessage(
-          `Terkirim — ${names.length} nama anggota kelompok tersimpan dan dapat dilihat Guru.`
+          `Terkirim — ${names.length} nama anggota kelompok tersimpan dan dapat dilihat Guru.`,
         );
       }
     } catch {
@@ -524,7 +467,7 @@ export default function LkpdPage() {
 
   function handleEditName(index: number, value: string) {
     setSubmittedNames((prev) =>
-      prev ? prev.map((n, i) => (i === index ? value : n)) : prev
+      prev ? prev.map((n, i) => (i === index ? value : n)) : prev,
     );
   }
 
@@ -552,7 +495,7 @@ export default function LkpdPage() {
           member_names: names,
           updated_at: new Date().toISOString(),
         },
-        { onConflict: "user_id" }
+        { onConflict: "user_id" },
       );
       if (error) {
         setGroupMessage(`Gagal menyimpan perubahan: ${error.message}`);
@@ -594,8 +537,8 @@ export default function LkpdPage() {
                       onChange={(e) =>
                         setGroupRows((prev) =>
                           prev.map((r, idx) =>
-                            idx === i ? e.target.value : r
-                          )
+                            idx === i ? e.target.value : r,
+                          ),
                         )
                       }
                       placeholder={i === 0 ? "Nama anggota" : ""}
@@ -765,7 +708,6 @@ export default function LkpdPage() {
             <Lks1Sheet
               answers={answersByLks[1]}
               setAnswer={setAnswer}
-              checked={checkedByLks[1]}
               onSubmitIntro={() => handleSubmitGroup("intro", ["lks1_intro"])}
               onSubmitGroup={handleSubmitGroup}
               sentGroups={sentGroups[1]}
@@ -777,7 +719,6 @@ export default function LkpdPage() {
             <Lks2Sheet
               answers={answersByLks[2]}
               setAnswer={setAnswer}
-              checked={checkedByLks[2]}
               onSubmitGroup={handleSubmitGroup}
               sentGroups={sentGroups[2]}
             />
@@ -786,13 +727,12 @@ export default function LkpdPage() {
             <Lks3Sheet
               answers={answersByLks[3]}
               setAnswer={setAnswer}
-              checked={checkedByLks[3]}
               onSubmitGroup={handleSubmitGroup}
               sentGroups={sentGroups[3]}
             />
           )}
 
-          {/* Action Bar */}
+          {/* Kumpulkan LKPD — pengganti "Periksa Pembahasan": tanpa umpan balik benar/salah */}
           <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
             {saveMessage && (
               <div className="flex items-start gap-2 rounded-lg border border-[var(--emerald)]/30 bg-[var(--emerald-soft)] px-3.5 py-2.5 text-xs font-medium text-[var(--emerald)]">
@@ -801,58 +741,6 @@ export default function LkpdPage() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={handleCheckAndSave}
-                  disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[var(--cobalt)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
-                >
-                  <CheckCircle2 className="h-4 w-4" />
-                  {saving
-                    ? "Menyimpan..."
-                    : `Periksa Pembahasan & Simpan LKS ${activeLks}`}
-                </button>
-                {checkedByLks[activeLks] && (
-                  <button
-                    type="button"
-                    onClick={handleResetLks}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)]"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    Sembunyikan Pembahasan
-                  </button>
-                )}
-              </div>
-
-              {activeLks < 3 ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveLks((activeLks + 1) as LksNumber);
-                    setSaveMessage(null);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--cobalt)]/30 bg-[var(--cobalt-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]/80"
-                >
-                  Lanjut ke LKS {activeLks + 1}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              ) : (
-                <Link
-                  href="/evaluasi"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--emerald)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
-                >
-                  Lanjut ke Evaluasi (4 Soal)
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              )}
-            </div>
-          </div>
-
-          {/* Kumpulkan LKPD — hanya aktif setelah semua bagian terisi & terkirim */}
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="font-display text-sm font-bold text-[var(--ink)]">
@@ -863,30 +751,55 @@ export default function LkpdPage() {
                   dari {lksGroups.length} bagian terkirim. Tombol aktif setelah
                   seluruh bagian terisi dan dikirim.
                 </p>
+                {completedLks[activeLks] && (
+                  <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--emerald)]">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    LKPD LKS {activeLks} sudah dikumpulkan.
+                  </p>
+                )}
               </div>
-              <button
-                type="button"
-                onClick={handleKumpulkan}
-                disabled={!lksComplete || saving}
-                className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                  lksComplete
-                    ? "bg-[var(--emerald)] hover:opacity-90"
-                    : "bg-[var(--ink-subtle)]"
-                }`}
-              >
-                <CheckCircle2 className="h-4 w-4" />
-                {saving ? "Mengumpulkan..." : "Kumpulkan"}
-              </button>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleKumpulkan}
+                  disabled={!lksComplete || saving}
+                  className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                    lksComplete
+                      ? "bg-[var(--emerald)] hover:opacity-90"
+                      : "bg-[var(--ink-subtle)]"
+                  }`}
+                >
+                  <CheckCircle2 className="h-4 w-4" />
+                  {saving ? "Mengumpulkan..." : "Kumpulkan"}
+                </button>
+
+                {activeLks < 3 ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveLks((activeLks + 1) as LksNumber);
+                      setSaveMessage(null);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--cobalt)]/30 bg-[var(--cobalt-soft)] px-3.5 py-2.5 text-xs font-semibold text-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]/80"
+                  >
+                    Lanjut ke LKS {activeLks + 1}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                ) : (
+                  <Link
+                    href="/evaluasi"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--emerald)]/30 bg-[var(--emerald-soft)] px-3.5 py-2.5 text-xs font-semibold text-[var(--emerald)] hover:bg-[var(--emerald-soft)]/80"
+                  >
+                    Lanjut ke Evaluasi (4 Soal)
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+              </div>
             </div>
-            {completedLks[activeLks] && (
-              <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[var(--emerald-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--emerald)]">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                LKPD LKS {activeLks} sudah dikumpulkan.
-              </p>
-            )}
           </div>
         </div>
-
       </div>
     </div>
   );

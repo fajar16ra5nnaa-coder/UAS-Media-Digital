@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
+import { LKPD_GROUPS, keyLabel } from "@/lib/content/lkpd-groups";
 import type {
   DiagnosticAttemptRow,
   LkpdSubmissionRow,
@@ -33,6 +34,21 @@ interface StudentSummary {
   latestCreativeAttempt: DiagnosticAttemptRow | null;
 }
 
+function formatLkpdAnswer(val: unknown): string {
+  if (typeof val !== "string") return "(kosong)";
+  const v = val.trim();
+  if (!v) return "(kosong)";
+  const map: Record<string, string> = {
+    ya: "Ya",
+    tidak: "Tidak",
+    plsv: "PLSV",
+    bukan: "Bukan PLSV",
+    benar: "Benar",
+    salah: "Salah",
+  };
+  return map[v.toLowerCase()] ?? v;
+}
+
 function isCreativePosttest(row: DiagnosticAttemptRow): boolean {
   return (
     row.misconception_summary?.mode === "creative_posttest" ||
@@ -47,7 +63,7 @@ export default function GuruPanelPage() {
   const [fetching, setFetching] = useState(false);
   const [students, setStudents] = useState<StudentSummary[]>([]);
   const [expandedStudentId, setExpandedStudentId] = useState<string | null>(
-    null
+    null,
   );
   const [chatCount, setChatCount] = useState(0);
   const [misconceptionTotals, setMisconceptionTotals] = useState({
@@ -87,14 +103,17 @@ export default function GuruPanelPage() {
 
       const summaries: StudentSummary[] = siswaList.map((s) => {
         const myLkpd = lkpdRows
-          .filter((r) => r.user_id === s.id && r.stage_number >= 1 && r.stage_number <= 3)
+          .filter(
+            (r) =>
+              r.user_id === s.id && r.stage_number >= 1 && r.stage_number <= 3,
+          )
           .sort((a, b) => a.stage_number - b.stage_number);
         const completed = myLkpd.filter((r) => r.is_completed);
         const avgLkpd =
           completed.length > 0
             ? Math.round(
                 completed.reduce((acc, r) => acc + r.score, 0) /
-                  completed.length
+                  completed.length,
               )
             : 0;
 
@@ -104,7 +123,7 @@ export default function GuruPanelPage() {
             l2: acc.l2 + (r.scaffolding_used?.level2 ?? 0),
             l3: acc.l3 + (r.scaffolding_used?.level3 ?? 0),
           }),
-          { l1: 0, l2: 0, l3: 0 }
+          { l1: 0, l2: 0, l3: 0 },
         );
 
         const myAttempts = diagRows.filter((d) => d.user_id === s.id);
@@ -206,7 +225,7 @@ export default function GuruPanelPage() {
     1,
     misconceptionTotals.klasifikasional +
       misconceptionTotals.korelasional +
-      misconceptionTotals.teoritikal
+      misconceptionTotals.teoritikal,
   );
 
   const dominantClassMisc = (
@@ -243,7 +262,8 @@ export default function GuruPanelPage() {
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 md:flex-row md:items-end">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--emerald)]">
-            Modul 06 · Panel Analitik Guru · PLSV &amp; PtLSV · {profile.full_name}
+            Modul 06 · Panel Analitik Guru · PLSV &amp; PtLSV ·{" "}
+            {profile.full_name}
           </p>
           <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
             Dashboard Intervensi, LKPD 3 LKS &amp; Evaluasi Siswa
@@ -484,7 +504,9 @@ export default function GuruPanelPage() {
                         <button
                           type="button"
                           onClick={() =>
-                            setExpandedStudentId(expanded ? null : st.profile.id)
+                            setExpandedStudentId(
+                              expanded ? null : st.profile.id,
+                            )
                           }
                           className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)]"
                         >
@@ -504,86 +526,151 @@ export default function GuruPanelPage() {
                     {expanded && (
                       <tr className="bg-[var(--surface-muted)]/40">
                         <td colSpan={7} className="px-5 py-4">
-                          <div className="grid gap-4 md:grid-cols-2">
-                            {/* Creative Evaluation Responses */}
-                            <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
-                              <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
-                                Jawaban Evaluasi Uraian (4 Soal PLSV &amp; PtLSV)
-                              </div>
-                              {creativeAns?.responses &&
-                              Object.keys(creativeAns.responses).length > 0 ? (
-                                <div className="mt-2 space-y-2 text-xs">
-                                  {Object.entries(creativeAns.responses).map(
-                                    ([k, v]) => (
-                                      <div
-                                        key={k}
-                                        className="rounded bg-[var(--surface-muted)] p-2"
-                                      >
-                                        <span className="font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
-                                          {k}:
-                                        </span>
-                                        <p className="mt-0.5 whitespace-pre-wrap text-[var(--ink)]">
-                                          {v || "(kosong)"}
-                                        </p>
-                                      </div>
-                                    )
-                                  )}
+                          <div className="space-y-4">
+                            <div className="grid gap-4 md:grid-cols-2">
+                              {/* Creative Evaluation Responses */}
+                              <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
+                                <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
+                                  Jawaban Evaluasi Uraian (4 Soal PLSV &amp;
+                                  PtLSV)
                                 </div>
-                              ) : (
-                                <p className="mt-2 text-xs text-[var(--ink-muted)]">
-                                  Siswa belum mengumpulkan Evaluasi Uraian 4
-                                  Soal.
-                                </p>
-                              )}
-                            </div>
-
-                            {/* LKS Reflections & Notes */}
-                            <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
-                              <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--emerald)]">
-                                Ringkasan &amp; Refleksi LKPD (LKS 1–3)
+                                {creativeAns?.responses &&
+                                Object.keys(creativeAns.responses).length >
+                                  0 ? (
+                                  <div className="mt-2 space-y-2 text-xs">
+                                    {Object.entries(creativeAns.responses).map(
+                                      ([k, v]) => (
+                                        <div
+                                          key={k}
+                                          className="rounded bg-[var(--surface-muted)] p-2"
+                                        >
+                                          <span className="font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
+                                            {k}:
+                                          </span>
+                                          <p className="mt-0.5 whitespace-pre-wrap text-[var(--ink)]">
+                                            {v || "(kosong)"}
+                                          </p>
+                                        </div>
+                                      ),
+                                    )}
+                                  </div>
+                                ) : (
+                                  <p className="mt-2 text-xs text-[var(--ink-muted)]">
+                                    Siswa belum mengumpulkan Evaluasi Uraian 4
+                                    Soal.
+                                  </p>
+                                )}
                               </div>
-                              {st.lkpdRows.length > 0 ? (
-                                <div className="mt-2 space-y-2 text-xs">
-                                  {st.lkpdRows.map((row) => {
-                                    const ansObj = (row.answers ?? {}) as Record<
-                                      string,
-                                      unknown
-                                    >;
-                                    const kesimpulan =
-                                      ansObj[`lks${row.stage_number}_kesimpulan`];
-                                    const pertanyaan =
-                                      ansObj[`lks${row.stage_number}_pertanyaan`];
-                                    return (
+
+                              {/* Ringkasan LKPD */}
+                              <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
+                                <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--emerald)]">
+                                  Ringkasan LKPD (LKS 1–3)
+                                </div>
+                                {st.lkpdRows.length > 0 ? (
+                                  <div className="mt-2 space-y-2 text-xs">
+                                    {st.lkpdRows.map((row) => (
                                       <div
                                         key={row.id}
                                         className="rounded bg-[var(--surface-muted)] p-2"
                                       >
                                         <div className="font-mono text-[11px] font-bold text-[var(--ink)]">
                                           LKS {row.stage_number} — Capaian{" "}
-                                          {row.score}%
+                                          {row.score ?? 0}%
+                                          {row.is_completed
+                                            ? " · dikumpulkan"
+                                            : ""}
                                         </div>
-                                        {typeof kesimpulan === "string" &&
-                                          kesimpulan.trim() && (
-                                            <p className="mt-1 text-[var(--ink)]">
-                                              <strong>Kesimpulan:</strong>{" "}
-                                              {kesimpulan}
-                                            </p>
-                                          )}
-                                        {typeof pertanyaan === "string" &&
-                                          pertanyaan.trim() && (
-                                            <p className="mt-1 text-[var(--cobalt)]">
-                                              <strong>Pertanyaan siswa:</strong>{" "}
-                                              {pertanyaan}
-                                            </p>
-                                          )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <p className="mt-2 text-xs text-[var(--ink-muted)]">
+                                    Belum ada pengumpulan LKS 1–3.
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Seluruh jawaban & pilihan siswa per LKS */}
+                            <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
+                              <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
+                                Seluruh Jawaban &amp; Pilihan Siswa pada LKPD
+                              </div>
+                              {st.lkpdRows.length === 0 ? (
+                                <p className="mt-2 text-xs text-[var(--ink-muted)]">
+                                  Siswa belum mengirim LKPD.
+                                </p>
+                              ) : (
+                                <div className="mt-3 max-h-[26rem] space-y-4 overflow-y-auto pr-1 text-xs">
+                                  {[1, 2, 3].map((lksNum) => {
+                                    const row = st.lkpdRows.find(
+                                      (r) => Number(r.stage_number) === lksNum,
+                                    );
+                                    if (!row) return null;
+                                    const ansObj = (row.answers ??
+                                      {}) as Record<string, unknown>;
+                                    const groups =
+                                      LKPD_GROUPS[lksNum as 1 | 2 | 3] ?? [];
+                                    return (
+                                      <div
+                                        key={lksNum}
+                                        className="overflow-hidden rounded-lg border border-[var(--border)]"
+                                      >
+                                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2">
+                                          <span className="font-display text-xs font-bold text-[var(--ink)]">
+                                            LKS {lksNum}
+                                          </span>
+                                          <span className="font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
+                                            {
+                                              groups.filter((g) =>
+                                                g.keys.every(
+                                                  (k) =>
+                                                    String(
+                                                      ansObj[k] ?? "",
+                                                    ).trim().length > 0,
+                                                ),
+                                              ).length
+                                            }{" "}
+                                            / {groups.length} bagian terisi
+                                          </span>
+                                        </div>
+                                        <div className="divide-y divide-[var(--border-subtle)]">
+                                          {groups.map((g) => (
+                                            <div
+                                              key={g.id}
+                                              className="px-3 py-2"
+                                            >
+                                              <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--cobalt)]">
+                                                {g.label}
+                                              </div>
+                                              <dl className="mt-1 space-y-1.5">
+                                                {g.keys.map((k) => (
+                                                  <div
+                                                    key={k}
+                                                    className="grid gap-0.5 sm:grid-cols-12"
+                                                  >
+                                                    <dt className="sm:col-span-7 text-[var(--ink-muted)]">
+                                                      {keyLabel(
+                                                        lksNum as 1 | 2 | 3,
+                                                        k,
+                                                      )}
+                                                    </dt>
+                                                    <dd className="whitespace-pre-wrap font-medium text-[var(--ink)] sm:col-span-5">
+                                                      {formatLkpdAnswer(
+                                                        ansObj[k],
+                                                      )}
+                                                    </dd>
+                                                  </div>
+                                                ))}
+                                              </dl>
+                                            </div>
+                                          ))}
+                                        </div>
                                       </div>
                                     );
                                   })}
                                 </div>
-                              ) : (
-                                <p className="mt-2 text-xs text-[var(--ink-muted)]">
-                                  Belum ada pengumpulan LKS 1–3.
-                                </p>
                               )}
                             </div>
                           </div>

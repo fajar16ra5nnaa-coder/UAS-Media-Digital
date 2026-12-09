@@ -1,13 +1,7 @@
 "use client";
 
 import React from "react";
-import {
-  CheckCircle2,
-  HelpCircle,
-  Lightbulb,
-  Sparkles,
-  XCircle,
-} from "lucide-react";
+import { CheckCircle2, HelpCircle, Lightbulb, Sparkles } from "lucide-react";
 import type {
   LksClassifyItem,
   StepReviewCase,
@@ -37,7 +31,6 @@ export function YesNoChecklist({
   items,
   values,
   onChange,
-  checked,
   title,
   optionLabels = ["ya", "tidak"],
   columnLabel = "Pilihan (Ya / Tidak)",
@@ -45,7 +38,6 @@ export function YesNoChecklist({
   items: readonly YesNoStatement[];
   values: Record<string, string>;
   onChange: (id: string, val: "ya" | "tidak") => void;
-  checked: boolean;
   title?: string;
   optionLabels?: readonly [string, string];
   columnLabel?: string;
@@ -59,14 +51,13 @@ export function YesNoChecklist({
       )}
       <div className="grid grid-cols-12 border-b border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 font-mono text-[11px] font-bold uppercase text-[var(--ink-subtle)]">
         <div className="col-span-8 sm:col-span-9">Pernyataan</div>
-        <div className="col-span-4 text-center sm:col-span-3">{columnLabel}</div>
+        <div className="col-span-4 text-center sm:col-span-3">
+          {columnLabel}
+        </div>
       </div>
       <div className="divide-y divide-[var(--border-subtle)]">
         {items.map((item) => {
           const val = values[item.id];
-          const isCorrect = val === item.expected;
-          const expectedLabel =
-            item.expected === "ya" ? optionLabels[0] : optionLabels[1];
           return (
             <div key={item.id} className="p-3">
               <div className="grid items-center gap-2 grid-cols-12">
@@ -90,25 +81,6 @@ export function YesNoChecklist({
                   ))}
                 </div>
               </div>
-              {checked && (
-                <div
-                  className={`mt-2 flex items-start gap-1.5 rounded-md px-2.5 py-1.5 text-xs ${
-                    isCorrect
-                      ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                      : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                  }`}
-                >
-                  {isCorrect ? (
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  ) : (
-                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  )}
-                  <span>
-                    <strong>Kunci: {expectedLabel.toUpperCase()}.</strong>{" "}
-                    {item.explanation}
-                  </span>
-                </div>
-              )}
             </div>
           );
         })}
@@ -121,19 +93,15 @@ export function PlsvClassifyBlock({
   items,
   values,
   onChange,
-  checked,
 }: {
   items: readonly LksClassifyItem[];
   values: Record<string, string>;
   onChange: (id: string, val: "plsv" | "bukan") => void;
-  checked: boolean;
 }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {items.map((item) => {
         const val = values[item.id];
-        const expected = item.isPlsv ? "plsv" : "bukan";
-        const isCorrect = val === expected;
         return (
           <div
             key={item.id}
@@ -166,17 +134,6 @@ export function PlsvClassifyBlock({
                 Bukan PLSV
               </button>
             </div>
-            {checked && (
-              <p
-                className={`mt-2 rounded-md p-2 text-xs ${
-                  isCorrect
-                    ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                    : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                }`}
-              >
-                {item.explanation}
-              </p>
-            )}
           </div>
         );
       })}
@@ -190,18 +147,13 @@ export function StepAuditCard({
   reason,
   onVerdictChange,
   onReasonChange,
-  checked,
 }: {
   item: StepReviewCase;
   verdict: string;
   reason: string;
   onVerdictChange: (val: "benar" | "salah") => void;
   onReasonChange: (val: string) => void;
-  checked: boolean;
 }) {
-  const expected = item.isAllCorrect ? "benar" : "salah";
-  const isCorrect = verdict === expected;
-
   return (
     <div className="rounded-xl border border-[var(--border)] bg-white p-4">
       <div className="font-display text-sm font-bold text-[var(--ink)]">
@@ -249,18 +201,6 @@ export function StepAuditCard({
         placeholder="Tuliskan penjelasanmu / langkah perbaikan jika ada kesalahan..."
         className="mt-2.5 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--cobalt)] focus:outline-none"
       />
-
-      {checked && (
-        <div
-          className={`mt-2.5 rounded-lg p-2.5 text-xs ${
-            isCorrect
-              ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-              : "bg-[var(--ochre-bg)] text-[var(--ochre-ink)]"
-          }`}
-        >
-          <strong>Pembahasan:</strong> {item.expectedAnswerText}
-        </div>
-      )}
     </div>
   );
 }

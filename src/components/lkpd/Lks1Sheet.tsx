@@ -5,12 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  CheckCircle2,
   HelpCircle,
   Lightbulb,
   Scale,
   Sparkles,
-  XCircle,
 } from "lucide-react";
 import type { ScaffoldingLevel } from "@/lib/pedagogy/scaffolding";
 import {
@@ -165,7 +163,7 @@ function renderItalicSegments(text: string) {
       </em>
     ) : (
       <React.Fragment key={i}>{seg}</React.Fragment>
-    )
+    ),
   );
 }
 
@@ -178,14 +176,13 @@ function renderHighlightSegments(text: string) {
       </span>
     ) : (
       <React.Fragment key={i}>{seg}</React.Fragment>
-    )
+    ),
   );
 }
 
 export function Lks1Sheet({
   answers,
   setAnswer,
-  checked,
   onSubmitIntro,
   onSubmitGroup,
   sentGroups,
@@ -194,7 +191,6 @@ export function Lks1Sheet({
 }: {
   answers: Record<string, string>;
   setAnswer: (key: string, val: string) => void;
-  checked: boolean;
   onSubmitIntro: () => Promise<string>;
   onSubmitGroup: (groupId: string, keys: string[]) => Promise<string>;
   sentGroups: Record<string, boolean>;
@@ -202,7 +198,7 @@ export function Lks1Sheet({
   onUnlockScaff: () => void;
 }) {
   const visibleHintTiers = RECALL_HINT_TIERS.filter(
-    (t) => t.level <= scaffLevel
+    (t) => t.level <= scaffLevel,
   );
   return (
     <div className="space-y-7">
@@ -231,7 +227,6 @@ export function Lks1Sheet({
         value={answers.lks1_intro ?? ""}
         onChange={(val) => setAnswer("lks1_intro", val)}
         onSubmit={onSubmitIntro}
-        checked={checked}
         sent={Boolean(sentGroups.intro)}
       />
 
@@ -266,7 +261,7 @@ export function Lks1Sheet({
               <div className="mt-3 space-y-2.5">
                 {grp.itemIds.map((id, idx) => {
                   const item = LKS1_CONTENT.recallItems.find(
-                    (r) => r.id === id
+                    (r) => r.id === id,
                   );
                   if (!item) return null;
                   const val = answers[item.id] ?? "";
@@ -295,25 +290,6 @@ export function Lks1Sheet({
                           aria-label={`Jawaban ${item.label}`}
                           className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 font-mono text-sm focus:border-[var(--cobalt)] focus:outline-none"
                         />
-                        {checked && (
-                          <div
-                            className={`mt-1.5 flex items-start gap-1.5 rounded-md p-2 text-xs ${
-                              ok
-                                ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                                : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                            }`}
-                          >
-                            {ok ? (
-                              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                            ) : (
-                              <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                            )}
-                            <span>
-                              <strong>Kunci: {item.canonicalAnswer}.</strong>{" "}
-                              {item.explanation}
-                            </span>
-                          </div>
-                        )}
                       </div>
                     </div>
                   );
@@ -399,8 +375,8 @@ export function Lks1Sheet({
           title={LKS1_CONTENT.quizDialogueSummary.title}
         />
         <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-          Cermatilah percakapan moderator, tim A, dan tim B yang sedang melakukan
-          quiz berikut!
+          Cermatilah percakapan moderator, tim A, dan tim B yang sedang
+          melakukan quiz berikut!
         </p>
 
         {/* Transkrip kuis Jelajah Tata Surya (verbatim dokumen) */}
@@ -462,7 +438,6 @@ export function Lks1Sheet({
               onChange={(id, val) => {
                 setAnswer(id, val);
               }}
-              checked={checked}
             />
           </div>
           {/* Tombol kirim jawaban pernyataan */}
@@ -576,7 +551,7 @@ export function Lks1Sheet({
                   const falseVal = answers[`${row.id}_fc`] ?? "";
                   const formulaOk = isAcceptedMathAnswer(
                     formulaVal,
-                    row.acceptedFormulas
+                    row.acceptedFormulas,
                   );
                   const varOk =
                     varVal.trim().toLowerCase() ===
@@ -597,17 +572,6 @@ export function Lks1Sheet({
                           placeholder="misal: y + 2 > 15"
                           className="w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
                         />
-                        {checked && (
-                          <div
-                            className={`mt-1 text-[11px] font-semibold ${
-                              formulaOk
-                                ? "text-[var(--emerald)]"
-                                : "text-[var(--vermilion)]"
-                            }`}
-                          >
-                            Kunci: {row.expectedFormula}
-                          </div>
-                        )}
                       </td>
                       <td className="p-2.5">
                         <input
@@ -619,17 +583,6 @@ export function Lks1Sheet({
                           placeholder="huruf"
                           className="w-16 rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
                         />
-                        {checked && (
-                          <div
-                            className={`mt-1 text-[11px] font-semibold ${
-                              varOk
-                                ? "text-[var(--emerald)]"
-                                : "text-[var(--vermilion)]"
-                            }`}
-                          >
-                            {row.expectedVar}
-                          </div>
-                        )}
                       </td>
                       <td className="p-2.5">
                         <input
@@ -650,11 +603,6 @@ export function Lks1Sheet({
                           placeholder="contoh bernilai salah"
                           className="mt-1.5 w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
                         />
-                        {checked && (
-                          <div className="mt-1 text-[11px] text-[var(--ink-muted)]">
-                            Contoh: {row.sampleTrue} · {row.sampleFalse}
-                          </div>
-                        )}
                       </td>
                       <td className="p-2.5 text-[var(--ink)]">
                         <div>Benar</div>
@@ -685,7 +633,6 @@ export function Lks1Sheet({
           items={LKS1_CONTENT.agreementGroup2}
           values={answers}
           onChange={setAnswer}
-          checked={checked}
         />
         <SendGroupButton
           groupId="agreement2"
@@ -746,7 +693,6 @@ export function Lks1Sheet({
           items={LKS1_CONTENT.solutionStatements}
           values={answers}
           onChange={setAnswer}
-          checked={checked}
         />
         <SendGroupButton
           groupId="statements2"
@@ -790,8 +736,8 @@ export function Lks1Sheet({
         </div>
 
         <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
-          Berdasarkan pengamatanmu pada tabel di atas. Tentukanlah apakah kalimat
-          matematika ini termasuk persamaan linear satu variabel!
+          Berdasarkan pengamatanmu pada tabel di atas. Tentukanlah apakah
+          kalimat matematika ini termasuk persamaan linear satu variabel!
         </p>
 
         {/* Identifikasi Ya / Bukan (tabel sesuai dokumen) */}
@@ -807,7 +753,6 @@ export function Lks1Sheet({
             {LKS1_CONTENT.plsvClassifyItems.map((item) => {
               const val = answers[item.id];
               const answered = val === "plsv" || val === "bukan";
-              const isCorrect = answered && (val === "plsv") === item.isPlsv;
               return (
                 <div key={item.id} className="p-3">
                   <div className="grid items-center gap-2 grid-cols-12">
@@ -841,18 +786,6 @@ export function Lks1Sheet({
                       </button>
                     </div>
                   </div>
-                  {checked && (
-                    <p
-                      className={`mt-2 rounded-md p-2 text-xs ${
-                        isCorrect
-                          ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                          : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                      }`}
-                    >
-                      <strong>Kunci: {item.isPlsv ? "Ya" : "Bukan"}.</strong>{" "}
-                      {item.explanation}
-                    </p>
-                  )}
                 </div>
               );
             })}
@@ -872,7 +805,6 @@ export function Lks1Sheet({
           items={LKS1_CONTENT.definitionStatements}
           values={answers}
           onChange={setAnswer}
-          checked={checked}
           optionLabels={["benar", "salah"]}
           columnLabel="Pilihan (Benar / Salah)"
         />
@@ -987,8 +919,7 @@ export function Lks1Sheet({
             />
           </div>
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
-            Persamaan apakah yang diilustrasikan oleh neraca setimbang
-            berikut?
+            Persamaan apakah yang diilustrasikan oleh neraca setimbang berikut?
           </p>
           <div className="flex justify-center">
             <Image
@@ -1013,7 +944,10 @@ export function Lks1Sheet({
             setimbang!
           </p>
           <NeracaDragDrop />
-          <HintLadder title="Scaffolding: Mengilustrasikan Neraca Setimbang" tiers={NERACA_HINTS} />
+          <HintLadder
+            title="Scaffolding: Mengilustrasikan Neraca Setimbang"
+            tiers={NERACA_HINTS}
+          />
         </div>
 
         {/* Menuju contoh bola basket (dokumen hal. 166) */}
@@ -1040,12 +974,12 @@ export function Lks1Sheet({
             onChange={setAnswer}
           />
           <SendGroupButton
-          groupId="opinions"
-          keys={OPINION_KEYS}
-          answers={answers}
-          onSubmit={onSubmitGroup}
-          sent={Boolean(sentGroups.opinions)}
-        />
+            groupId="opinions"
+            keys={OPINION_KEYS}
+            answers={answers}
+            onSubmit={onSubmitGroup}
+            sent={Boolean(sentGroups.opinions)}
+          />
           <div className="border-t border-dashed border-[var(--border)]" />
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
             Menyelesaikan persamaan linear satu variabel dapat diilustrasikan
@@ -1106,7 +1040,7 @@ export function Lks1Sheet({
                   {st.lines[0]}
                 </p>
               </div>
-            )
+            ),
           )}
         </div>
 
@@ -1197,18 +1131,6 @@ export function Lks1Sheet({
                                 placeholder="Tuliskan pendapatmu tentang langkah-langkah di atas..."
                                 className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)] placeholder:italic placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
                               />
-                              {checked && (
-                                <div
-                                  className={`mt-2 rounded-md p-2 text-xs ${
-                                    verdictOk
-                                      ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                                      : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                                  }`}
-                                >
-                                  <strong>Pembahasan:</strong>{" "}
-                                  {c.expectedAnswerText}
-                                </div>
-                              )}
                             </td>
                           )}
                         </tr>
@@ -1235,7 +1157,6 @@ export function Lks1Sheet({
           items={LKS1_CONTENT.equivalenceProperties}
           values={answers}
           onChange={setAnswer}
-          checked={checked}
         />
         <SendGroupButton
           groupId="equivalence"
@@ -1246,18 +1167,14 @@ export function Lks1Sheet({
         />
       </section>
 
-      <ReflectionBlock
-        prefix="lks1"
-        values={answers}
-        onChange={setAnswer}
-      />
+      <ReflectionBlock prefix="lks1" values={answers} onChange={setAnswer} />
       <SendGroupButton
-          groupId="reflection"
-          keys={REFLECTION_KEYS}
-          answers={answers}
-          onSubmit={onSubmitGroup}
-          sent={Boolean(sentGroups.reflection)}
-        />
+        groupId="reflection"
+        keys={REFLECTION_KEYS}
+        answers={answers}
+        onSubmit={onSubmitGroup}
+        sent={Boolean(sentGroups.reflection)}
+      />
     </div>
   );
 }

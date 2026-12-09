@@ -16,16 +16,13 @@ export function LkpdPengantar({
   value,
   onChange,
   onSubmit,
-  checked,
   sent,
 }: {
   value: string;
   onChange: (val: string) => void;
   onSubmit: () => Promise<string>;
-  checked: boolean;
   sent: boolean;
 }) {
-
   return (
     <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
       {/* Kicker — pola yang sama dengan section lain di situs */}
@@ -50,9 +47,8 @@ export function LkpdPengantar({
             Raya sangat mengidolakan Rosé BLACKPINK. Ia sudah menabung sejak
             lama untuk membeli album solo Rosé yang berjudul{" "}
             <em className="font-semibold text-[var(--ink)]">“rosie”</em>. Harga
-            album{" "}
-            <em className="font-semibold text-[var(--ink)]">“rosie”</em> yang
-            diinginkan Raya adalah{" "}
+            album <em className="font-semibold text-[var(--ink)]">“rosie”</em>{" "}
+            yang diinginkan Raya adalah{" "}
             <strong className="text-[var(--ink)]">35.000 Won</strong> atau
             setara dengan{" "}
             <strong className="text-[var(--ink)]">Rp4.000.000</strong>. Raya
@@ -84,12 +80,6 @@ export function LkpdPengantar({
           sent={sent}
           hint="Tuliskan pendapatmu terlebih dahulu untuk mengirim."
         />
-        {checked && (
-          <div className="mt-2 rounded-lg bg-[var(--cobalt-soft)]/70 p-3 text-xs text-[var(--ink)]">
-            <strong>Koneksi PLSV:</strong>{" "}
-            {LKS1_CONTENT.introContext.modelHint}
-          </div>
-        )}
       </div>
 
       {/* Dialog komik (kiri) + kotak tujuan belajar (kanan) */}
