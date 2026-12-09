@@ -399,3 +399,69 @@ export function HintLadder({
     </div>
   );
 }
+
+// Tombol Kirim per bagian: aktif hanya jika semua isian bagian itu sudah diisi
+export function SendGroupButton({
+  groupId,
+  keys,
+  answers,
+  onSubmit,
+  sent,
+  hint,
+}: {
+  groupId: string;
+  keys: readonly string[];
+  answers: Record<string, string>;
+  onSubmit: (groupId: string, keys: string[]) => Promise<string>;
+  sent: boolean;
+  hint?: string;
+}) {
+  const filled = keys.every((k) => (answers[k] ?? "").trim().length > 0);
+  const [busy, setBusy] = React.useState(false);
+  const [message, setMessage] = React.useState<string | null>(null);
+
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        disabled={busy || !filled || sent}
+        onClick={async () => {
+          setBusy(true);
+          try {
+            setMessage(await onSubmit(groupId, [...keys]));
+          } catch {
+            setMessage("Jawaban gagal dikirim. Coba kirim lagi.");
+          } finally {
+            setBusy(false);
+          }
+        }}
+        className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white transition disabled:opacity-60 ${
+          sent
+            ? "bg-[var(--emerald)]"
+            : "bg-[var(--cobalt)] hover:bg-[var(--cobalt-hover)]"
+        }`}
+      >
+        {sent ? (
+          <>
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            Terkirim
+          </>
+        ) : busy ? (
+          "Mengirim..."
+        ) : (
+          "Kirim"
+        )}
+      </button>
+      {!filled && !sent && (
+        <p className="text-xs text-[var(--ink-muted)]">
+          {hint ?? "Lengkapi semua isian pada bagian ini terlebih dahulu."}
+        </p>
+      )}
+      {message && !sent && (
+        <p role="status" className="text-xs text-[var(--ink-muted)]">
+          {message}
+        </p>
+      )}
+    </div>
+  );
+}

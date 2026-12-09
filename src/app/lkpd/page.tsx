@@ -17,6 +17,12 @@ import {
   isAcceptedMathAnswer,
 } from "@/lib/content/lkpd-user-content";
 import type { ScaffoldingLevel } from "@/lib/pedagogy/scaffolding";
+import {
+  allGroupsSent,
+  allKeysFilled,
+  groupOfKey,
+  LKPD_GROUPS,
+} from "@/lib/content/lkpd-groups";
 import { Lks1Sheet } from "@/components/lkpd/Lks1Sheet";
 import { Lks2Sheet } from "@/components/lkpd/Lks2Sheet";
 import { Lks3Sheet } from "@/components/lkpd/Lks3Sheet";
@@ -186,6 +192,9 @@ export default function LkpdPage() {
     2: createInitialScaff(),
     3: createInitialScaff(),
   });
+  const [sentGroups, setSentGroups] = useState<
+    Record<LksNumber, Record<string, boolean>>
+  >({ 1: {}, 2: {}, 3: {} });
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [groupRows, setGroupRows] = useState<string[]>(["", "", "", ""]);
@@ -215,6 +224,12 @@ export default function LkpdPage() {
           2: {},
           3: {},
         };
+        // Grup dianggap terkirim bila seluruh isianya sudah ada di data tersimpan
+        const sent: Record<LksNumber, Record<string, boolean>> = {
+          1: {},
+          2: {},
+          3: {},
+        };
 
         for (const row of data) {
           const stNum = Number(row.stage_number);
@@ -230,11 +245,21 @@ export default function LkpdPage() {
                 if (typeof v === "string") strMap[k] = v;
               }
               restored[st] = strMap;
+              for (const g of LKPD_GROUPS[st]) {
+                if (g.keys.every((k) => (strMap[k] ?? "").trim())) {
+                  sent[st][g.id] = true;
+                }
+              }
             }
           }
         }
         setCompletedLks(done);
         setScoresByLks(scores);
+        setSentGroups((prev) => ({
+          1: { ...prev[1], ...sent[1] },
+          2: { ...prev[2], ...sent[2] },
+          3: { ...prev[3], ...sent[3] },
+        }));
         setAnswersByLks((prev) => ({
           1: { ...restored[1], ...prev[1] },
           2: { ...restored[2], ...prev[2] },
@@ -287,6 +312,15 @@ export default function LkpdPage() {
       ...prev,
       [activeLks]: { ...prev[activeLks], [key]: val },
     }));
+    // Jawaban grup yang sudah terkirim berubah → status terkirim dibatalkan
+    const grp = groupOfKey(activeLks, key);
+    if (grp && sentGroups[activeLks][grp.id]) {
+      setSentGroups((prev) => {
+        const next = { ...prev[activeLks] };
+        delete next[grp.id];
+        return { ...prev, [activeLks]: next };
+      });
+    }
   }
 
   function handleUnlockNextScaffolding() {
@@ -355,25 +389,15 @@ export default function LkpdPage() {
     }
   }
 
-  // Kirim jawaban LKS 1 (Pengantar / Ayo Mengingat Kembali / daftar pernyataan) tanpa membuka feedback
-  async function handleSubmitLks1(
-    kind: "intro" | "recall" | "agreement"
+  // Kirim satu grup jawaban (per LKS) tanpa membuka kunci/benar-salah
+  async function submitGroup(
+    lks: LksNumber,
+    groupId: string,
+    keys: string[]
   ): Promise<string> {
-    const filled =
-      kind === "intro"
-        ? Boolean((answersByLks[1].lks1_intro ?? "").trim())
-        : kind === "agreement"
-          ? LKS1_CONTENT.agreementGroup1.every((s) =>
-              (answersByLks[1][s.id] ?? "").trim()
-            )
-          : LKS1_CONTENT.recallItems.every((r) =>
-              (answersByLks[1][r.id] ?? "").trim()
-            );
-    if (!filled) {
-      if (kind === "intro") return "Tuliskan pendapatmu terlebih dahulu.";
-      if (kind === "agreement")
-        return "Pilih jawaban untuk ketiga pernyataan terlebih dahulu.";
-      return "Jawab keempat soal terlebih dahulu.";
+    const answers = answersByLks[lks];
+    if (!keys.every((k) => (answers[k] ?? "").trim())) {
+      return "Lengkapi jawaban pada bagian ini terlebih dahulu.";
     }
     if (!user) return "Masuk akun untuk mengirim jawabanmu kepada Guru.";
     try {
@@ -381,25 +405,75 @@ export default function LkpdPage() {
       const { error } = await supabase.from("lkpd_submissions").upsert(
         {
           user_id: user.id,
-          stage_number: 1,
-          answers: answersByLks[1],
-          scaffolding_used: scaffoldingByLks[1].counts,
-          score: computeLksScore(1, answersByLks[1]),
-          is_completed: completedLks[1],
+          stage_number: lks,
+          answers,
+          scaffolding_used: scaffoldingByLks[lks].counts,
+          score: computeLksScore(lks, answers),
+          is_completed: completedLks[lks],
           updated_at: new Date().toISOString(),
         },
         { onConflict: "user_id,stage_number" }
       );
       if (error) return `Gagal mengirim: ${error.message}`;
-      return "Terkirim — jawabanmu tersimpan dan dapat dilihat Guru.";
+      setSentGroups((prev) => ({
+        ...prev,
+        [lks]: { ...prev[lks], [groupId]: true },
+      }));
+      return "Terkirim.";
     } catch {
       return "Jawaban gagal dikirim. Coba kirim lagi.";
     }
   }
 
-  const handleSubmitIntro = () => handleSubmitLks1("intro");
-  const handleSubmitRecall = () => handleSubmitLks1("recall");
-  const handleSubmitAgreement = () => handleSubmitLks1("agreement");
+  const handleSubmitGroup = (groupId: string, keys: string[]) =>
+    submitGroup(activeLks, groupId, keys);
+
+  // Semua grup LKS aktif sudah terisi dan terkirim?
+  const lksComplete =
+    allKeysFilled(activeLks, answersByLks[activeLks]) &&
+    allGroupsSent(activeLks, sentGroups[activeLks]);
+  const lksGroups = LKPD_GROUPS[activeLks];
+
+  // Kumpulkan: hanya aktif setelah seluruh bagian terisi & terkirim
+  async function handleKumpulkan() {
+    if (!lksComplete) {
+      setSaveMessage("Lengkapi dan kirim semua bagian LKPD terlebih dahulu.");
+      return;
+    }
+    if (!user) {
+      setSaveMessage("Masuk akun untuk mengumpulkan LKPD kepada Guru.");
+      return;
+    }
+    setSaving(true);
+    setSaveMessage(null);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.from("lkpd_submissions").upsert(
+        {
+          user_id: user.id,
+          stage_number: activeLks,
+          answers: answersByLks[activeLks],
+          scaffolding_used: scaffoldingByLks[activeLks].counts,
+          score: computeLksScore(activeLks, answersByLks[activeLks]),
+          is_completed: true,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id,stage_number" }
+      );
+      if (error) {
+        setSaveMessage(`Gagal mengumpulkan: ${error.message}`);
+        return;
+      }
+      setCompletedLks((prev) => ({ ...prev, [activeLks]: true }));
+      setSaveMessage(
+        `LKPD LKS ${activeLks} terkumpul. Guru dapat meninjaunya di Panel Guru.`
+      );
+    } catch {
+      setSaveMessage("LKPD gagal dikumpulkan. Coba lagi.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   function handleResetLks() {
     setCheckedByLks((prev) => ({ ...prev, [activeLks]: false }));
@@ -692,9 +766,9 @@ export default function LkpdPage() {
               answers={answersByLks[1]}
               setAnswer={setAnswer}
               checked={checkedByLks[1]}
-              onSubmitIntro={handleSubmitIntro}
-              onSubmitRecall={handleSubmitRecall}
-              onSubmitAgreement={handleSubmitAgreement}
+              onSubmitIntro={() => handleSubmitGroup("intro", ["lks1_intro"])}
+              onSubmitGroup={handleSubmitGroup}
+              sentGroups={sentGroups[1]}
               scaffLevel={scaffoldingByLks[1].unlockedLevel}
               onUnlockScaff={handleUnlockNextScaffolding}
             />
@@ -704,6 +778,8 @@ export default function LkpdPage() {
               answers={answersByLks[2]}
               setAnswer={setAnswer}
               checked={checkedByLks[2]}
+              onSubmitGroup={handleSubmitGroup}
+              sentGroups={sentGroups[2]}
             />
           )}
           {activeLks === 3 && (
@@ -711,6 +787,8 @@ export default function LkpdPage() {
               answers={answersByLks[3]}
               setAnswer={setAnswer}
               checked={checkedByLks[3]}
+              onSubmitGroup={handleSubmitGroup}
+              sentGroups={sentGroups[3]}
             />
           )}
 
@@ -771,6 +849,41 @@ export default function LkpdPage() {
                 </Link>
               )}
             </div>
+          </div>
+
+          {/* Kumpulkan LKPD — hanya aktif setelah semua bagian terisi & terkirim */}
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="font-display text-sm font-bold text-[var(--ink)]">
+                  Kumpulkan LKPD LKS {activeLks}
+                </div>
+                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                  {lksGroups.filter((g) => sentGroups[activeLks][g.id]).length}{" "}
+                  dari {lksGroups.length} bagian terkirim. Tombol aktif setelah
+                  seluruh bagian terisi dan dikirim.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleKumpulkan}
+                disabled={!lksComplete || saving}
+                className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                  lksComplete
+                    ? "bg-[var(--emerald)] hover:opacity-90"
+                    : "bg-[var(--ink-subtle)]"
+                }`}
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                {saving ? "Mengumpulkan..." : "Kumpulkan"}
+              </button>
+            </div>
+            {completedLks[activeLks] && (
+              <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[var(--emerald-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--emerald)]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                LKPD LKS {activeLks} sudah dikumpulkan.
+              </p>
+            )}
           </div>
         </div>
 

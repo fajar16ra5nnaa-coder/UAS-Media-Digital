@@ -16,9 +16,33 @@ import {
   PlsvClassifyBlock,
   ReflectionBlock,
   SectionBadge,
+  SendGroupButton,
   StepAuditCard,
   YesNoChecklist,
 } from "./LksSharedBlocks";
+import { groupKeys } from "@/lib/content/lkpd-groups";
+
+function GroupKirim({
+  groupId,
+  answers,
+  onSubmitGroup,
+  sentGroups,
+}: {
+  groupId: string;
+  answers: Record<string, string>;
+  onSubmitGroup: (groupId: string, keys: string[]) => Promise<string>;
+  sentGroups: Record<string, boolean>;
+}) {
+  return (
+    <SendGroupButton
+      groupId={groupId}
+      keys={groupKeys(2, groupId)}
+      answers={answers}
+      onSubmit={onSubmitGroup}
+      sent={Boolean(sentGroups[groupId])}
+    />
+  );
+}
 
 const ALIF_OPTIONS = ["x > 80", "x ≥ 80", "x ≤ 80", "x < 80"] as const;
 
@@ -26,10 +50,14 @@ export function Lks2Sheet({
   answers,
   setAnswer,
   checked,
+  onSubmitGroup,
+  sentGroups,
 }: {
   answers: Record<string, string>;
   setAnswer: (key: string, val: string) => void;
   checked: boolean;
+  onSubmitGroup: (groupId: string, keys: string[]) => Promise<string>;
+  sentGroups: Record<string, boolean>;
 }) {
   return (
     <div className="space-y-7">
@@ -74,6 +102,13 @@ export function Lks2Sheet({
             <strong>Pembahasan:</strong> {LKS2_CONTENT.introContext.feedback}
           </div>
         )}
+        <GroupKirim
+          groupId="intro"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
+
       </section>
 
       {/* Ayo Mengingat Kembali */}
@@ -96,6 +131,13 @@ export function Lks2Sheet({
           onReasonChange={(r) => setAnswer("l2_err_recall_r", r)}
           checked={checked}
         />
+        <GroupKirim
+          groupId="recall"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
+
       </section>
 
       {/* Ayo Mencari Tahu PLSV */}
@@ -123,6 +165,7 @@ export function Lks2Sheet({
                   placeholder="Tulis nilai variabel..."
                   className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 font-mono text-sm"
                 />
+
                 {checked && (
                   <div
                     className={`mt-2 rounded-md p-2 text-xs ${
@@ -138,6 +181,12 @@ export function Lks2Sheet({
             );
           })}
         </div>
+        <GroupKirim
+          groupId="practice"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
       </section>
 
       {/* Ayo Berdiskusi PLSV */}
@@ -160,6 +209,12 @@ export function Lks2Sheet({
             />
           ))}
         </div>
+        <GroupKirim
+          groupId="audit"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
 
         {/* Soal 2: Jajargenjang 96 cm² */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/40 p-4">
@@ -258,6 +313,12 @@ export function Lks2Sheet({
             </div>
           )}
         </div>
+        <GroupKirim
+          groupId="diskusi"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
       </section>
 
       {/* KONSEP PtLSV */}
@@ -320,12 +381,25 @@ export function Lks2Sheet({
           })}
         </div>
 
+        <GroupKirim
+          groupId="alif"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
+
         {/* Inequality signs checklist */}
         <YesNoChecklist
           items={LKS2_CONTENT.inequalitySignChecks}
           values={answers}
           onChange={setAnswer}
           checked={checked}
+        />
+        <GroupKirim
+          groupId="signs"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
         />
 
         {/* 3 Cara Penyajian HP */}
@@ -395,6 +469,12 @@ export function Lks2Sheet({
             ))}
           </div>
         </div>
+        <GroupKirim
+          groupId="representations"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
       </section>
 
       {/* Ayo Berdiskusi PtLSV: Kutub Utara, Segitiga, Keliling */}
@@ -470,12 +550,24 @@ export function Lks2Sheet({
             )}
           </div>
         </div>
+        <GroupKirim
+          groupId="geometry"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
       </section>
 
       <ReflectionBlock
         prefix="lks2"
         values={answers}
         onChange={setAnswer}
+      />
+      <GroupKirim
+        groupId="reflection"
+        answers={answers}
+        onSubmitGroup={onSubmitGroup}
+        sentGroups={sentGroups}
       />
     </div>
   );

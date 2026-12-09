@@ -21,8 +21,10 @@ import {
   HintLadder,
   ReflectionBlock,
   SectionBadge,
+  SendGroupButton,
   YesNoChecklist,
 } from "./LksSharedBlocks";
+import { groupKeys } from "@/lib/content/lkpd-groups";
 import { LkpdPengantar, LkpdTahukah } from "./LkpdIntroSections";
 import { NeracaDragDrop } from "./NeracaDragDrop";
 
@@ -135,6 +137,19 @@ const RECALL_HINT_TIERS: {
   },
 ];
 
+// Daftar kunci tiap grup diambil dari registry agar sama dengan gating Kirim/Kumpulkan
+const RECALL_KEYS = groupKeys(1, "recall");
+const AGREEMENT1_KEYS = groupKeys(1, "agreement1");
+const TABLE1_KEYS = groupKeys(1, "table1");
+const AGREEMENT2_KEYS = groupKeys(1, "agreement2");
+const CLASSIFY_KEYS = groupKeys(1, "classify");
+const DEFINITION_KEYS = groupKeys(1, "definition");
+const STATEMENTS2_KEYS = groupKeys(1, "statements2");
+const OPINION_KEYS = groupKeys(1, "opinions");
+const ANALYSIS_KEYS = groupKeys(1, "analysis");
+const EQUIVALENCE_KEYS = groupKeys(1, "equivalence");
+const REFLECTION_KEYS = groupKeys(1, "reflection");
+
 const SPEAKER_STYLE: Record<string, string> = {
   Moderator: "text-[var(--cobalt)]",
   "Andi (Tim A)": "text-[var(--emerald)]",
@@ -172,8 +187,8 @@ export function Lks1Sheet({
   setAnswer,
   checked,
   onSubmitIntro,
-  onSubmitRecall,
-  onSubmitAgreement,
+  onSubmitGroup,
+  sentGroups,
   scaffLevel,
   onUnlockScaff,
 }: {
@@ -181,53 +196,14 @@ export function Lks1Sheet({
   setAnswer: (key: string, val: string) => void;
   checked: boolean;
   onSubmitIntro: () => Promise<string>;
-  onSubmitRecall: () => Promise<string>;
-  onSubmitAgreement: () => Promise<string>;
+  onSubmitGroup: (groupId: string, keys: string[]) => Promise<string>;
+  sentGroups: Record<string, boolean>;
   scaffLevel: 0 | ScaffoldingLevel;
   onUnlockScaff: () => void;
 }) {
   const visibleHintTiers = RECALL_HINT_TIERS.filter(
     (t) => t.level <= scaffLevel
   );
-  const [recallMessage, setRecallMessage] = React.useState<string | null>(null);
-  const [sendingRecall, setSendingRecall] = React.useState(false);
-  const [recallFeedback, setRecallFeedback] = React.useState(false);
-  const [agreementMessage, setAgreementMessage] = React.useState<string | null>(
-    null
-  );
-  const [sendingAgreement, setSendingAgreement] = React.useState(false);
-  const [agreementFeedback, setAgreementFeedback] = React.useState(false);
-  const allRecallAnswered = RECALL_GROUPS.every((grp) =>
-    grp.itemIds.every((id) => (answers[id] ?? "").trim())
-  );
-  const allAgreementAnswered = LKS1_CONTENT.agreementGroup1.every((s) =>
-    (answers[s.id] ?? "").trim()
-  );
-
-  async function handleSendRecall() {
-    setSendingRecall(true);
-    setRecallFeedback(true);
-    try {
-      setRecallMessage(await onSubmitRecall());
-    } catch {
-      setRecallMessage("Terjadi kesalahan. Coba kirim lagi.");
-    } finally {
-      setSendingRecall(false);
-    }
-  }
-
-  async function handleSendAgreement() {
-    setSendingAgreement(true);
-    setAgreementFeedback(true);
-    try {
-      setAgreementMessage(await onSubmitAgreement());
-    } catch {
-      setAgreementMessage("Terjadi kesalahan. Coba kirim lagi.");
-    } finally {
-      setSendingAgreement(false);
-    }
-  }
-
   return (
     <div className="space-y-7">
       {/* Header & Objectives */}
@@ -256,6 +232,7 @@ export function Lks1Sheet({
         onChange={(val) => setAnswer("lks1_intro", val)}
         onSubmit={onSubmitIntro}
         checked={checked}
+        sent={Boolean(sentGroups.intro)}
       />
 
       {/* Tahukah kalian? (dokumen asli hal. 161) — khusus LKS 1 */}
@@ -312,14 +289,13 @@ export function Lks1Sheet({
                           type="text"
                           value={val}
                           onChange={(e) => {
-                            setRecallMessage(null);
                             setAnswer(item.id, e.target.value);
                           }}
                           placeholder="Tulis hasil..."
                           aria-label={`Jawaban ${item.label}`}
                           className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 font-mono text-sm focus:border-[var(--cobalt)] focus:outline-none"
                         />
-                        {(checked || recallFeedback) && (
+                        {checked && (
                           <div
                             className={`mt-1.5 flex items-start gap-1.5 rounded-md p-2 text-xs ${
                               ok
@@ -348,27 +324,14 @@ export function Lks1Sheet({
         </div>
 
         {/* Tombol kirim jawaban */}
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={handleSendRecall}
-            disabled={sendingRecall || !allRecallAnswered}
-            className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
-          >
-            {sendingRecall ? "Mengirim..." : "Kirim"}
-          </button>
-          {!allRecallAnswered ? (
-            <p className="text-xs text-[var(--ink-muted)]">
-              Isi keempat jawaban dulu untuk mengirim.
-            </p>
-          ) : (
-            recallMessage && (
-              <p role="status" className="text-xs text-[var(--ink-muted)]">
-                {recallMessage}
-              </p>
-            )
-          )}
-        </div>
+        <SendGroupButton
+          groupId="recall"
+          keys={RECALL_KEYS}
+          answers={answers}
+          onSubmit={onSubmitGroup}
+          sent={Boolean(sentGroups.recall)}
+          hint="Isi keempat jawaban dulu untuk mengirim."
+        />
 
         {/* Scaffolding khusus bagian ini */}
         <div className="mt-4 rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-4">
@@ -497,37 +460,20 @@ export function Lks1Sheet({
               items={LKS1_CONTENT.agreementGroup1}
               values={answers}
               onChange={(id, val) => {
-                setAgreementMessage(null);
                 setAnswer(id, val);
               }}
-              checked={checked || agreementFeedback}
+              checked={checked}
             />
           </div>
           {/* Tombol kirim jawaban pernyataan */}
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleSendAgreement}
-              disabled={sendingAgreement || !allAgreementAnswered}
-              className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)] disabled:opacity-60"
-            >
-              {sendingAgreement ? "Mengirim..." : "Kirim"}
-            </button>
-            {!allAgreementAnswered ? (
-              <p className="text-xs text-[var(--ink-muted)]">
-                Pilih jawaban untuk ketiga pernyataan dulu untuk mengirim.
-              </p>
-            ) : (
-              agreementMessage && (
-                <p
-                  role="status"
-                  className="text-xs text-[var(--ink-muted)]"
-                >
-                  {agreementMessage}
-                </p>
-              )
-            )}
-          </div>
+          <SendGroupButton
+            groupId="agreement1"
+            keys={AGREEMENT1_KEYS}
+            answers={answers}
+            onSubmit={onSubmitGroup}
+            sent={Boolean(sentGroups.agreement1)}
+            hint="Pilih jawaban untuk ketiga pernyataan dulu untuk mengirim."
+          />
         </div>
       </section>
 
@@ -724,6 +670,13 @@ export function Lks1Sheet({
             title="Scaffolding: Melengkapi Tabel Pernyataan"
             tiers={TABLE_HINTS}
           />
+          <SendGroupButton
+            groupId="table1"
+            keys={TABLE1_KEYS}
+            answers={answers}
+            onSubmit={onSubmitGroup}
+            sent={Boolean(sentGroups.table1)}
+          />
         </div>
 
         {/* Kotak pernyataan 1 */}
@@ -733,6 +686,13 @@ export function Lks1Sheet({
           values={answers}
           onChange={setAnswer}
           checked={checked}
+        />
+        <SendGroupButton
+          groupId="agreement2"
+          keys={AGREEMENT2_KEYS}
+          answers={answers}
+          onSubmit={onSubmitGroup}
+          sent={Boolean(sentGroups.agreement2)}
         />
 
         {/* Tabel penyelesaian & himpunan penyelesaian (dokumen asli) */}
@@ -787,6 +747,13 @@ export function Lks1Sheet({
           values={answers}
           onChange={setAnswer}
           checked={checked}
+        />
+        <SendGroupButton
+          groupId="statements2"
+          keys={STATEMENTS2_KEYS}
+          answers={answers}
+          onSubmit={onSubmitGroup}
+          sent={Boolean(sentGroups.statements2)}
         />
 
         {/* Contoh PLSV vs bukan PLSV (dokumen asli) */}
@@ -890,6 +857,13 @@ export function Lks1Sheet({
               );
             })}
           </div>
+          <SendGroupButton
+            groupId="classify"
+            keys={CLASSIFY_KEYS}
+            answers={answers}
+            onSubmit={onSubmitGroup}
+            sent={Boolean(sentGroups.classify)}
+          />
         </div>
 
         {/* Kotak pendapat (Benar / Salah) */}
@@ -901,6 +875,13 @@ export function Lks1Sheet({
           checked={checked}
           optionLabels={["benar", "salah"]}
           columnLabel="Pilihan (Benar / Salah)"
+        />
+        <SendGroupButton
+          groupId="definition"
+          keys={DEFINITION_KEYS}
+          answers={answers}
+          onSubmit={onSubmitGroup}
+          sent={Boolean(sentGroups.definition)}
         />
 
         {/* Uraian bentuk umum PLSV (dokumen asli) */}
@@ -1058,6 +1039,13 @@ export function Lks1Sheet({
             value={answers.lks1_neraca_pendapat3 ?? ""}
             onChange={setAnswer}
           />
+          <SendGroupButton
+          groupId="opinions"
+          keys={OPINION_KEYS}
+          answers={answers}
+          onSubmit={onSubmitGroup}
+          sent={Boolean(sentGroups.opinions)}
+        />
           <div className="border-t border-dashed border-[var(--border)]" />
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
             Menyelesaikan persamaan linear satu variabel dapat diilustrasikan
@@ -1233,6 +1221,14 @@ export function Lks1Sheet({
           </div>
         </div>
 
+        <SendGroupButton
+          groupId="analysis"
+          keys={ANALYSIS_KEYS}
+          answers={answers}
+          onSubmit={onSubmitGroup}
+          sent={Boolean(sentGroups.analysis)}
+        />
+
         {/* Kotak pernyataan sifat kesetaraan (dokumen hal. 168) */}
         <YesNoChecklist
           title="Dengan demikian, setujukah kalian dengan pernyataan berikut?"
@@ -1241,6 +1237,13 @@ export function Lks1Sheet({
           onChange={setAnswer}
           checked={checked}
         />
+        <SendGroupButton
+          groupId="equivalence"
+          keys={EQUIVALENCE_KEYS}
+          answers={answers}
+          onSubmit={onSubmitGroup}
+          sent={Boolean(sentGroups.equivalence)}
+        />
       </section>
 
       <ReflectionBlock
@@ -1248,6 +1251,13 @@ export function Lks1Sheet({
         values={answers}
         onChange={setAnswer}
       />
+      <SendGroupButton
+          groupId="reflection"
+          keys={REFLECTION_KEYS}
+          answers={answers}
+          onSubmit={onSubmitGroup}
+          sent={Boolean(sentGroups.reflection)}
+        />
     </div>
   );
 }

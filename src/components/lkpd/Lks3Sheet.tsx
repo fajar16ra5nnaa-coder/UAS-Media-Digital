@@ -13,17 +13,45 @@ import {
 import {
   ReflectionBlock,
   SectionBadge,
+  SendGroupButton,
   YesNoChecklist,
 } from "./LksSharedBlocks";
+import { groupKeys } from "@/lib/content/lkpd-groups";
+
+function GroupKirim({
+  groupId,
+  answers,
+  onSubmitGroup,
+  sentGroups,
+}: {
+  groupId: string;
+  answers: Record<string, string>;
+  onSubmitGroup: (groupId: string, keys: string[]) => Promise<string>;
+  sentGroups: Record<string, boolean>;
+}) {
+  return (
+    <SendGroupButton
+      groupId={groupId}
+      keys={groupKeys(3, groupId)}
+      answers={answers}
+      onSubmit={onSubmitGroup}
+      sent={Boolean(sentGroups[groupId])}
+    />
+  );
+}
 
 export function Lks3Sheet({
   answers,
   setAnswer,
   checked,
+  onSubmitGroup,
+  sentGroups,
 }: {
   answers: Record<string, string>;
   setAnswer: (key: string, val: string) => void;
   checked: boolean;
+  onSubmitGroup: (groupId: string, keys: string[]) => Promise<string>;
+  sentGroups: Record<string, boolean>;
 }) {
   return (
     <div className="space-y-7">
@@ -68,6 +96,12 @@ export function Lks3Sheet({
             <strong>Pembahasan:</strong> {LKS3_CONTENT.introContext.feedback}
           </div>
         )}
+      <GroupKirim
+        groupId="intro"
+        answers={answers}
+        onSubmitGroup={onSubmitGroup}
+        sentGroups={sentGroups}
+      />
       </section>
 
       {/* Ayo Mengingat Kembali */}
@@ -94,6 +128,12 @@ export function Lks3Sheet({
             </div>
           </div>
         )}
+      <GroupKirim
+        groupId="recall"
+        answers={answers}
+        onSubmitGroup={onSubmitGroup}
+        sentGroups={sentGroups}
+      />
       </section>
 
       {/* Ayo Mengamati: Sifat Ketidaksamaan & Tanda Berbalik */}
@@ -147,6 +187,12 @@ export function Lks3Sheet({
           onChange={setAnswer}
           checked={checked}
         />
+      <GroupKirim
+        groupId="properties"
+        answers={answers}
+        onSubmitGroup={onSubmitGroup}
+        sentGroups={sentGroups}
+      />
       </section>
 
       {/* Ayo Mencari Tahu: Timbangan 5 Butir Telur Ana */}
@@ -171,6 +217,12 @@ export function Lks3Sheet({
             <strong>Pembahasan:</strong> {LKS3_CONTENT.anaEggsProblem.feedback}
           </div>
         )}
+      <GroupKirim
+        groupId="eggs"
+        answers={answers}
+        onSubmitGroup={onSubmitGroup}
+        sentGroups={sentGroups}
+      />
       </section>
 
       {/* Ayo Berdiskusi: Pabrik Limbah Cair & Pabrik Baru */}
@@ -231,6 +283,12 @@ export function Lks3Sheet({
               </div>
             </div>
           )}
+          <GroupKirim
+            groupId="limbah"
+            answers={answers}
+            onSubmitGroup={onSubmitGroup}
+            sentGroups={sentGroups}
+          />
         </div>
 
         {/* Problem 2: Pabrik Baru */}
@@ -280,6 +338,12 @@ export function Lks3Sheet({
               {LKS3_CONTENT.diskusiProblems.pabrikBaru.feedback}
             </div>
           )}
+          <GroupKirim
+            groupId="pabrik"
+            answers={answers}
+            onSubmitGroup={onSubmitGroup}
+            sentGroups={sentGroups}
+          />
         </div>
       </section>
 
@@ -287,6 +351,12 @@ export function Lks3Sheet({
         prefix="lks3"
         values={answers}
         onChange={setAnswer}
+      />
+      <GroupKirim
+        groupId="reflection"
+        answers={answers}
+        onSubmitGroup={onSubmitGroup}
+        sentGroups={sentGroups}
       />
     </div>
   );
