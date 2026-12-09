@@ -94,3 +94,44 @@ describe("User-approved 4-Question Creative Evaluation & Multi-Alternative Feedb
     expect(res.quickCheckMatches.eval4).toBe(true);
   });
 });
+
+describe("Panel Guru — tinjauan LKPD lengkap (buildLkpdReview)", () => {
+  it("mencakup SEMUA kunci jawaban di LKPD_GROUPS untuk LKS 1–3", async () => {
+    const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    for (const lksNum of [1, 2, 3] as const) {
+      const groups = buildLkpdReview(lksNum, {});
+      const reviewed = new Set(groups.flatMap((g) => g.items.map((i) => i.key)));
+      for (const g of LKPD_GROUPS[lksNum]) {
+        for (const key of g.keys) {
+          expect(reviewed.has(key), `LKS ${lksNum} key ${key}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("memberi status benar/salah yang tepat untuk jawaban objektif & kosong", async () => {
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const groups = buildLkpdReview(1, { r1a: "15", r1b: "999" });
+    const items = groups.flatMap((g) => g.items);
+    expect(items.find((i) => i.key === "r1a")?.status).toBe("correct");
+    expect(items.find((i) => i.key === "r1b")?.status).toBe("wrong");
+    expect(items.find((i) => i.key === "r2a")?.status).toBe("empty");
+    expect(items.find((i) => i.key === "r1a")?.pembahasan).toContain("15");
+    expect(items.find((i) => i.key === "lks1_intro")?.status).toBe("empty");
+  });
+
+  it("menandai esai refleksi sebagai tinjau manual dengan pembahasan referensi", async () => {
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const groups = buildLkpdReview(3, { lks3_eggs: "sekitar 255 gram" });
+    const eggs = groups
+      .flatMap((g) => g.items)
+      .find((i) => i.key === "lks3_eggs");
+    expect(eggs?.status).toBe("review");
+    expect(eggs?.pembahasan).toContain("250 < T < 260");
+    const kesimpulan = buildLkpdReview(3, { lks3_kesimpulan: "kesimpulan saya" })
+      .flatMap((g) => g.items)
+      .find((i) => i.key === "lks3_kesimpulan");
+    expect(kesimpulan?.status).toBe("review");
+  });
+});
