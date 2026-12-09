@@ -251,28 +251,28 @@ export function NeracaDragDrop() {
           >
             <g fill="#101828" stroke="#101828">
               <path
-                d="M36 42 Q93 27 150 42"
+                d="M26 42 Q93 26 161 42"
                 fill="none"
                 strokeWidth="6"
                 strokeLinecap="round"
               />
-              <circle cx="36" cy="42" r="4" />
-              <circle cx="150" cy="42" r="4" />
-              <path d="M37 42 L18 104 M37 42 L73 104" fill="none" strokeWidth="2.5" />
+              <circle cx="26" cy="42" r="4" />
+              <circle cx="161" cy="42" r="4" />
+              <path d="M27 42 L9 104 M27 42 L64 104" fill="none" strokeWidth="2.5" />
               <path
-                d="M149 42 L113 104 M149 42 L168 104"
+                d="M160 42 L123 104 M160 42 L178 104"
                 fill="none"
                 strokeWidth="2.5"
               />
-              <path d="M12 104 A32 16 0 0 0 76 104 Z" />
-              <path d="M110 104 A32 16 0 0 0 174 104 Z" />
+              <path d="M2 104 A32 16 0 0 0 66 104 Z" />
+              <path d="M121 104 A32 16 0 0 0 185 104 Z" />
             </g>
           </svg>
 
           <div
             ref={leftRef}
             className="absolute flex items-end justify-center gap-1.5"
-            style={{ left: "6%", top: "45%", width: "35%", height: "30%" }}
+            style={{ left: "1%", top: "45%", width: "35%", height: "30%" }}
           >
             {left.filter((p) => p.type === "box").length > 0 && (
               <div className="flex items-end gap-1">
@@ -292,7 +292,7 @@ export function NeracaDragDrop() {
           <div
             ref={rightRef}
             className="absolute flex items-end justify-center gap-1.5"
-            style={{ right: "6%", top: "45%", width: "35%", height: "30%" }}
+            style={{ right: "1%", top: "45%", width: "35%", height: "30%" }}
           >
             {right.filter((p) => p.type === "box").length > 0 && (
               <div className="flex items-end gap-1">
