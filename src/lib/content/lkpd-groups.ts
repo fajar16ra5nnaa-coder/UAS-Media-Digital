@@ -49,6 +49,14 @@ const LKS2_REP_KEYS = LKS2_CONTENT.representationPractice.flatMap((r) => [
   `${r.id}_set`,
 ]);
 
+const LKS2_OBSERVE_KEYS = [
+  "lks2_observe_diff",
+  "lks2_hp_diff",
+  ...LKS2_CONTENT.observe.statements.map((s) => s.id),
+];
+
+const LKS2_ALIF_HP_KEYS = LKS2_CONTENT.alifMatching.map((r) => `${r.id}_hp`);
+
 export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
   1: [
     { id: "intro", label: "Pengantar", keys: ["lks1_intro"] },
@@ -119,9 +127,22 @@ export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
       keys: ["lks2_jjg_x", "lks2_jjg_work", "lks2_sampah_k"],
     },
     {
+      id: "observe",
+      label: "Ayo Mengamati · PLSV & PtLSV",
+      keys: LKS2_OBSERVE_KEYS,
+    },
+    {
       id: "alif",
-      label: "Pasangkan Pernyataan Alif",
-      keys: [...LKS2_CONTENT.alifMatching.map((r) => r.id)],
+      label: "Pasangkan Pernyataan Alif & Tentukan HP",
+      keys: [
+        ...LKS2_CONTENT.alifMatching.map((r) => r.id),
+        ...LKS2_ALIF_HP_KEYS,
+      ],
+    },
+    {
+      id: "intervaldiff",
+      label: "Perbedaan Tabel 3 Cara Penyajian",
+      keys: ["lks2_interval_diff"],
     },
     {
       id: "signs",
@@ -132,6 +153,11 @@ export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
       id: "representations",
       label: "3 Cara Penyajian HP",
       keys: LKS2_REP_KEYS,
+    },
+    {
+      id: "example",
+      label: "Contoh PtLSV",
+      keys: ["lks2_ptlsv_example"],
     },
     {
       id: "geometry",
@@ -279,7 +305,16 @@ function buildLks2Labels(): Record<string, string> {
     lks2_perim: "PtLSV keliling bangun",
     lks2_kesimpulan: "Kesimpulan LKS 2",
     lks2_pertanyaan: "Pertanyaan siswa",
+    lks2_observe_diff:
+      "Perbedaan persamaan & pertidaksamaan linear satu variabel",
+    lks2_hp_diff:
+      "Perbedaan himpunan penyelesaian PLSV & PtLSV",
+    lks2_interval_diff: "Perbedaan tabel 3 cara penyajian HP",
+    lks2_ptlsv_example: "Satu contoh PtLSV beserta himpunan penyelesaiannya",
   };
+  for (const s of LKS2_CONTENT.observe.statements) {
+    map[s.id] = `Setuju? ${s.text}`;
+  }
   for (const i of LKS2_CONTENT.recallClassify) {
     map[i.id] = `Termasuk PLSV atau bukan? ${i.expression}`;
   }
@@ -292,6 +327,7 @@ function buildLks2Labels(): Record<string, string> {
   }
   for (const row of LKS2_CONTENT.alifMatching) {
     map[row.id] = `Simbol PtLSV: ${row.sentence}`;
+    map[`${row.id}_hp`] = `Himpunan Penyelesaian: ${row.sentence}`;
   }
   for (const s of LKS2_CONTENT.inequalitySignChecks) {
     map[s.id] = `Setuju? ${s.text}`;

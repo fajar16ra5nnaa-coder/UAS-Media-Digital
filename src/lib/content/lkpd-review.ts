@@ -390,14 +390,57 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
         pembahasan: c.contextualDiskusi.bankSampah.feedback,
       },
     ],
-    alif: c.alifMatching.map((row) => ({
-      key: row.id,
-      question: `Alif menganggap dirinya berhasil/gagal melewati ujian matematika jika nilainya ...\n${row.sentence}\nPilih bentuk PtLSV yang tepat!`,
-      grade: (a: string) =>
-        a.trim().toLowerCase() === row.expectedSymbol.toLowerCase(),
-      correctAnswer: row.expectedSymbol,
-      pembahasan: `Kunci: ${row.expectedSymbol} · HP ${row.hp}`,
-    })),
+    observe: [
+      {
+        key: "lks2_observe_diff",
+        question: c.observe.diffQuestion1,
+        correctAnswer: c.observe.diffAnswer,
+        pembahasan: c.observe.diffAnswer,
+      },
+      {
+        key: "lks2_hp_diff",
+        question: c.observe.diffQuestion2,
+        correctAnswer: c.observe.diffAnswer,
+        pembahasan: c.observe.diffAnswer,
+      },
+      ...c.observe.statements.map(
+        (s): RawSpec => ({
+          key: s.id,
+          question: `Setujukah kamu?\n“${s.text}”`,
+          grade: (a: string) => a.toLowerCase() === s.expected,
+          correctAnswer: formatAnswer(s.expected),
+          pembahasan: s.explanation,
+        }),
+      ),
+    ],
+    alif: [
+      ...c.alifMatching.map(
+        (row): RawSpec => ({
+          key: row.id,
+          question: `Alif menganggap dirinya berhasil/gagal melewati ujian matematika jika nilainya ...\n${row.sentence}\nPilih bentuk PtLSV yang tepat!`,
+          grade: (a: string) =>
+            a.trim().toLowerCase() === row.expectedSymbol.toLowerCase(),
+          correctAnswer: row.expectedSymbol,
+          pembahasan: `Kunci: ${row.expectedSymbol} · HP ${row.hp}`,
+        }),
+      ),
+      ...c.alifMatching.map(
+        (row): RawSpec => ({
+          key: `${row.id}_hp`,
+          question: `${row.sentence}\nTentukan himpunan penyelesaiannya!`,
+          correctAnswer: row.hp,
+          pembahasan: `Kunci: HP ${row.hp}`,
+        }),
+      ),
+    ],
+    intervaldiff: [
+      {
+        key: "lks2_interval_diff",
+        question: c.intervalDiffPrompt,
+        correctAnswer: c.intervalDiffAnswer,
+        pembahasan: c.intervalDiffAnswer,
+      },
+    ],
     signs: c.inequalitySignChecks.map((s) => ({
       key: s.id,
       question: `Setujukah kamu?\n“${s.text}”`,
@@ -421,6 +464,14 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
         pembahasan: `Kunci: ${rep.expectedSetBuilder} · HP ${rep.sampleHp}`,
       },
     ]),
+    example: [
+      {
+        key: "lks2_ptlsv_example",
+        question: c.ptlsvExamplePrompt,
+        correctAnswer: c.ptlsvExampleAnswer,
+        pembahasan: c.ptlsvExampleAnswer,
+      },
+    ],
     geometry: [
       {
         key: "lks2_arctic",

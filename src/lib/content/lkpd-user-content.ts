@@ -621,9 +621,19 @@ export const LKS2_CONTENT = {
   introContext: {
     title: "Masalah Kontekstual: Kalung Emas Bu Ani",
     story:
-      "Bu Ani memiliki sebuah kalung emas yang ia beli beberapa tahun yang lalu seharga Rp2.500.000. Sekarang ia mendapat penawaran sebesar Rp3.800.000. Harga emas naik rata-rata Rp50.000 per gram setiap tahunnya. Jika berat kalung emas Bu Ani adalah 10 gram, benarkah Bu Ani telah menyimpan kalung tersebut selama 5 tahun?",
+      "Bu Ani memiliki sebuah kalung emas yang ia beli beberapa tahun yang lalu. Saat itu, ia membeli kalung tersebut seharga Rp2.500.000. Sekarang, ia ingin menjual kalung tersebut dan mendapat penawaran sebesar Rp3.800.000. Bu Ani mengetahui informasi bahwa harga emas naik rata-rata Rp50.000 per gram setiap tahunnya. Jika berat kalung emas Bu Ani adalah 10 gram, benarkah Bu Ani telah menyimpan kalung tersebut selama 5 tahun?",
+    caption:
+      "Kita dapat memecahkan permasalahan Bu Ani maupun masalah lain yang sejenis dengan menyelesaikan persamaan linear satu variabel.",
     feedback:
       "Kenaikan nilai kalung 10 gram per tahun = 10 × Rp50.000 = Rp500.000. Model PLSV: 2.500.000 + 500.000t = 3.800.000 ↔ 500.000t = 1.300.000 ↔ t = 2,6 tahun. Jadi TIDAK BENAR 5 tahun (dalam 5 tahun nilainya sudah Rp5.000.000).",
+  },
+  tahukah: {
+    title: "Tahukah Kalian?",
+    body:
+      "Permasalahan persamaan linear telah coba diselesaikan sejak berabad-abad lalu. Salah satu contohnya yakni tertulis dalam Papirus Rhind di Mesir Kuno. Persamaan linear tersebut berbunyi “suatu kuantitas dan seperempatnya sama dengan 15”. Orang Mesir Kuno menggunakan metode regula falsi atau posisi palsu yang cerdas untuk menyelesaikan persamaan linear. Mereka mulai dengan menebak jawaban, lalu memeriksa apakah tebakan itu benar. Jika salah, mereka akan menyesuaikan tebakan secara proporsional dan mengulang proses ini hingga menemukan jawaban yang tepat.",
+    source: "mathigon",
+    image: "/images/lkpd-l2-papyrus-rhind.png",
+    caption: "Papirus Rhind — contoh persamaan linear tertua",
   },
   recallClassify: [
     {
@@ -667,6 +677,13 @@ export const LKS2_CONTENT = {
     isAllCorrect: false,
     expectedAnswerText:
       "TIDAK BENAR! Kesalahan terjadi di baris 1: 17 + 5 = 22 (bukan 12). Penyelesaian benar: 22 − 3r = r ↔ 22 = 4r ↔ r = 5,5 (atau 11/2).",
+  },
+  solveWorkedExample: {
+    prompt:
+      "Tentukanlah himpunan penyelesaian persamaan berikut menggunakan sifat persamaan linear satu variabel yang telah kamu ketahui!",
+    equation: "y + 3 = 7",
+    tahapan: ["y + 3 = 7", "y + 3 − 3 = 7 − 3", "y = 4"],
+    bukti: ["y = 4", "y + 3 = 7", "4 + 3 = 7", "7 = 7", "(benar)"],
   },
   solvePractice: [
     {
@@ -743,6 +760,61 @@ export const LKS2_CONTENT = {
         "Sampah toko = (1/3) × 330 = 110 kg. Misal k = banyak keluarga, maka 5k + 110 = 330 ↔ 5k = 220 ↔ k = 44 keluarga.",
     },
   },
+  observe: {
+    plsvVsPtlsv: [
+      { plsv: "x = 7", ptlsv: "x ≤ 7" },
+      { plsv: "6b − 9 = 23", ptlsv: "6b − 9 > 23" },
+      { plsv: "12 = 5 − 2c", ptlsv: "12 < 5 − 2c" },
+      { plsv: "(x/7) − 3 = 4", ptlsv: "(x/7) − 3 ≥ 4" },
+    ],
+    hpPlsv: "{7}",
+    hpPtlsv: "{7, 6, 5, 4, 3, 2, 1, 0, −1, −2, −3, ...}",
+    diffQuestion1:
+      "Apa perbedaan persamaan dan pertidaksamaan linear satu variabel dari tabel di atas?",
+    diffQuestion2:
+      "Apa perbedaan himpunan penyelesaian dari persamaan dan pertidaksamaan linear satu variabel dari tabel di atas?",
+    diffAnswer:
+      "Persamaan memuat tanda sama dengan (=); pertidaksamaan memuat tanda pertidaksamaan (<, >, ≤, ≥). Himpunan penyelesaian persamaan x = 7 adalah {7} (satu anggota), sedangkan pertidaksamaan x ≤ 7 adalah {7, 6, 5, 4, 3, 2, 1, 0, −1, −2, −3, ...} (banyak anggota).",
+    statements: [
+      {
+        id: "observe_plsv",
+        text: "Persamaan linear satu variabel menggunakan tanda hubung ”sama dengan” dan hanya memiliki satu selesaian.",
+        expected: "ya",
+        explanation:
+          "Benar! PLSV memuat tanda '=' dan hanya memiliki satu penyelesaian — misal x = 7 → {7}.",
+      },
+      {
+        id: "observe_ptlsv",
+        text: "Pertidaksamaan linear satu variabel menggunakan tanda hubung ”pertidaksamaan” dan memiliki lebih dari satu selesaian.",
+        expected: "ya",
+        explanation:
+          "Benar! PtLSV memuat tanda <, >, ≤, ≥ dan himpunan penyelesaiannya berisi banyak nilai — misal x ≤ 7 → {7, 6, 5, ...}.",
+      },
+    ] as readonly YesNoStatement[],
+  },
+  observeSentenceExamples: [
+    {
+      sentence: "Jumlah siswa di sekolah ini lebih dari 1000 siswa.",
+      ptlsv: "c > 1000",
+      hp: "{1001, 1002, 1003, 1004, 1005, ...}",
+    },
+    {
+      sentence: "Ani membeli setidaknya 3 pensil untuk persiapan ujian.",
+      ptlsv: "a ≥ 3",
+      hp: "{3, 4, 5, ...}",
+    },
+    {
+      sentence:
+        "Rini hanya boleh jajan paling banyak 5 kali setiap pekan.",
+      ptlsv: "d ≤ 5",
+      hp: "{5, 4, 3, ...}",
+    },
+    {
+      sentence: "Uang di tabungan Dono kurang dari Rp600.000",
+      ptlsv: "b < 600000",
+      hp: "{599.999, 599.998, 599.997, ...}",
+    },
+  ],
   alifMatching: [
     {
       id: "alif1",
@@ -773,6 +845,48 @@ export const LKS2_CONTENT = {
       hp: "{..., 77, 78, 79}",
     },
   ],
+  intervalTable: [
+    {
+      inequality: "x ≥ a",
+      hp: "{a, a + 1, a + 2, …}",
+      interval: "[a, ∞)",
+      setBuilder: "{x | x ≥ a}",
+      image: "/images/lkpd-l2-nb-ge.png",
+      alt: "Garis bilangan untuk x ≥ a: titik penuh di a dan panah ke kanan",
+    },
+    {
+      inequality: "x > a",
+      hp: "{a + 1, a + 2, …}",
+      interval: "(a, ∞)",
+      setBuilder: "{x | x > a}",
+      image: "/images/lkpd-l2-nb-g.png",
+      alt: "Garis bilangan untuk x > a: titik kosong di a dan panah ke kanan",
+    },
+    {
+      inequality: "x ≤ a",
+      hp: "{a, a − 1, a − 2, …}",
+      interval: "(−∞, a]",
+      setBuilder: "{x | x ≤ a}",
+      image: "/images/lkpd-l2-nb-le.png",
+      alt: "Garis bilangan untuk x ≤ a: titik penuh di a dan panah ke kiri",
+    },
+    {
+      inequality: "x < a",
+      hp: "{a − 1, a − 2, …}",
+      interval: "(−∞, a)",
+      setBuilder: "{x | x < a}",
+      image: "/images/lkpd-l2-nb-l.png",
+      alt: "Garis bilangan untuk x < a: titik kosong di a dan panah ke kiri",
+    },
+  ],
+  intervalDiffPrompt:
+    "Menurut pengamatanmu, apa perbedaan yang nampak dari tabel di atas?",
+  intervalDiffAnswer:
+    "Letak titik pembatas selalu sama, tetapi simbol ≥/≤ digambarkan dengan titik PENUH (●) dan batas ikut menjadi anggota, sedangkan >/< memakai titik KOSONG (○) dan batas tidak menjadi anggota. Arah panah mengikuti tanda: > dan ≥ ke kanan, < dan ≤ ke kiri. Pada notasi interval, kurung siku [ ] dipakai saat batas termasuk, kurung biasa ( ) saat batas tidak termasuk; simbol ∞ selalu memakai kurung biasa.",
+  ptlsvExamplePrompt:
+    "Tuliskan satu contoh pertidaksamaan linear satu variabel. Kemudian, tentukan himpunan penyelesaiannya dan nyatakan himpunan penyelesaian tersebut dengan berbagai cara.",
+  ptlsvExampleAnswer:
+    "Contoh valid apa pun, misal x ≤ 75 → HP biasa {…, 73, 74, 75}; Notasi interval (−∞, 75]; Notasi pembentuk himpunan {x | x ≤ 75}; Garis bilangan: titik penuh ● di 75 dengan panah ke kiri. Cara lain yang diterima: garis bilangan, daftar anggota, interval, dan pembentuk himpunan.",
   inequalitySignChecks: [
     {
       id: "isc1",
@@ -847,7 +961,7 @@ export const LKS2_CONTENT = {
   ],
   arcticAndGeometry: {
     arcticStory:
-      "Menurut data National Snow and Ice Data Center (NSIDC), pada bulan September 2020 luas 'es abadi' di Kutub Utara tidak lebih dari 230.000 km², jauh lebih tinggi dibanding tahun 2019 ketika luas es abadi kurang dari 55.000 km². Pada September 2020, volume es abadi di Samudra Arktik tidak lebih dari seperempat dari volume 40 tahun lalu yakni 900.000 km³.",
+      "Es di Kutub Utara mengalami penyusutan yang mengkhawatirkan setiap tahunnya. Luas lapisan es laut terus berkurang akibat pemanasan global. Fenomena ini tidak hanya mengancam ekosistem Arktik, tetapi juga berdampak pada pola cuaca global dan kenaikan permukaan air laut. Menurut data dari National Snow and Ice Data Center (NSIDC), luas “es abadi” di Kutub Utara telah menyusut sekitar 13% per dekade sejak awal 1980-an. Pada bulan September 2020, luas es abadi tidak lebih dari 230.000 kilometer persegi. Meskipun demikian, angka ini jauh lebih tinggi dibandingkan dengan tahun 2019, ketika luas es abadi kurang dari 55.000 kilometer persegi. Bahkan, pada September 2020, volume es abadi di Samudra Arktik tidak lebih dari seperempat dari volume 40 tahun lalu yakni 900.000 kilometer persegi.",
     arcticFeedback:
       "PtLSV yang terbentuk: (1) Luas es 2020: L ≤ 230.000; (2) Luas es 2019: L < 55.000; (3) Volume es 2020: V ≤ (1/4) × 900.000 atau V ≤ 225.000.",
     trianglePrompt:

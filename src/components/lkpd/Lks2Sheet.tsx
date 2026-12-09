@@ -1,17 +1,11 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import Image from "next/image";
+import { Lightbulb } from "lucide-react";
 import {
   LKS2_CONTENT,
-  isAcceptedMathAnswer,
 } from "@/lib/content/lkpd-user-content";
-import {
-  JajargenjangDiagram,
-  KelilingBangunDiagram,
-  NumberLineSvg,
-  SegitigaPtLsvDiagram,
-} from "@/components/math/CurriculumDiagrams";
 import {
   PlsvClassifyBlock,
   ReflectionBlock,
@@ -57,22 +51,24 @@ export function Lks2Sheet({
   onSubmitGroup: (groupId: string, keys: string[]) => Promise<string>;
   sentGroups: Record<string, boolean>;
 }) {
+  const c = LKS2_CONTENT;
+
   return (
     <div className="space-y-7">
       {/* Header */}
       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <div className="font-mono text-xs font-bold uppercase text-[var(--cobalt)]">
-          {LKS2_CONTENT.code} · Materi PLSV &amp; Konsep PtLSV
+          {c.code} · Materi PLSV &amp; Konsep PtLSV
         </div>
         <h2 className="mt-1 font-display text-xl font-bold text-[var(--ink)]">
-          {LKS2_CONTENT.title}
+          {c.title}
         </h2>
         <div className="mt-3 rounded-lg bg-[var(--surface-muted)] p-3">
           <div className="font-mono text-[11px] font-bold uppercase text-[var(--ink-subtle)]">
             Tujuan Pembelajaran
           </div>
           <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[var(--ink)]">
-            {LKS2_CONTENT.objectives.map((obj) => (
+            {c.objectives.map((obj) => (
               <li key={obj}>{obj}</li>
             ))}
           </ul>
@@ -83,11 +79,20 @@ export function Lks2Sheet({
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <SectionBadge
           label="Pengantar Kontekstual"
-          title={LKS2_CONTENT.introContext.title}
+          title={c.introContext.title}
         />
-        <p className="text-sm leading-relaxed text-[var(--ink)]">
-          {LKS2_CONTENT.introContext.story}
-        </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <Image
+            src="/images/lkpd-l2-toko-emas.png"
+            alt="Toko emas tempat Bu Ani membeli kalungnya"
+            width={368}
+            height={292}
+            className="w-full shrink-0 rounded-lg border border-[var(--border-subtle)] object-cover sm:w-44"
+          />
+          <p className="text-sm leading-relaxed text-[var(--ink)]">
+            {c.introContext.story}
+          </p>
+        </div>
         <textarea
           rows={2}
           value={answers.lks2_intro ?? ""}
@@ -95,6 +100,11 @@ export function Lks2Sheet({
           placeholder="Tuliskan perhitunganmu untuk mengecek apakah benar 5 tahun..."
           className="mt-3 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)]"
         />
+        <div className="mt-3 rounded-lg border border-[var(--ochre-border)] bg-[var(--ochre-bg)] px-3.5 py-2.5">
+          <p className="text-sm font-semibold leading-relaxed text-[var(--ink)]">
+            {c.introContext.caption}
+          </p>
+        </div>
         <GroupKirim
           groupId="intro"
           answers={answers}
@@ -103,19 +113,50 @@ export function Lks2Sheet({
         />
       </section>
 
+      {/* Tahukah Kalian? — Papirus Rhind (dokumen asli hal. 169) */}
+      <div className="rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <div className="flex-1">
+            <div className="flex items-center gap-2">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-white/80 text-[var(--ochre-ink)]">
+                <Lightbulb className="h-4 w-4" />
+              </div>
+              <h2 className="font-display text-sm font-bold text-[var(--ochre-ink)]">
+                {c.tahukah.title}
+              </h2>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ink)]">
+              {c.tahukah.body}
+            </p>
+          </div>
+          <figure className="sm:w-56 sm:shrink-0">
+            <Image
+              src={c.tahukah.image}
+              alt="Potongan Papirus Rhind berisi persamaan linear dari Mesir Kuno"
+              width={400}
+              height={70}
+              className="w-full rounded-lg border border-[var(--ochre-border)]"
+            />
+            <figcaption className="mt-1 text-center text-[10px] font-medium text-[var(--ochre-ink)]">
+              sumber: {c.tahukah.source}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
       {/* Ayo Mengingat Kembali */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
         <SectionBadge
           label="Ayo Mengingat Kembali"
-          title="Klasifikasi PLSV & Audit Kesalahan Langkah"
+          title="Klasifikasi PLSV &amp; Audit Kesalahan Langkah"
         />
         <PlsvClassifyBlock
-          items={LKS2_CONTENT.recallClassify}
+          items={c.recallClassify}
           values={answers}
           onChange={setAnswer}
         />
         <StepAuditCard
-          item={LKS2_CONTENT.recallErrorCase}
+          item={c.recallErrorCase}
           verdict={answers.l2_err_recall_v ?? ""}
           reason={answers.l2_err_recall_r ?? ""}
           onVerdictChange={(v) => setAnswer("l2_err_recall_v", v)}
@@ -129,16 +170,49 @@ export function Lks2Sheet({
         />
       </section>
 
-      {/* Ayo Mencari Tahu PLSV */}
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+      {/* Ayo Mencari Tahu (PLSV) — contoh terbimbing + latihan */}
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
         <SectionBadge
           label="Ayo Mencari Tahu (PLSV)"
-          title="Tentukan Himpunan Penyelesaian & Uji Substitusi"
+          title="Tentukan Himpunan Penyelesaian PLSV"
         />
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          {c.solveWorkedExample.prompt}
+        </p>
+
+        {/* Contoh terbimbing: y + 3 = 7 */}
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 p-4">
+          <div className="font-display text-sm font-bold text-[var(--ink)]">
+            Contoh:{" "}
+            <span className="font-mono">{c.solveWorkedExample.equation}</span>
+          </div>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-white p-3">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--cobalt)]">
+                Tahapan Penyelesaian
+              </div>
+              <ol className="mt-1.5 list-decimal space-y-1 pl-4 font-mono text-sm text-[var(--ink)]">
+                {c.solveWorkedExample.tahapan.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ol>
+            </div>
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-white p-3">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--emerald)]">
+                Bukti / Alasan
+              </div>
+              <ol className="mt-1.5 list-decimal space-y-1 pl-4 font-mono text-sm text-[var(--ink)]">
+                {c.solveWorkedExample.bukti.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+
         <div className="grid gap-4 md:grid-cols-2">
-          {LKS2_CONTENT.solvePractice.map((sp) => {
+          {c.solvePractice.map((sp) => {
             const val = answers[sp.id] ?? "";
-            const ok = isAcceptedMathAnswer(val, sp.acceptedAnswers);
             return (
               <div
                 key={sp.id}
@@ -166,22 +240,26 @@ export function Lks2Sheet({
         />
       </section>
 
-      {/* Ayo Berdiskusi PLSV */}
+      {/* Ayo Berdiskusi (PLSV) — audit langkah & masalah kontekstual */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
         <SectionBadge
           label="Ayo Berdiskusi (PLSV)"
-          title="Temukan Kesalahan Langkah & Selesaikan Masalah Kontekstual"
+          title="Periksa Langkah Penyelesaian & Masalah Kontekstual"
         />
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          1. Perhatikan penyelesaian persamaan linear satu variabel berikut!
+          Apakah setiap langkah penyelesaiannya benar? Jelaskan jawabanmu.
+        </p>
 
         <div className="space-y-3">
-          {LKS2_CONTENT.errorAuditCases.map((c) => (
+          {c.errorAuditCases.map((ac) => (
             <StepAuditCard
-              key={c.id}
-              item={c}
-              verdict={answers[`${c.id}_v`] ?? ""}
-              reason={answers[`${c.id}_r`] ?? ""}
-              onVerdictChange={(v) => setAnswer(`${c.id}_v`, v)}
-              onReasonChange={(r) => setAnswer(`${c.id}_r`, r)}
+              key={ac.id}
+              item={ac}
+              verdict={answers[`${ac.id}_v`] ?? ""}
+              reason={answers[`${ac.id}_r`] ?? ""}
+              onVerdictChange={(v) => setAnswer(`${ac.id}_v`, v)}
+              onReasonChange={(r) => setAnswer(`${ac.id}_r`, r)}
             />
           ))}
         </div>
@@ -195,15 +273,21 @@ export function Lks2Sheet({
         {/* Soal 2: Jajargenjang 96 cm² */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/40 p-4">
           <div className="font-display text-sm font-bold text-[var(--ink)]">
-            Soal 2 · Jajargenjang dari Persegi Panjang (Luas 96 cm²)
+            2. Jajargenjang dari Persegi Panjang (Luas 96 cm²)
           </div>
           <div className="mt-2 grid items-center gap-4 md:grid-cols-12">
-            <div className="md:col-span-5 flex justify-center rounded-lg border border-[var(--border-subtle)] bg-white p-2">
-              <JajargenjangDiagram />
+            <div className="flex justify-center md:col-span-5">
+              <Image
+                src="/images/lkpd-l2-jajargenjang.png"
+                alt="Persegi panjang 16 cm dipotong pola segitiga siku-siku menjadi jajargenjang berlebar x"
+                width={337}
+                height={236}
+                className="w-full max-w-[240px] rounded-lg border border-[var(--border-subtle)] bg-white"
+              />
             </div>
             <div className="space-y-2 md:col-span-7">
               <p className="text-xs leading-relaxed text-[var(--ink)]">
-                {LKS2_CONTENT.contextualDiskusi.jajargenjang.prompt}
+                {c.contextualDiskusi.jajargenjang.prompt}
               </p>
               <div className="flex items-center gap-2">
                 <label
@@ -228,7 +312,7 @@ export function Lks2Sheet({
                 rows={2}
                 value={answers.lks2_jjg_work ?? ""}
                 onChange={(e) => setAnswer("lks2_jjg_work", e.target.value)}
-                placeholder="Tuliskan persamaan PLSV yang kamu temukan..."
+                placeholder="Tuliskan persamaan PLSV yang kamu temukan beserta langkah penyelesaian..."
                 className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs"
               />
             </div>
@@ -238,10 +322,10 @@ export function Lks2Sheet({
         {/* Soal 3: Bank Sampah Lestari */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/40 p-4 space-y-2">
           <div className="font-display text-sm font-bold text-[var(--ink)]">
-            Soal 3 · Bank Sampah Lestari Desa Makmur
+            3. Bank Sampah Lestari Desa Makmur
           </div>
           <p className="text-xs leading-relaxed text-[var(--ink)]">
-            {LKS2_CONTENT.contextualDiskusi.bankSampah.prompt}
+            {c.contextualDiskusi.bankSampah.prompt}
           </p>
           <div className="flex items-center gap-2">
             <label
@@ -269,62 +353,291 @@ export function Lks2Sheet({
         />
       </section>
 
-      {/* KONSEP PtLSV */}
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
+      {/* Ayo Mengamati! — perbedaan PLSV & PtLSV (dokumen hal. 172) */}
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
         <SectionBadge
-          label="Ayo Mengamati & Mencari Tahu · Konsep PtLSV"
-          title="Tanda Pertidaksamaan (<, >, ≤, ≥) & 3 Cara Penyajian Himpunan Penyelesaian"
+          label="Ayo Mengamati"
+          title="Perbedaan Persamaan &amp; Pertidaksamaan Linear Satu Variabel"
         />
 
-        {/* Alif matching */}
-        <div className="space-y-2.5">
-          <h4 className="font-display text-sm font-bold text-[var(--ink)]">
-            Pasangkan Pernyataan Nilai Ujian Alif dengan Bentuk PtLSV yang Tepat
-          </h4>
-          {LKS2_CONTENT.alifMatching.map((row) => {
-            const picked = answers[row.id] ?? "";
-            const ok = picked === row.expectedSymbol;
-            return (
-              <div
-                key={row.id}
-                className="rounded-lg border border-[var(--border)] bg-white p-3"
-              >
-                <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                  <p className="text-xs text-[var(--ink)] sm:text-sm">
-                    {row.sentence}
-                  </p>
-                  <div className="flex shrink-0 flex-wrap gap-1.5">
-                    {ALIF_OPTIONS.map((sym) => (
-                      <button
-                        key={sym}
-                        type="button"
-                        onClick={() => setAnswer(row.id, sym)}
-                        className={`rounded-md border px-2.5 py-1 font-mono text-xs font-bold transition ${
-                          picked === sym
-                            ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
-                            : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink)] hover:bg-[var(--cobalt-soft)]"
-                        }`}
-                      >
-                        {sym}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        {/* Tabel contoh PLSV vs PtLSV */}
+        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-[var(--surface-muted)] font-mono text-[11px] uppercase text-[var(--ink-subtle)]">
+              <tr>
+                <th className="px-3 py-2">Persamaan Linear Satu Variabel</th>
+                <th className="border-l border-[var(--border-subtle)] px-3 py-2">
+                  Pertidaksamaan Linear Satu Variabel
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)] font-mono text-[var(--ink)]">
+              {c.observe.plsvVsPtlsv.map((row) => (
+                <tr key={row.plsv}>
+                  <td className="px-3 py-2">{row.plsv}</td>
+                  <td className="border-l border-[var(--border-subtle)] px-3 py-2">
+                    {row.ptlsv}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <textarea
+          rows={2}
+          value={answers.lks2_observe_diff ?? ""}
+          onChange={(e) => setAnswer("lks2_observe_diff", e.target.value)}
+          placeholder="Tuliskan pendapatmu tentang perbedaan persamaan dan pertidaksamaan linear satu variabel..."
+          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)]"
+        />
+
+        {/* Tabel perbandingan himpunan penyelesaian */}
+        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-[var(--surface-muted)] font-mono text-[11px] uppercase text-[var(--ink-subtle)]">
+              <tr>
+                <th className="px-3 py-2">Persamaan Linear Satu Variabel</th>
+                <th className="border-l border-[var(--border-subtle)] px-3 py-2">
+                  Pertidaksamaan Linear Satu Variabel
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              <tr className="font-mono text-[var(--ink)]">
+                <td className="px-3 py-2">x = 7</td>
+                <td className="border-l border-[var(--border-subtle)] px-3 py-2">
+                  x ≤ 7
+                </td>
+              </tr>
+              <tr className="align-top">
+                <td className="px-3 py-2 text-[var(--ink-muted)]">
+                  <span className="font-mono font-bold text-[var(--ink)]">
+                    Himpunan Penyelesaian{" "}
+                  </span>
+                  <br />
+                  {c.observe.hpPlsv}
+                </td>
+                <td className="border-l border-[var(--border-subtle)] px-3 py-2 text-[var(--ink-muted)]">
+                  <span className="font-mono font-bold text-[var(--ink)]">
+                    Himpunan Penyelesaian{" "}
+                  </span>
+                  <br />
+                  {c.observe.hpPtlsv}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <textarea
+          rows={2}
+          value={answers.lks2_hp_diff ?? ""}
+          onChange={(e) => setAnswer("lks2_hp_diff", e.target.value)}
+          placeholder="Tuliskan pendapatmu tentang perbedaan himpunan penyelesaian..."
+          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)]"
+        />
+
+        <YesNoChecklist
+          items={c.observe.statements}
+          values={answers}
+          onChange={setAnswer}
+        />
+        <GroupKirim
+          groupId="observe"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
+      </section>
+
+      {/* Ayo Mencari Tahu (PtLSV) — uraian + matching Alif + HP (dokumen hal. 173) */}
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
+        <SectionBadge
+          label="Ayo Mencari Tahu (PtLSV)"
+          title="Kalimat PtLSV, Simbol, &amp; Himpunan Penyelesaian"
+        />
+
+        {/* Uraian contoh */}
+        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
+              <tr>
+                <th className="px-3 py-2">Kalimat</th>
+                <th className="px-3 py-2">Pertidaksamaan Linear Satu Variabel</th>
+                <th className="px-3 py-2">Himpunan Penyelesaian</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {c.observeSentenceExamples.map((row) => (
+                <tr key={row.ptlsv}>
+                  <td className="px-3 py-2 text-[var(--ink)]">{row.sentence}</td>
+                  <td className="px-3 py-2 font-mono text-[var(--ink)]">
+                    {row.ptlsv}
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[var(--ink-muted)]">
+                    {row.hp}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
+        {/* Matching Alif */}
+        <h4 className="font-display text-sm font-bold text-[var(--ink)]">
+          Perhatikan kalimat-kalimat berikut, kemudian pasangkanlah kalimat
+          tersebut dengan bentuk pertidaksamaan linear satu variabel yang
+          sesuai.
+        </h4>
+        {c.alifMatching.map((row) => {
+          const picked = answers[row.id] ?? "";
+          return (
+            <div
+              key={row.id}
+              className="rounded-lg border border-[var(--border)] bg-white p-3"
+            >
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <p className="text-xs text-[var(--ink)] sm:text-sm">
+                  {row.sentence}
+                </p>
+                <div className="flex shrink-0 flex-wrap gap-1.5">
+                  {ALIF_OPTIONS.map((sym) => (
+                    <button
+                      key={sym}
+                      type="button"
+                      onClick={() => setAnswer(row.id, sym)}
+                      className={`rounded-md border px-2.5 py-1 font-mono text-xs font-bold transition ${
+                        picked === sym
+                          ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                          : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink)] hover:bg-[var(--cobalt-soft)]"
+                      }`}
+                    >
+                      {sym}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        {/* Himpunan Penyelesaian dari pasangan Alif */}
+        <h4 className="font-display text-sm font-bold text-[var(--ink)]">
+          Tentukan himpunan penyelesaian dari pertidaksamaan yang telah kalian
+          pasangkan.
+        </h4>
+        <div className="overflow-hidden rounded-lg border border-[var(--border)]">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
+                <tr>
+                  <th className="px-3 py-2">Kalimat</th>
+                  <th className="px-3 py-2">PtLSV</th>
+                  <th className="px-3 py-2">Himpunan Penyelesaian</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {c.alifMatching.map((row) => (
+                  <tr key={row.id}>
+                    <td className="px-3 py-2 text-[var(--ink)]">
+                      {row.sentence}
+                    </td>
+                    <td className="px-3 py-2 font-mono text-[var(--ink-muted)]">
+                      {answers[row.id] || "…"}
+                    </td>
+                    <td className="px-3 py-2">
+                      <input
+                        type="text"
+                        value={answers[`${row.id}_hp`] ?? ""}
+                        onChange={(e) => setAnswer(`${row.id}_hp`, e.target.value)}
+                        placeholder="{…, 81, 82, …}"
+                        className="w-full min-w-[9rem] rounded border border-[var(--border)] bg-white px-2 py-1 font-mono text-xs"
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
         <GroupKirim
           groupId="alif"
           answers={answers}
           onSubmitGroup={onSubmitGroup}
           sentGroups={sentGroups}
         />
+      </section>
 
-        {/* Inequality signs checklist */}
+      {/* Ayo Mengamati (3 Cara Penyajian) — dokumen hal. 174–175 */}
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
+        <SectionBadge
+          label="Ayo Mengamati (3 Cara Penyajian)"
+          title="Notasi Interval, Notasi Pembentuk Himpunan &amp; Garis Bilangan"
+        />
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          Perhatikan uraian berikut! Terdapat beberapa cara untuk menyatakan
+          himpunan penyelesaian sebuah pertidaksamaan linear satu variabel
+          yakni notasi interval, notasi pembentuk himpunan, dan garis bilangan.
+          Perhatikan tabel berikut.
+        </p>
+
+        {/* Tabel ilustasi 3 cara */}
+        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
+              <tr>
+                <th className="px-3 py-2">Pertidaksamaan</th>
+                <th className="px-3 py-2">Himpunan Penyelesaian</th>
+                <th className="px-3 py-2">Notasi Interval</th>
+                <th className="px-3 py-2">Notasi Pembentuk Himpunan</th>
+                <th className="px-3 py-2">Garis Bilangan</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {c.intervalTable.map((row) => (
+                <tr key={row.inequality} className="align-middle">
+                  <td className="px-3 py-2 font-mono font-bold text-[var(--ink)]">
+                    {row.inequality}
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[var(--ink)]">
+                    {row.hp}
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[var(--ink)]">
+                    {row.interval}
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[var(--ink)]">
+                    {row.setBuilder}
+                  </td>
+                  <td className="px-3 py-2">
+                    <Image
+                      src={row.image}
+                      alt={row.alt}
+                      width={row.image.includes("nb-ge") ? 390 : row.image.includes("nb-g") ? 382 : row.image.includes("nb-le") ? 379 : 399}
+                      height={60}
+                      className="h-8 w-auto"
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <textarea
+          rows={2}
+          value={answers.lks2_interval_diff ?? ""}
+          onChange={(e) => setAnswer("lks2_interval_diff", e.target.value)}
+          placeholder="Tuliskan pendapatmu: apa perbedaan yang nampak dari tabel di atas?"
+          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)]"
+        />
+        <GroupKirim
+          groupId="intervaldiff"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
+
+        {/* Pernyataan tanda pertidaksamaan */}
         <YesNoChecklist
-          items={LKS2_CONTENT.inequalitySignChecks}
+          items={c.inequalitySignChecks}
           values={answers}
           onChange={setAnswer}
         />
@@ -335,62 +648,55 @@ export function Lks2Sheet({
           sentGroups={sentGroups}
         />
 
-        {/* 3 Cara Penyajian HP */}
-        <div>
-          <h4 className="mb-2 font-display text-sm font-bold text-[var(--ink)]">
-            Tabel Penyajian Himpunan Penyelesaian PtLSV (3 Cara: Interval,
-            Pembentuk Himpunan, Garis Bilangan)
-          </h4>
-          <div className="space-y-3">
-            {LKS2_CONTENT.representationPractice.map((rep) => (
-              <div
-                key={rep.id}
-                className="grid items-center gap-3 rounded-xl border border-[var(--border)] bg-white p-3.5 md:grid-cols-12"
-              >
-                <div className="md:col-span-2">
-                  <span className="inline-block rounded-md bg-[var(--cobalt-soft)] px-2.5 py-1 font-mono text-sm font-bold text-[var(--cobalt)]">
-                    {rep.inequality}
-                  </span>
+        {/* Latihan 4 pertidaksamaan */}
+        <h4 className="font-display text-sm font-bold text-[var(--ink)]">
+          Tentukanlah himpunan penyelesaian pertidaksamaan linear satu variabel
+          berikut. Kemudian, nyatakanlah himpunan penyelesaian tersebut dalam
+          bentuk notasi interval, notasi pembentuk himpunan dan garis bilangan.
+        </h4>
+        <div className="space-y-3">
+          {c.representationPractice.map((rep) => (
+            <div
+              key={rep.id}
+              className="grid items-center gap-3 rounded-xl border border-[var(--border)] bg-white p-3.5 md:grid-cols-12"
+            >
+              <div className="md:col-span-3">
+                <span className="inline-block rounded-md bg-[var(--cobalt-soft)] px-2.5 py-1 font-mono text-sm font-bold text-[var(--cobalt)]">
+                  {rep.inequality}
+                </span>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2 md:col-span-9">
+                <div>
+                  <label className="block font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
+                    Notasi Interval
+                  </label>
+                  <input
+                    type="text"
+                    value={answers[`${rep.id}_int`] ?? ""}
+                    onChange={(e) =>
+                      setAnswer(`${rep.id}_int`, e.target.value)
+                    }
+                    placeholder="misal: [8, ∞)"
+                    className="mt-1 w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
+                  />
                 </div>
-                <div className="grid gap-2 sm:grid-cols-2 md:col-span-6">
-                  <div>
-                    <label className="block font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
-                      Notasi Interval
-                    </label>
-                    <input
-                      type="text"
-                      value={answers[`${rep.id}_int`] ?? ""}
-                      onChange={(e) =>
-                        setAnswer(`${rep.id}_int`, e.target.value)
-                      }
-                      placeholder="misal: [8, ∞)"
-                      className="mt-1 w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
-                      Pembentuk Himpunan
-                    </label>
-                    <input
-                      type="text"
-                      value={answers[`${rep.id}_set`] ?? ""}
-                      onChange={(e) =>
-                        setAnswer(`${rep.id}_set`, e.target.value)
-                      }
-                      placeholder="misal: {x | x ≥ 8}"
-                      className="mt-1 w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
-                    />
-                  </div>
-                </div>
-                <div className="md:col-span-4 flex flex-col items-center">
-                  <NumberLineSvg
-                    boundaryLabel={rep.boundaryLabel}
-                    op={rep.op}
+                <div>
+                  <label className="block font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
+                    Pembentuk Himpunan
+                  </label>
+                  <input
+                    type="text"
+                    value={answers[`${rep.id}_set`] ?? ""}
+                    onChange={(e) =>
+                      setAnswer(`${rep.id}_set`, e.target.value)
+                    }
+                    placeholder="misal: {x | x ≥ 8}"
+                    className="mt-1 w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
                   />
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
         <GroupKirim
           groupId="representations"
@@ -400,62 +706,114 @@ export function Lks2Sheet({
         />
       </section>
 
-      {/* Ayo Berdiskusi PtLSV: Kutub Utara, Segitiga, Keliling */}
+      {/* Ayo Berdiskusi (PtLSV) — contoh & memodelkan fenomena (dokumen hal. 175–176) */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
         <SectionBadge
           label="Ayo Berdiskusi (PtLSV)"
-          title="Memodelkan Fenomena Es Kutub Utara & Bangun Geometri"
+          title="Menuliskan &amp; Memodelkan Pertidaksamaan"
         />
 
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)]/50 p-4">
-          <div className="font-display text-sm font-bold text-[var(--ink)]">
-            Fenomena Es Abadi Kutub Utara (Data NSIDC)
-          </div>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">
-            {LKS2_CONTENT.arcticAndGeometry.arcticStory}
+        {/* Q1: satu contoh PtLSV */}
+        <div className="space-y-2">
+          <p className="text-sm leading-relaxed text-[var(--ink)]">
+            <span className="font-display font-bold">1. </span>
+            {c.ptlsvExamplePrompt}
           </p>
           <textarea
-            rows={2}
+            rows={3}
+            value={answers.lks2_ptlsv_example ?? ""}
+            onChange={(e) => setAnswer("lks2_ptlsv_example", e.target.value)}
+            placeholder="Contoh PtLSV: ...&#10;Himpunan penyelesaian: ...&#10;Cara penyajian lain: ..."
+            className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)]"
+          />
+        </div>
+        <GroupKirim
+          groupId="example"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
+
+        {/* Q2: Es Kutub Utara */}
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)]/50 p-4">
+          <div className="font-display text-sm font-bold text-[var(--ink)]">
+            2. Es Abadi di Kutub Utara (Data NSIDC)
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">
+            {c.arcticAndGeometry.arcticStory}
+          </p>
+          <textarea
+            rows={3}
             value={answers.lks2_arctic ?? ""}
             onChange={(e) => setAnswer("lks2_arctic", e.target.value)}
-            placeholder="Tuliskan kalimat matematika PtLSV yang ditemukan pada berita di atas..."
+            placeholder="Temukanlah pertidaksamaan linear satu variabel yang dapat dibentuk dari cerita di atas..."
             className="mt-2.5 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs"
           />
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {/* Segitiga */}
-          <div className="rounded-xl border border-[var(--border)] bg-white p-4 space-y-2.5">
-            <div className="flex justify-center">
-              <SegitigaPtLsvDiagram />
+        {/* Q3: Geometri */}
+        <div>
+          <p className="text-sm leading-relaxed text-[var(--ink)]">
+            <span className="font-display font-bold">3. </span>
+            Nyatakanlah permasalahan matematika berikut dalam bentuk
+            pertidaksamaan linear satu variabel.
+          </p>
+          <div className="mt-2 grid gap-4 md:grid-cols-2">
+            {/* Segitiga */}
+            <div className="rounded-xl border border-[var(--border)] bg-white p-4 space-y-2.5">
+              <div className="flex justify-center">
+                <Image
+                  src="/images/lkpd-l2-segitiga.png"
+                  alt="Segitiga dengan alas 10 cm dan tinggi x cm"
+                  width={222}
+                  height={165}
+                  className="h-32 w-auto"
+                />
+              </div>
+              <div>
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ink-subtle)]">
+                  Masalah — Segitiga
+                </div>
+                <p className="mt-0.5 text-xs font-medium text-[var(--ink)]">
+                  {c.arcticAndGeometry.trianglePrompt}
+                </p>
+              </div>
+              <input
+                type="text"
+                value={answers.lks2_tri ?? ""}
+                onChange={(e) => setAnswer("lks2_tri", e.target.value)}
+                placeholder="Tuliskan bentuk PtLSV..."
+                className="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 font-mono text-xs"
+              />
             </div>
-            <p className="text-xs font-medium text-[var(--ink)]">
-              {LKS2_CONTENT.arcticAndGeometry.trianglePrompt}
-            </p>
-            <input
-              type="text"
-              value={answers.lks2_tri ?? ""}
-              onChange={(e) => setAnswer("lks2_tri", e.target.value)}
-              placeholder="Tuliskan bentuk PtLSV..."
-              className="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 font-mono text-xs"
-            />
-          </div>
 
-          {/* Keliling Bangun */}
-          <div className="rounded-xl border border-[var(--border)] bg-white p-4 space-y-2.5">
-            <div className="flex justify-center">
-              <KelilingBangunDiagram />
+            {/* Keliling Bangun */}
+            <div className="rounded-xl border border-[var(--border)] bg-white p-4 space-y-2.5">
+              <div className="flex justify-center">
+                <Image
+                  src="/images/lkpd-l2-keliling.png"
+                  alt="Bangun (dua sisi bawah 8 cm) dengan empat sisi atas sepanjang w"
+                  width={214}
+                  height={166}
+                  className="h-32 w-auto"
+                />
+              </div>
+              <div>
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ink-subtle)]">
+                  Masalah — Keliling Bangun
+                </div>
+                <p className="mt-0.5 text-xs font-medium text-[var(--ink)]">
+                  {c.arcticAndGeometry.perimeterPrompt}
+                </p>
+              </div>
+              <input
+                type="text"
+                value={answers.lks2_perim ?? ""}
+                onChange={(e) => setAnswer("lks2_perim", e.target.value)}
+                placeholder="Tuliskan bentuk PtLSV..."
+                className="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 font-mono text-xs"
+              />
             </div>
-            <p className="text-xs font-medium text-[var(--ink)]">
-              {LKS2_CONTENT.arcticAndGeometry.perimeterPrompt}
-            </p>
-            <input
-              type="text"
-              value={answers.lks2_perim ?? ""}
-              onChange={(e) => setAnswer("lks2_perim", e.target.value)}
-              placeholder="Tuliskan bentuk PtLSV..."
-              className="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 font-mono text-xs"
-            />
           </div>
         </div>
         <GroupKirim

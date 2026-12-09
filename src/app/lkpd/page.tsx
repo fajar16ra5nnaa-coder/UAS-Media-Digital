@@ -107,6 +107,10 @@ function computeLksScore(lks: LksNumber, ans: Record<string, string>): number {
       total++;
       if (ans[isc.id] === isc.expected) correct++;
     }
+    for (const obs of LKS2_CONTENT.observe.statements) {
+      total++;
+      if (ans[obs.id] === obs.expected) correct++;
+    }
     total++;
     if (
       isAcceptedMathAnswer(

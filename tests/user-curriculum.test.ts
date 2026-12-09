@@ -135,3 +135,40 @@ describe("Panel Guru — tinjauan LKPD lengkap (buildLkpdReview)", () => {
     expect(kesimpulan?.status).toBe("review");
   });
 });
+
+describe("LKS 2 — kelengkapan LKPD_GROUPS & review (full PDF)", () => {
+  it("registry LKS 2 memuat grup observe, intervaldiff, example, alif HP", async () => {
+    const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
+    const ids = LKPD_GROUPS[2].map((g) => g.id);
+    expect(ids).toContain("observe");
+    expect(ids).toContain("intervaldiff");
+    expect(ids).toContain("example");
+    expect(ids).toContain("alif");
+    const alif = LKPD_GROUPS[2].find((g) => g.id === "alif")!;
+    expect(alif.keys).toEqual(
+      expect.arrayContaining(["alif1", "alif2", "alif3", "alif4", "alif1_hp", "alif2_hp", "alif3_hp", "alif4_hp"]),
+    );
+    expect(LKPD_GROUPS[2].find((g) => g.id === "example")!.keys).toEqual([
+      "lks2_ptlsv_example",
+    ]);
+  });
+
+  it("review LKS 2 memberi status benar/salah/tinjau yang tepat", async () => {
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const groups = buildLkpdReview(2, {
+      observe_plsv: "ya",
+      observe_ptlsv: "tidak",
+      l2s1: "p=-3",
+      alif1_hp: "{81, 82, ...}",
+      lks2_ptlsv_example: "x ≤ 75",
+      lks2_observe_diff: "persamaan pakai =, pertidaksamaan pakai tanda lain",
+    });
+    const items = groups.flatMap((g) => g.items);
+    expect(items.find((i) => i.key === "observe_plsv")?.status).toBe("correct");
+    expect(items.find((i) => i.key === "observe_ptlsv")?.status).toBe("wrong");
+    expect(items.find((i) => i.key === "l2s1")?.status).toBe("correct");
+    expect(items.find((i) => i.key === "alif1_hp")?.status).toBe("review");
+    expect(items.find((i) => i.key === "lks2_ptlsv_example")?.status).toBe("review");
+    expect(items.find((i) => i.key === "lks2_observe_diff")?.status).toBe("review");
+  });
+});
