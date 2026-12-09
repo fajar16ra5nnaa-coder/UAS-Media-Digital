@@ -985,44 +985,6 @@ export function Lks1Sheet({
             setimbang!
           </p>
           <NeracaDragDrop />
-          <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
-            <div className="font-display text-sm font-bold text-[var(--ink)]">
-              Tentukan berat 1 kotak (x) pada neraca 2x + 3 = 4 + x
-            </div>
-            <p className="mt-1 text-xs text-[var(--ink-muted)]">
-              Ambil 1 kotak (x) dari kedua piringan, lalu ambil 3 bandul dari
-              kedua piringan agar tetap setimbang!
-            </p>
-            <div className="mt-2.5 flex items-center gap-2">
-              <label
-                htmlFor="lks1_neraca_x"
-                className="font-mono text-xs font-bold text-[var(--ink)]"
-              >
-                Nilai x =
-              </label>
-              <input
-                id="lks1_neraca_x"
-                type="text"
-                value={answers.lks1_neraca_x ?? ""}
-                onChange={(e) => setAnswer("lks1_neraca_x", e.target.value)}
-                placeholder="angka"
-                className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm focus:border-[var(--cobalt)] focus:outline-none"
-              />
-              <span className="text-xs text-[var(--ink-muted)]">bandul</span>
-            </div>
-            {checked && (
-              <div
-                className={`mt-2 rounded-md p-2 text-xs ${
-                  isAcceptedMathAnswer(answers.lks1_neraca_x ?? "", ["1", "x=1"])
-                    ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                    : "bg-[var(--vermilion-soft)] text-[var(--vermilion)]"
-                }`}
-              >
-                <strong>Kunci: x = 1 bandul.</strong> 2x + 3 = 4 + x ↔ x + 3 =
-                4 ↔ x = 1. Himpunan penyelesaian = {"{1}"}.
-              </div>
-            )}
-          </div>
         </div>
 
         {/* Menuju contoh bola basket (dokumen hal. 166) */}

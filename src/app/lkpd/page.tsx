@@ -82,8 +82,6 @@ function computeLksScore(
       total++;
       if (ans[c.id] === (c.isPlsv ? "plsv" : "bukan")) correct++;
     }
-    total++;
-    if (isAcceptedMathAnswer(ans.lks1_neraca_x ?? "", ["1", "x=1"])) correct++;
   } else if (lks === 2) {
     for (const c of LKS2_CONTENT.recallClassify) {
       total++;

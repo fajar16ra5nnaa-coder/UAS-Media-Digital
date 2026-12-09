@@ -128,6 +128,11 @@ export function NeracaDragDrop() {
 
   const anyMoved = pieces.some((p) => p.loc !== "tray");
 
+  // Timbangan miring jika jumlah potongan kedua piringan berbeda
+  // (sisi dengan lebih banyak potongan dianggap lebih berat).
+  const diff = left.length - right.length;
+  const angle = diff === 0 ? 0 : Math.max(-8, Math.min(8, -diff * 2.5));
+
   function moveTo(id: string, loc: PieceLoc) {
     setPieces((prev) =>
       prev.map((p) => (p.id === id ? { ...p, loc } : p))
@@ -213,53 +218,96 @@ export function NeracaDragDrop() {
 
   return (
     <div className="space-y-3">
-      {/* Neraca + dua piringan sebagai area letak */}
-      <div className="relative mx-auto w-full max-w-[340px]">
-        <Image
-          src="/images/neraca-kosong.png"
-          alt="Neraca kosong: seret kotak dan bandul ke piringan kiri dan kanan"
-          width={187}
-          height={138}
-          draggable={false}
-          className="pointer-events-none h-auto w-full select-none"
-        />
-        <div
-          ref={leftRef}
-          className="absolute flex items-end justify-center gap-1.5"
-          style={{ left: "1%", top: "36%", width: "46%", height: "46%" }}
+      {/* Neraca: tiang & alas diam, lengan + piringan ikut miring */}
+      <div
+        className="relative mx-auto w-full max-w-[340px]"
+        style={{ aspectRatio: "187 / 138" }}
+      >
+        <svg
+          viewBox="0 0 187 138"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden="true"
         >
-          {left.filter((p) => p.type === "box").length > 0 && (
-            <div className="flex items-end gap-1">
-              {left
-                .filter((p) => p.type === "box")
-                .map(pieceButton)}
-            </div>
-          )}
-          {left.filter((p) => p.type === "weight").length > 0 && (
-            <WeightPyramid
-              weights={left.filter((p) => p.type === "weight")}
-              renderPiece={pieceButton}
-            />
-          )}
-        </div>
+          <g fill="#101828">
+            <path d="M87 40 L99 40 L98 76 Q102 88 98 100 L100 108 L86 108 L88 100 Q84 88 88 76 Z" />
+            <path d="M93 6 L97 16 Q100 21 97 25 L89 25 Q86 21 89 16 Z" />
+            <circle cx="93" cy="29" r="6" />
+            <path d="M70 112 Q70 108 76 108 L110 108 Q116 108 116 112 L116 122 L70 122 Z" />
+            <path d="M60 122 L126 122 Q132 122 132 128 L132 131 L54 131 L54 128 Q54 122 60 122 Z" />
+          </g>
+        </svg>
+
         <div
-          ref={rightRef}
-          className="absolute flex items-end justify-center gap-1.5"
-          style={{ right: "1%", top: "36%", width: "46%", height: "46%" }}
+          className="absolute inset-0 transition-transform duration-500 ease-out"
+          style={{
+            transform: `rotate(${angle}deg)`,
+            transformOrigin: "49.7% 23.9%",
+          }}
         >
-          {right.filter((p) => p.type === "box").length > 0 && (
-            <div className="flex items-end gap-1">
-              {right
-                .filter((p) => p.type === "box")
-                .map(pieceButton)}
-            </div>
-          )}
-          {right.filter((p) => p.type === "weight").length > 0 && (
-            <WeightPyramid
-              weights={right.filter((p) => p.type === "weight")}
-              renderPiece={pieceButton}
-            />
-          )}
+          <svg
+            viewBox="0 0 187 138"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            aria-hidden="true"
+          >
+            <g fill="#101828" stroke="#101828">
+              <path
+                d="M36 42 Q93 27 150 42"
+                fill="none"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+              <circle cx="36" cy="42" r="4" />
+              <circle cx="150" cy="42" r="4" />
+              <path d="M37 42 L18 104 M37 42 L73 104" fill="none" strokeWidth="2.5" />
+              <path
+                d="M149 42 L113 104 M149 42 L168 104"
+                fill="none"
+                strokeWidth="2.5"
+              />
+              <path d="M12 104 A32 16 0 0 0 76 104 Z" />
+              <path d="M110 104 A32 16 0 0 0 174 104 Z" />
+            </g>
+          </svg>
+
+          <div
+            ref={leftRef}
+            className="absolute flex items-end justify-center gap-1.5"
+            style={{ left: "6%", top: "45%", width: "35%", height: "30%" }}
+          >
+            {left.filter((p) => p.type === "box").length > 0 && (
+              <div className="flex items-end gap-1">
+                {left
+                  .filter((p) => p.type === "box")
+                  .map(pieceButton)}
+              </div>
+            )}
+            {left.filter((p) => p.type === "weight").length > 0 && (
+              <WeightPyramid
+                weights={left.filter((p) => p.type === "weight")}
+                renderPiece={pieceButton}
+              />
+            )}
+          </div>
+
+          <div
+            ref={rightRef}
+            className="absolute flex items-end justify-center gap-1.5"
+            style={{ right: "6%", top: "45%", width: "35%", height: "30%" }}
+          >
+            {right.filter((p) => p.type === "box").length > 0 && (
+              <div className="flex items-end gap-1">
+                {right
+                  .filter((p) => p.type === "box")
+                  .map(pieceButton)}
+              </div>
+            )}
+            {right.filter((p) => p.type === "weight").length > 0 && (
+              <WeightPyramid
+                weights={right.filter((p) => p.type === "weight")}
+                renderPiece={pieceButton}
+              />
+            )}
+          </div>
         </div>
       </div>
 
