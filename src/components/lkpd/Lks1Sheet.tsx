@@ -18,6 +18,7 @@ import {
   isAcceptedMathAnswer,
 } from "@/lib/content/lkpd-user-content";
 import {
+  HintLadder,
   ReflectionBlock,
   SectionBadge,
   YesNoChecklist,
@@ -46,6 +47,48 @@ function OpinionInput({
     />
   );
 }
+
+const TABLE_HINTS = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Mengenal kalimat terbuka dan tertutup",
+    body: "Kalimat terbuka masih memuat variabel (seperti x atau y), sehingga nilai kebenarannya belum dapat ditentukan. Kalimat tertutup sudah tidak memuat variabel dan pasti bernilai benar atau salah.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Mengubah pernyataan menjadi kalimat matematika",
+    body: "Tulis pernyataan sebagai kalimat matematika, tentukan variabelnya, lalu ganti variabel dengan bilangan untuk membuat dua kalimat tertutup: satu yang bernilai benar dan satu yang bernilai salah.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Contoh Langkah Utuh",
+    title: "Contoh satu baris lengkap",
+    body: "“Enam dikurangi suatu bilangan x menghasilkan 2” menjadi kalimat terbuka 6 − x = 2 dengan variabel x. Jika x = 4, kalimat tertutupnya 6 − 4 = 2 bernilai benar; jika x = 5, kalimat 6 − 5 = 2 bernilai salah.",
+  },
+];
+
+const NERACA_HINTS = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Makna neraca setimbang",
+    body: "Neraca setimbang berarti berat kedua piringannya sama. Kotak mewakili variabel x dan bandul mewakili bilangan 1.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Memisahkan kedua ruas",
+    body: "Pisahkan persamaan menjadi ruas kiri dan ruas kanan. Ruas kiri 2x + 3 berarti 2 kotak dan 3 bandul; ruas kanan 4 + x berarti 4 bandul dan 1 kotak.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Contoh Langkah Utuh",
+    title: "Contoh susunan yang benar",
+    body: "Letakkan 2 kotak dan 3 bandul di piringan kiri, lalu 1 kotak dan 4 bandul di piringan kanan. Jika timbangan seimbang, susunan itu menggambarkan persamaan 2x + 3 = 4 + x.",
+  },
+];
 
 const RECALL_LETTERS = ["a", "b"] as const;
 
@@ -731,6 +774,7 @@ export function Lks1Sheet({
               </tbody>
             </table>
           </div>
+          <HintLadder title="Scaffolding: Melengkapi Tabel Pernyataan" tiers={TABLE_HINTS} />
         </div>
 
         {/* Kotak pernyataan 2 */}
@@ -985,6 +1029,7 @@ export function Lks1Sheet({
             setimbang!
           </p>
           <NeracaDragDrop />
+          <HintLadder title="Scaffolding: Mengilustrasikan Neraca Setimbang" tiers={NERACA_HINTS} />
         </div>
 
         {/* Menuju contoh bola basket (dokumen hal. 166) */}
