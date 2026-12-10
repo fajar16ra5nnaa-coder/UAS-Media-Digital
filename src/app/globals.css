@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #F4F6F8;
+  --surface: #FFFFFF;
+  --surface-subtle: #EDF1F5;
+  --surface-muted: #F1F4F8;
+  --ink: #101828;
+  --ink-muted: #475467;
+  --ink-subtle: #667085;
+  --border: #D5DDE5;
+  --border-subtle: #E4EAF0;
+  --border-strong: #98A6B8;
+
+  --cobalt: #1D4ED8;
+  --cobalt-hover: #153AA3;
+  --cobalt-dark: #153AA3;
+  --cobalt-soft: #EBF2FE;
+
+  --emerald: #0D7A5F;
+  --emerald-dark: #085A45;
+  --emerald-soft: #E6F6F1;
+
+  --vermilion: #C83E2B;
+  --vermilion-dark: #9B2C1D;
+  --vermilion-soft: #FDEEEB;
+
+  --ochre-bg: #FEF7E6;
+  --ochre-border: #EAB308;
+  --ochre-ink: #9A4A06;
+
+  --font-bricolage: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-ibm-plex-sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+@theme inline {
+  /* Hanya 2 font yang dipakai di seluruh web: Bricolage Grotesque + IBM Plex Sans.
+     Slot "mono" (angka/simbol matematika) diarahkan ke IBM Plex Sans dengan tabular-nums. */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-sans), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-math {
+  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp millimeter drafting paper texture reserved for math sandboxes */
+.math-grid-bg {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 40, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Tactile physical manipulative tiles (Mathigon/Desmos inspired bevel, not blurry drop-shadow) */
+.tile-x {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border: 1.5px solid #153AA3;
+  border-bottom-width: 4px;
+}
+
+.tile-neg-x {
+  background-color: #FDEEEB;
+  color: #9B2C1D;
+  border: 1.5px dashed #C83E2B;
+  border-bottom: 4px solid #C83E2B;
+}
+
+.tile-one {
+  background-color: #0D7A5F;
+  color: #FFFFFF;
+  border: 1.5px solid #085A45;
+  border-bottom-width: 4px;
+}
+
+.tile-neg-one {
+  background-color: #FFFFFF;
+  color: #9B2C1D;
+  border: 1.5px dashed #C83E2B;
+  border-bottom: 4px solid #C83E2B;
+}
+
+/* Subtle dot pattern for the class chat canvas */
+.chat-canvas-bg {
+  background-color: #ECEFF2;
+  background-image: radial-gradient(rgba(16, 24, 40, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Tactile primary action button */
+.btn-tactile {
+  transition: transform 100ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* RuasSetara profile illustration floats */
+@keyframes rs-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-rs-float { animation: rs-float 5s ease-in-out infinite; }
+.animate-rs-float-delayed { animation: rs-float 6.5s ease-in-out 1.2s infinite; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* PtLSV: paget ulang (refleksi terhadap 0) saat tanda BERBALIK karena ×/÷ bilangan negatif */
+@keyframes rs-flip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  45% {
+    transform: rotateX(180deg);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+.animate-rs-flip {
+  animation: rs-flip 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* RuasSetara: speech bubble komik — selaras dengan token situs */
+.rs-bubble {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 8px 11px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 2px 5px rgba(16, 24, 40, 0.08);
+}
+@media (min-width: 640px) {
+  .rs-bubble { font-size: 11px; padding: 10px 12px; }
+}
+.rs-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 13px;
+  height: 13px;
+  background: var(--surface);
+  border-right: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+  border-bottom-right-radius: 3px;
+}
+/* ekor mengarah ke dalam (ke arah dua anak) */
+.rs-bubble--left::before {
+  right: 16px;
+  transform: rotate(45deg);
+}
+.rs-bubble--right::before {
+  left: 16px;
+  transform: rotate(45deg);
+}
