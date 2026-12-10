@@ -328,68 +328,136 @@ export function Lks2Sheet({
         />
       </section>
 
-      {/* Ayo Mencari Tahu (PLSV) — contoh terbimbing + latihan */}
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
+      {/* Ayo Mencari Tahu! — dokumen asli hal. 170: tabel Persamaan | Tahapan | Penyelesaian | Bukti/Alasan */}
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
         <SectionBadge
-          label="Ayo Mencari Tahu (PLSV)"
-          title="Tentukan Himpunan Penyelesaian PLSV"
+          label="Ayo Mencari Tahu"
+          title="Tentukan Himpunan Penyelesaian Persamaan"
         />
         <p className="text-sm leading-relaxed text-[var(--ink)]">
           {c.solveWorkedExample.prompt}
         </p>
 
-        {/* Contoh terbimbing: y + 3 = 7 */}
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 p-4">
-          <div className="font-display text-sm font-bold text-[var(--ink)]">
-            Contoh:{" "}
-            <span className="font-mono">{c.solveWorkedExample.equation}</span>
-          </div>
-          <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-[var(--border-subtle)] bg-white p-3">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--cobalt)]">
-                Tahapan Penyelesaian
-              </div>
-              <ol className="mt-1.5 list-decimal space-y-1 pl-4 font-mono text-sm text-[var(--ink)]">
-                {c.solveWorkedExample.tahapan.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ol>
-            </div>
-            <div className="rounded-lg border border-[var(--border-subtle)] bg-white p-3">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--emerald)]">
-                Bukti / Alasan
-              </div>
-              <ol className="mt-1.5 list-decimal space-y-1 pl-4 font-mono text-sm text-[var(--ink)]">
-                {c.solveWorkedExample.bukti.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ol>
-            </div>
+        <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-xs">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[46rem] text-xs">
+              <thead>
+                <tr className="bg-[var(--surface-muted)] font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
+                  <th className="w-[16%] px-3 py-2 text-center">Persamaan</th>
+                  <th className="border-l border-[var(--border-subtle)] px-3 py-2 text-center">
+                    Tahapan
+                  </th>
+                  <th className="w-[17%] border-l border-[var(--border-subtle)] px-3 py-2 text-center">
+                    Penyelesaian
+                  </th>
+                  <th className="w-[24%] border-l border-[var(--border-subtle)] px-3 py-2 text-center">
+                    Bukti / Alasan
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {/* Contoh y + 3 = 7 (terbimbing) */}
+                <tr className="align-middle bg-[var(--cobalt-soft)]/25">
+                  <td className="px-3 py-3 text-center font-mono text-sm font-bold text-[var(--ink)]">
+                    {c.solveWorkedExample.equation}
+                  </td>
+                  <td className="border-l border-[var(--border-subtle)] px-3 py-3 text-center font-mono text-[11px] leading-relaxed text-[var(--ink)]">
+                    {c.solveWorkedExample.tahapan.map((line, i) =>
+                      i === 1 ? (
+                        <div key={i}>
+                          y + 3
+                          <span className="font-bold text-[var(--vermilion)]">
+                            {" "}− 3
+                          </span>{" "}
+                          = 7
+                          <span className="font-bold text-[var(--vermilion)]">
+                            {" "}− 3
+                          </span>
+                        </div>
+                      ) : (
+                        <div key={i}>{line}</div>
+                      ),
+                    )}
+                  </td>
+                  <td className="border-l border-[var(--border-subtle)] px-3 py-3 text-center font-mono text-sm font-bold text-[var(--cobalt)]">
+                    y = 4
+                  </td>
+                  <td className="border-l border-[var(--border-subtle)] px-3 py-3 text-center font-mono text-[11px] leading-relaxed text-[var(--ink)]">
+                    {c.solveWorkedExample.bukti.map((line, i) => (
+                      <div
+                        key={i}
+                        className={
+                          line === "(benar)"
+                            ? "font-semibold text-[var(--emerald)]"
+                            : undefined
+                        }
+                      >
+                        {line}
+                      </div>
+                    ))}
+                  </td>
+                </tr>
+
+                {/* Latihan: siswa mengisi Tahapan, Penyelesaian, Bukti */}
+                {c.solvePractice.map((sp) => {
+                  const val = answers[sp.id] ?? "";
+                  return (
+                    <tr key={sp.id} className="align-stretch">
+                      <td className="px-3 py-3 text-center align-middle font-mono text-sm font-bold text-[var(--ink)]">
+                        {sp.equation}
+                      </td>
+                      <td className="border-l border-[var(--border-subtle)] p-2 align-top">
+                        <textarea
+                          rows={5}
+                          value={answers[`${sp.id}_tahapan`] ?? ""}
+                          onChange={(e) =>
+                            setAnswer(`${sp.id}_tahapan`, e.target.value)
+                          }
+                          placeholder="Tuliskan tahapan penyelesaianmu..."
+                          aria-label={`Tahapan penyelesaian ${sp.equation}`}
+                          className="h-full min-h-[6.5rem] w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                        />
+                      </td>
+                      <td className="border-l border-[var(--border-subtle)] p-2 align-middle">
+                        <input
+                          type="text"
+                          value={val}
+                          onChange={(e) => setAnswer(sp.id, e.target.value)}
+                          placeholder="nilai variabel..."
+                          aria-label={`Penyelesaian ${sp.equation}`}
+                          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-center font-mono text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                        />
+                      </td>
+                      <td className="border-l border-[var(--border-subtle)] p-2 align-top">
+                        <textarea
+                          rows={5}
+                          value={answers[`${sp.id}_bukti`] ?? ""}
+                          onChange={(e) =>
+                            setAnswer(`${sp.id}_bukti`, e.target.value)
+                          }
+                          placeholder="Uji substitusi / bukti..."
+                          aria-label={`Bukti ${sp.equation}`}
+                          className="h-full min-h-[6.5rem] w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                        />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {c.solvePractice.map((sp) => {
-            const val = answers[sp.id] ?? "";
-            return (
-              <div
-                key={sp.id}
-                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 p-4"
-              >
-                <div className="font-mono text-base font-bold text-[var(--ink)]">
-                  {sp.equation}
-                </div>
-                <input
-                  type="text"
-                  value={val}
-                  onChange={(e) => setAnswer(sp.id, e.target.value)}
-                  placeholder="Tulis nilai variabel..."
-                  className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 font-mono text-sm"
-                />
-              </div>
-            );
-          })}
-        </div>
+        {/* Kutipan Albert Einstein (dokumen hal. 170) */}
+        <figure className="mx-auto max-w-2xl rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] px-5 py-3 text-center">
+          <blockquote className="font-display text-sm font-bold italic leading-snug text-[var(--ochre-ink)]">
+            “Saya tidak memiliki bakat khusus. Saya hanya sangat ingin tahu.”
+          </blockquote>
+          <figcaption className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--ochre-ink)]/80">
+            Albert Einstein
+          </figcaption>
+        </figure>
+
         <GroupKirim
           groupId="practice"
           answers={answers}

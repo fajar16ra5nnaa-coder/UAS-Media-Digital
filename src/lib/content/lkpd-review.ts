@@ -345,13 +345,29 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
         pembahasan: c.recallErrorCase.expectedAnswerText,
       },
     ],
-    practice: c.solvePractice.map((sp) => ({
-      key: sp.id,
-      question: `Tentukan nilai variabel yang memenuhi: ${sp.equation}`,
-      grade: (a: string) => mathMatches(a, sp.acceptedAnswers),
-      correctAnswer: sp.canonicalAnswer,
-      pembahasan: sp.steps,
-    })),
+    practice: c.solvePractice.flatMap(
+      (sp): RawSpec[] => [
+        {
+          key: `${sp.id}_tahapan`,
+          question: `${sp.equation}\nTuliskan tahapan penyelesaianmu!`,
+          correctAnswer: sp.steps,
+          pembahasan: `Tahapan: ${sp.steps}`,
+        },
+        {
+          key: sp.id,
+          question: `${sp.equation}\nPenyelesaian (nilai variabel):`,
+          grade: (a: string) => mathMatches(a, sp.acceptedAnswers),
+          correctAnswer: sp.canonicalAnswer,
+          pembahasan: sp.steps,
+        },
+        {
+          key: `${sp.id}_bukti`,
+          question: `${sp.equation}\nBukti / uji substitusi:`,
+          correctAnswer: sp.steps,
+          pembahasan: `Uji substitusi: ${sp.steps}`,
+        },
+      ],
+    ),
     audit: c.errorAuditCases.flatMap((ac): RawSpec[] => {
       const lines = ac.steps.map((s) => stripMarkup(s.math)).join("\n");
       const expected = verdictFor(ac.isAllCorrect);

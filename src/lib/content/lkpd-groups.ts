@@ -119,7 +119,13 @@ export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
     {
       id: "practice",
       label: "Mencari Tahu PLSV",
-      keys: [...LKS2_CONTENT.solvePractice.map((s) => s.id)],
+      keys: [
+        ...LKS2_CONTENT.solvePractice.flatMap((s) => [
+          `${s.id}_tahapan`,
+          s.id,
+          `${s.id}_bukti`,
+        ]),
+      ],
     },
     { id: "audit", label: "Audit Kesalahan", keys: LKS2_ERROR_KEYS },
     {
@@ -322,6 +328,8 @@ function buildLks2Labels(): Record<string, string> {
   }
   for (const sp of LKS2_CONTENT.solvePractice) {
     map[sp.id] = `Nilai variabel: ${sp.equation}`;
+    map[`${sp.id}_tahapan`] = `Tahapan penyelesaian: ${sp.equation}`;
+    map[`${sp.id}_bukti`] = `Bukti / uji substitusi: ${sp.equation}`;
   }
   for (const c of LKS2_CONTENT.errorAuditCases) {
     map[`${c.id}_v`] = `${c.title} — Putusan (benar/salah)`;

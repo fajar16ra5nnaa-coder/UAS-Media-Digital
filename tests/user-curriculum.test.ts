@@ -201,3 +201,22 @@ describe("LKS 2 — Ayo Mengingat Kembali (sesuai dokumen hal. 170)", () => {
     expect(items.find((i) => i.key === "l2r1")?.status).toBe("correct");
   });
 });
+
+describe("LKS 2 — Ayo Mencari Tahu (tabel hal. 170)", () => {
+  it("grup practice memuat tahapan, penyelesaian, bukti per soal", async () => {
+    const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
+    const practice = LKPD_GROUPS[2].find((g) => g.id === "practice")!;
+    for (const k of ["l2s1", "l2s1_tahapan", "l2s1_bukti", "l2s2", "l2s2_tahapan", "l2s2_bukti"]) {
+      expect(practice.keys).toContain(k);
+    }
+  });
+
+  it("review LKS 2 mencakup tahapan/bukti sebagai tinjau manual + penyelesaian objektif", async () => {
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const groups = buildLkpdReview(2, { l2s1: "-3", l2s1_tahapan: "4p=-12", l2s1_bukti: "3(-3)+15=6" });
+    const items = groups.flatMap((g) => g.items);
+    expect(items.find((i) => i.key === "l2s1")?.status).toBe("correct");
+    expect(items.find((i) => i.key === "l2s1_tahapan")?.status).toBe("review");
+    expect(items.find((i) => i.key === "l2s1_bukti")?.status).toBe("review");
+  });
+});
