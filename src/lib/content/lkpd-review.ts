@@ -314,10 +314,18 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
       ...c.recallClassify.map(
         (i): RawSpec => ({
           key: i.id,
-          question: `Apakah ${i.expression} termasuk persamaan linear satu variabel (PLSV)?`,
+          question: `Apakah ${i.expression} termasuk persamaan linear satu variabel (PLSV)? Sebutkan alasanmu!`,
           grade: (a: string) => a.toLowerCase() === (i.isPlsv ? "plsv" : "bukan"),
           correctAnswer: i.isPlsv ? "PLSV" : "Bukan PLSV",
           pembahasan: i.explanation,
+        }),
+      ),
+      ...c.recallClassify.map(
+        (i): RawSpec => ({
+          key: `${i.id}_alasan`,
+          question: `${i.expression}\nSebutkan alasanmu!`,
+          correctAnswer: i.explanation,
+          pembahasan: `Referensi alasan: ${i.explanation}`,
         }),
       ),
       {

@@ -172,3 +172,32 @@ describe("LKS 2 — kelengkapan LKPD_GROUPS & review (full PDF)", () => {
     expect(items.find((i) => i.key === "lks2_observe_diff")?.status).toBe("review");
   });
 });
+
+describe("LKS 2 — Ayo Mengingat Kembali (sesuai dokumen hal. 170)", () => {
+  it("grup recall memuat kunci alasan per butir (a/b/c)", async () => {
+    const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
+    const recall = LKPD_GROUPS[2].find((g) => g.id === "recall")!;
+    for (const k of [
+      "l2r1",
+      "l2r2",
+      "l2r3",
+      "l2r1_alasan",
+      "l2r2_alasan",
+      "l2r3_alasan",
+      "l2_err_recall_v",
+      "l2_err_recall_r",
+    ]) {
+      expect(recall.keys).toContain(k);
+    }
+  });
+
+  it("review LKS 2 mencakup alasan sebagai tinjau manual dengan referensi", async () => {
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const groups = buildLkpdReview(2, { l2r1: "plsv", l2r1_alasan: "karena ada satu variabel pangkat 1 dan tanda =" });
+    const items = groups.flatMap((g) => g.items);
+    const alasan = items.find((i) => i.key === "l2r1_alasan");
+    expect(alasan?.status).toBe("review");
+    expect(alasan?.pembahasan).toContain("Referensi alasan");
+    expect(items.find((i) => i.key === "l2r1")?.status).toBe("correct");
+  });
+});

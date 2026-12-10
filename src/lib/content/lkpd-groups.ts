@@ -111,6 +111,7 @@ export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
       label: "Ayo Mengingat Kembali",
       keys: [
         ...LKS2_CONTENT.recallClassify.map((i) => i.id),
+        ...LKS2_CONTENT.recallClassify.map((i) => `${i.id}_alasan`),
         "l2_err_recall_v",
         "l2_err_recall_r",
       ],
@@ -317,6 +318,7 @@ function buildLks2Labels(): Record<string, string> {
   }
   for (const i of LKS2_CONTENT.recallClassify) {
     map[i.id] = `Termasuk PLSV atau bukan? ${i.expression}`;
+    map[`${i.id}_alasan`] = `Alasan: ${i.expression}`;
   }
   for (const sp of LKS2_CONTENT.solvePractice) {
     map[sp.id] = `Nilai variabel: ${sp.equation}`;

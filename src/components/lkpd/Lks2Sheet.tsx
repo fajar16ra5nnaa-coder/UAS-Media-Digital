@@ -7,7 +7,6 @@ import {
   LKS2_CONTENT,
 } from "@/lib/content/lkpd-user-content";
 import {
-  PlsvClassifyBlock,
   ReflectionBlock,
   SectionBadge,
   SendGroupButton,
@@ -144,24 +143,183 @@ export function Lks2Sheet({
         </div>
       </div>
 
-      {/* Ayo Mengingat Kembali */}
+      {/* Ayo Mengingat Kembali! — dokumen asli hal. 170 */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
         <SectionBadge
           label="Ayo Mengingat Kembali"
           title="Klasifikasi PLSV &amp; Audit Kesalahan Langkah"
         />
-        <PlsvClassifyBlock
-          items={c.recallClassify}
-          values={answers}
-          onChange={setAnswer}
-        />
-        <StepAuditCard
-          item={c.recallErrorCase}
-          verdict={answers.l2_err_recall_v ?? ""}
-          reason={answers.l2_err_recall_r ?? ""}
-          onVerdictChange={(v) => setAnswer("l2_err_recall_v", v)}
-          onReasonChange={(r) => setAnswer("l2_err_recall_r", r)}
-        />
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          Kalian telah mempelajari materi konsep persamaan linear satu variabel
+          pada pertemuan lalu. Sebelum mempelajari cara menyelesaikan
+          persamaan linear satu variabel, jawablah pertanyaan-pertanyaan
+          berikut!
+        </p>
+
+        {/* 1. Klasifikasi PLSV + alasan (per butir) */}
+        <div>
+          <div className="flex items-start gap-2">
+            <span className="font-display text-base font-bold leading-6 text-[var(--cobalt)]">
+              1.
+            </span>
+            <p className="text-sm font-semibold leading-6 text-[var(--ink)]">
+              Apakah kalimat berikut ini termasuk persamaan linear satu
+              variabel? Sebutkan alasanmu!
+            </p>
+          </div>
+          <div className="mt-2.5 space-y-2.5">
+            {c.recallClassify.map((item, idx) => {
+              const val = answers[item.id] ?? "";
+              const letters = ["a)", "b)", "c)"];
+              const alasanKey = `${item.id}_alasan`;
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-xl border border-[var(--border)] bg-white p-3.5 shadow-xs"
+                >
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--surface-muted)] font-mono text-xs font-bold text-[var(--ink-muted)]">
+                      {letters[idx] ?? `${idx + 1})`}
+                    </span>
+                    <span className="font-mono text-base font-bold text-[var(--ink)]">
+                      {item.expression}
+                    </span>
+                    <div className="ml-auto flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setAnswer(item.id, "plsv")}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                          val === "plsv"
+                            ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                            : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:border-[var(--cobalt)] hover:text-[var(--cobalt)]"
+                        }`}
+                      >
+                        Termasuk PLSV
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAnswer(item.id, "bukan")}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                          val === "bukan"
+                            ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                            : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:border-[var(--cobalt)] hover:text-[var(--cobalt)]"
+                        }`}
+                      >
+                        Bukan PLSV
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    type="text"
+                    value={answers[alasanKey] ?? ""}
+                    onChange={(e) => setAnswer(alasanKey, e.target.value)}
+                    placeholder="Sebutkan alasanmu..."
+                    aria-label={`Alasan untuk ${item.expression}`}
+                    className="mt-2.5 w-full border-b border-dashed border-[var(--border)] bg-transparent px-1 py-1.5 text-xs text-[var(--ink)] placeholder:italic placeholder:text-[var(--ink-subtle)] focus:border-b-2 focus:border-[var(--cobalt)] focus:outline-none"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 2. Audit langkah penyelesaian — tabel Langkah | Keterangan | Pendapat */}
+        <div>
+          <div className="flex items-start gap-2">
+            <span className="font-display text-base font-bold leading-6 text-[var(--cobalt)]">
+              2.
+            </span>
+            <p className="text-sm font-semibold leading-6 text-[var(--ink)]">
+              Apakah langkah-langkah penyelesaian linear satu variabel ini
+              benar? Tuliskan pendapatmu!
+            </p>
+          </div>
+
+          <div className="mt-2.5 overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="bg-[var(--surface-muted)] font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
+                    <th className="px-3 py-2 text-center">
+                      Langkah Penyelesaian
+                    </th>
+                    <th className="border-l border-[var(--border-subtle)] px-3 py-2 text-center">
+                      Keterangan
+                    </th>
+                    <th className="border-l border-[var(--border-subtle)] px-3 py-2 text-center">
+                      Tuliskan pendapatmu!
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)]">
+                  {c.recallErrorCase.steps.map((s, idx) => {
+                    const [before, after] = s.math
+                      .split("→")
+                      .map((part) => part.trim());
+                    return (
+                      <tr key={idx} className="align-middle">
+                        <td className="px-3 py-3 text-center font-mono text-[11px] leading-relaxed text-[var(--ink)]">
+                          <div>{before}</div>
+                          {after && (
+                            <div className="mt-0.5 border-t border-dashed border-[var(--border-subtle)] pt-0.5">
+                              {after}
+                            </div>
+                          )}
+                        </td>
+                        <td className="border-l border-[var(--border-subtle)] px-3 py-3 text-center text-[11px] leading-snug text-[var(--ink-muted)]">
+                          {s.note ?? "—"}
+                        </td>
+                        {idx === 0 && (
+                          <td
+                            rowSpan={c.recallErrorCase.steps.length}
+                            className="border-l border-[var(--border-subtle)] p-2 align-stretch"
+                          >
+                            <textarea
+                              rows={8}
+                              value={answers.l2_err_recall_r ?? ""}
+                              onChange={(e) =>
+                                setAnswer("l2_err_recall_r", e.target.value)
+                              }
+                              placeholder="Tuliskan pendapatmu: apakah langkah-langkah di samping benar? Jika ada yang salah, tunjukkan letak dan perbaikannya..."
+                              className="h-full min-h-[9.5rem] w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-[11px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                            />
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Penilaianmu */}
+          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-[var(--ink-muted)]">
+              Penilaianmu:
+            </span>
+            {(
+              [
+                { value: "benar", label: "Semua Langkah Benar" },
+                { value: "salah", label: "Ada Kesalahan Langkah" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setAnswer("l2_err_recall_v", opt.value)}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                  answers.l2_err_recall_v === opt.value
+                    ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                    : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:border-[var(--cobalt)] hover:text-[var(--cobalt)]"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <GroupKirim
           groupId="recall"
           answers={answers}
