@@ -224,9 +224,9 @@ export function Lks3Sheet({
           <span className="font-display font-bold">1. </span>
           {c.recallPrompt}
         </p>
-        <blockquote className="rounded-lg border-l-4 border-[var(--ochre-border)] bg-[var(--ochre-bg)]/60 px-4 py-2.5 font-serif text-sm italic leading-relaxed text-[var(--ink)]">
+        <p className="pl-6 font-serif text-sm italic leading-relaxed text-[var(--ink)]">
           &ldquo;{c.recallStatement}&rdquo;
-        </blockquote>
+        </p>
         <textarea
           rows={5}
           value={answers.lks3_recall ?? ""}
