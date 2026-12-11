@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   GraduationCap,
-  KeyRound,
   LogIn,
   ShieldCheck,
   UserCheck,
@@ -90,18 +89,10 @@ export default function MasukPage() {
       <div className="mx-auto max-w-2xl">
         {/* Kartu Masuk & Daftar */}
         <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs">
-          <div className="mb-5 flex items-center gap-2.5 border-b border-[var(--border-subtle)] pb-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--cobalt-soft)] text-[var(--cobalt)]">
-              <KeyRound className="h-4.5 w-4.5" />
-            </div>
-            <div>
-              <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
-                Masuk dengan Akun Terdaftar
-              </h2>
-              <p className="text-xs text-[var(--ink-muted)]">
-                Berlaku untuk akun Siswa maupun Guru (Supabase Auth)
-              </p>
-            </div>
+          <div className="mb-5 border-b border-[var(--border-subtle)] pb-4 text-center">
+            <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
+              Masuk ke RuasSetara
+            </h2>
           </div>
 
           <form onSubmit={handleEmailLogin} className="space-y-4">
@@ -155,26 +146,27 @@ export default function MasukPage() {
           </form>
 
           <div className="mt-5 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--ink-muted)]">
-            Belum memiliki akun RuasSetara?{" "}
+            Belum punya akun?{" "}
             <Link
               href="/daftar"
               className="font-semibold text-[var(--cobalt)] underline-offset-4 hover:underline"
             >
-              Daftar Akun Baru (Siswa / Guru)
+              Daftar akun baru (Siswa/Guru)
             </Link>
           </div>
         </section>
 
         <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
-          Untuk keperluan pengujian, Anda dapat menggunakan akun demo.{" "}
+          Untuk memudahkan proses penilaian, Bapak/Ibu dosen dapat
+          menggunakan akun demo dengan mengeklik{" "}
           <button
             type="button"
             onClick={() => setShowDemo((v) => !v)}
             className="font-semibold text-[var(--cobalt)] underline-offset-4 hover:underline"
           >
-            Klik di sini
-          </button>{" "}
-          untuk mengaksesnya.
+            tautan ini
+          </button>
+          .
         </p>
 
         {/* Akses pengujian cepat (disembunyikan secara default) */}
