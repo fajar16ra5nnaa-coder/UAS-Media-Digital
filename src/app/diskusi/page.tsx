@@ -52,7 +52,7 @@ function formatTime(iso: string) {
 }
 
 export default function DiskusiPage() {
-  const { user, profile, loading, loginDemo } = useAuth();
+  const { user, profile, loading } = useAuth();
   const [channel, setChannel] = useState<ChannelKey>("umum");
   const [messages, setMessages] = useState<ChatMessageRow[]>([]);
   const [loadingMsgs, setLoadingMsgs] = useState(false);
@@ -202,25 +202,10 @@ export default function DiskusiPage() {
             Masuk untuk Bergabung ke Ruang Diskusi
           </h2>
           <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
-            Agar setiap pesan menampilkan identitas nama dan peran (GURU / SISWA)
-            secara jelas, silakan masuk dengan akun terdaftar atau gunakan Demo
-            1-Klik.
+            Agar setiap pesan menampilkan identitas nama dan peran secara jelas,
+            silakan masuk dengan akun terdaftar.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => loginDemo("siswa")}
-              className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--cobalt-hover)]"
-            >
-              Masuk Demo Siswa (1-Klik)
-            </button>
-            <button
-              type="button"
-              onClick={() => loginDemo("guru")}
-              className="rounded-lg bg-[var(--emerald)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
-            >
-              Masuk Demo Guru (1-Klik)
-            </button>
             <Link
               href="/masuk"
               className="rounded-lg border border-[var(--border)] px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)]"
