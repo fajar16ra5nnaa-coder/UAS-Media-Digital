@@ -12,10 +12,10 @@ export default function EvaluasiPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Page Header */}
-      <div className="mb-6">
-        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--cobalt)]">
-          Modul 3 · Evaluasi Pembelajaran PLSV &amp; PtLSV
+      {/* Page Header — pola header sama dengan halaman lain (kicker mono, border-b) */}
+      <div className="mb-6 border-b border-[var(--border)] pb-5">
+        <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
+          Modul 03 · Evaluasi Pembelajaran PLSV &amp; PtLSV
         </span>
         <h1 className="mt-1 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
           Evaluasi Berpikir Kreatif &amp; Diagnostik Miskonsepsi

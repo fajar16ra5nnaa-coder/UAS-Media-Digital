@@ -100,10 +100,10 @@ export function CreativeEvaluationTab() {
       });
 
       if (error) {
-        setSaveNotice(`Pembahasan terbuka (simpan awan gagal: ${error.message})`);
+        setSaveNotice("Pembahasan tetap terbuka (jawaban belum tersimpan ke akunmu).");
       } else {
         setSaveNotice(
-          "Jawaban uraian Evaluasi PLSV & PtLSV tersimpan ke Supabase dan dapat ditinjau Guru pada Panel Guru."
+          "Jawaban uraian Evaluasi PLSV & PtLSV tersimpan ke akunmu dan dapat ditinjau Guru pada Panel Guru."
         );
       }
     } catch {
@@ -128,7 +128,7 @@ export function CreativeEvaluationTab() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cobalt-soft)] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-[var(--cobalt)]">
-              <Sparkles className="h-3.5 w-3.5" />4 Soal Uraian Open-Ended · PLSV
+              <Sparkles className="h-3.5 w-3.5" />4 Soal Uraian Terbuka · PLSV
               &amp; PtLSV
             </span>
             <h2 className="mt-2 font-display text-xl font-bold text-[var(--ink)]">
@@ -192,7 +192,7 @@ export function CreativeEvaluationTab() {
           </div>
           {saveNotice && (
             <div className="mt-3 rounded-lg border border-[var(--border)] bg-white/80 px-3 py-2 text-xs text-[var(--ink-muted)]">
-              {saving ? "Menyimpan jawaban ke Supabase..." : saveNotice}
+              {saving ? "Menyimpan jawaban ke akunmu..." : saveNotice}
             </div>
           )}
         </div>
@@ -362,7 +362,7 @@ export function CreativeEvaluationTab() {
 
               {/* FEEDBACK PEMBAHASAN (Kunci Jawaban Multi-Alternatif — Tanpa Pedoman Penskoran) */}
               {submitted && (
-                <div className="mt-5 rounded-xl border border-[var(--cobalt)]/30 bg-[var(--cobalt-soft)]/35 p-4">
+                <div className="mt-5 rounded-xl border border-[var(--cobalt)]/30 bg-[var(--cobalt-soft)]/40 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
                       <Lightbulb className="h-4 w-4" />

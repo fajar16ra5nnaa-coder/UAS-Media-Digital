@@ -144,10 +144,10 @@ export function TwoTierDiagnosticTab() {
         duration_seconds: durationSeconds,
       });
       if (error) {
-        setSavedNotice(`Gagal menyimpan ke Supabase: ${error.message}`);
+        setSavedNotice("Hasil tetap tampil di bawah (jawaban belum tersimpan ke akunmu).");
       } else {
         setSavedNotice(
-          "Hasil evaluasi diagnostik 2-tier tersimpan ke Supabase dan langsung terlihat pada Panel Guru."
+          "Hasil evaluasi diagnostik 2-tier tersimpan ke akunmu dan langsung terlihat pada Panel Guru."
         );
       }
     } catch {
@@ -184,7 +184,7 @@ export function TwoTierDiagnosticTab() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--cobalt)]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
               Laporan Diagnostik Dua Tingkat (Sarla et al., 2025)
             </span>
             <h2 className="mt-1 font-display text-2xl font-bold text-[var(--ink)]">
@@ -424,7 +424,7 @@ export function TwoTierDiagnosticTab() {
   return (
     <div className="space-y-5">
       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--cobalt)]">
+        <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
           Diagnostik Cepat 2-Tier · Taksonomi Miskonsepsi Sarla et al. (2025)
         </span>
         <h2 className="mt-1 font-display text-xl font-bold text-[var(--ink)]">
