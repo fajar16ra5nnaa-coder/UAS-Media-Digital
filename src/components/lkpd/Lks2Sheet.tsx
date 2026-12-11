@@ -692,22 +692,28 @@ export function Lks2Sheet({
           title="Perbedaan Persamaan &amp; Pertidaksamaan Linear Satu Variabel"
         />
 
-        {/* Tabel contoh PLSV vs PtLSV */}
-        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-[var(--surface-muted)] font-mono text-[11px] uppercase text-[var(--ink-subtle)]">
-              <tr>
-                <th className="px-3 py-2">Persamaan Linear Satu Variabel</th>
-                <th className="border-l border-[var(--border-subtle)] px-3 py-2">
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          Perhatikan tabel di bawah ini!
+        </p>
+
+        {/* Tabel contoh PLSV vs PtLSV — grid penuh, matematika di tengah (dokumen hal. 172) */}
+        <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table className="w-full min-w-[36rem] table-fixed text-center text-sm">
+            <thead className="bg-[var(--surface-muted)]">
+              <tr className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                <th className="border-b border-[var(--border)] px-3 py-2.5">
+                  Persamaan Linear Satu Variabel
+                </th>
+                <th className="border-b border-l border-[var(--border)] px-3 py-2.5">
                   Pertidaksamaan Linear Satu Variabel
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border-subtle)] font-mono text-[var(--ink)]">
+            <tbody className="divide-y divide-[var(--border-subtle)] font-mono text-[13px] text-[var(--ink)]">
               {c.observe.plsvVsPtlsv.map((row) => (
                 <tr key={row.plsv}>
-                  <td className="px-3 py-2">{row.plsv}</td>
-                  <td className="border-l border-[var(--border-subtle)] px-3 py-2">
+                  <td className="px-3 py-3">{row.plsv}</td>
+                  <td className="border-l border-[var(--border-subtle)] px-3 py-3">
                     {row.ptlsv}
                   </td>
                 </tr>
@@ -715,63 +721,83 @@ export function Lks2Sheet({
             </tbody>
           </table>
         </div>
-        <textarea
-          rows={2}
-          value={answers.lks2_observe_diff ?? ""}
-          onChange={(e) => setAnswer("lks2_observe_diff", e.target.value)}
-          placeholder="Tuliskan pendapatmu tentang perbedaan persamaan dan pertidaksamaan linear satu variabel..."
-          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)]"
-        />
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold leading-relaxed text-[var(--ink)]">
+            {c.observe.diffQuestion1}
+          </p>
+          <textarea
+            rows={2}
+            value={answers.lks2_observe_diff ?? ""}
+            onChange={(e) => setAnswer("lks2_observe_diff", e.target.value)}
+            placeholder="Tuliskan jawabanmu di sini..."
+            aria-label={c.observe.diffQuestion1}
+            className="w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+          />
+        </div>
 
-        {/* Tabel perbandingan himpunan penyelesaian */}
-        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-[var(--surface-muted)] font-mono text-[11px] uppercase text-[var(--ink-subtle)]">
-              <tr>
-                <th className="px-3 py-2">Persamaan Linear Satu Variabel</th>
-                <th className="border-l border-[var(--border-subtle)] px-3 py-2">
+        {/* Tabel himpunan penyelesaian — label baris rowspan ala dokumen */}
+        <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table className="w-full min-w-[36rem] table-fixed text-center text-sm">
+            <thead className="bg-[var(--surface-muted)]">
+              <tr className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                <th
+                  aria-hidden="true"
+                  className="w-32 border-b border-[var(--border)] bg-[var(--ochre-bg)]"
+                />
+                <th className="border-b border-l border-[var(--border)] px-3 py-2.5">
+                  Persamaan Linear Satu Variabel
+                </th>
+                <th className="border-b border-l border-[var(--border)] px-3 py-2.5">
                   Pertidaksamaan Linear Satu Variabel
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border-subtle)]">
-              <tr className="font-mono text-[var(--ink)]">
-                <td className="px-3 py-2">x = 7</td>
-                <td className="border-l border-[var(--border-subtle)] px-3 py-2">
+            <tbody>
+              <tr className="divide-x divide-[var(--border-subtle)] border-b border-[var(--border-subtle)]">
+                <td
+                  rowSpan={2}
+                  className="bg-[var(--ochre-bg)] px-2 py-3 align-middle font-display text-[11px] font-bold leading-snug text-[var(--ochre-ink)]"
+                >
+                  Himpunan Penyelesaian
+                </td>
+                <td className="px-3 py-2.5 font-mono text-[13px] font-semibold text-[var(--ink)]">
+                  x = 7
+                </td>
+                <td className="px-3 py-2.5 font-mono text-[13px] font-semibold text-[var(--ink)]">
                   x ≤ 7
                 </td>
               </tr>
-              <tr className="align-top">
-                <td className="px-3 py-2 text-[var(--ink-muted)]">
-                  <span className="font-mono font-bold text-[var(--ink)]">
-                    Himpunan Penyelesaian{" "}
-                  </span>
-                  <br />
+              <tr className="divide-x divide-[var(--border-subtle)]">
+                <td className="px-3 py-2.5 font-mono text-[13px] text-[var(--ink)]">
                   {c.observe.hpPlsv}
                 </td>
-                <td className="border-l border-[var(--border-subtle)] px-3 py-2 text-[var(--ink-muted)]">
-                  <span className="font-mono font-bold text-[var(--ink)]">
-                    Himpunan Penyelesaian{" "}
-                  </span>
-                  <br />
+                <td className="px-3 py-2.5 font-mono text-[11px] leading-relaxed text-[var(--ink)]">
                   {c.observe.hpPtlsv}
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <textarea
-          rows={2}
-          value={answers.lks2_hp_diff ?? ""}
-          onChange={(e) => setAnswer("lks2_hp_diff", e.target.value)}
-          placeholder="Tuliskan pendapatmu tentang perbedaan himpunan penyelesaian..."
-          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)]"
-        />
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold leading-relaxed text-[var(--ink)]">
+            {c.observe.diffQuestion2}
+          </p>
+          <textarea
+            rows={2}
+            value={answers.lks2_hp_diff ?? ""}
+            onChange={(e) => setAnswer("lks2_hp_diff", e.target.value)}
+            placeholder="Tuliskan jawabanmu di sini..."
+            aria-label={c.observe.diffQuestion2}
+            className="w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+          />
+        </div>
 
+        {/* Pernyataan — panel ochre ala dokumen, tetap interaktif Ya/Tidak */}
         <YesNoChecklist
           items={c.observe.statements}
           values={answers}
           onChange={setAnswer}
+          title="Menurut pengamatanmu, setujukah kalian dengan pernyataan berikut?"
         />
         <GroupKirim
           groupId="observe"
