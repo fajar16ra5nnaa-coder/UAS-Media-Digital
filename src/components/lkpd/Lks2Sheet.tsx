@@ -38,6 +38,19 @@ function GroupKirim({
 
 const ALIF_OPTIONS = ["x > 80", "x ≥ 80", "x ≤ 80", "x < 80"] as const;
 
+/**
+ * Latar garis putus-putus ala buku tulis jawaban (seperti dokumen LKS 2) —
+ * garis muncul tiap 30px agar ketikan menimpa garis dengan rapi.
+ */
+const dottedLinesStyle: React.CSSProperties = {
+  backgroundImage:
+    "repeating-linear-gradient(to right, var(--border) 0 5px, transparent 5px 10px)",
+  backgroundSize: "100% 30px",
+  backgroundPosition: "0 29px",
+  backgroundRepeat: "repeat-x",
+  lineHeight: "30px",
+};
+
 export function Lks2Sheet({
   answers,
   setAnswer,
@@ -581,29 +594,29 @@ export function Lks2Sheet({
           sentGroups={sentGroups}
         />
 
-        {/* Soal 2: Jajargenjang 96 cm² */}
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/40 p-4">
+        {/* Soal 2: Jajargenjang 96 cm² (dokumen hal. 172) */}
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="font-display text-sm font-bold text-[var(--ink)]">
-            2. Jajargenjang dari Persegi Panjang (Luas 96 cm²)
+            2. Perhatikan gambar berikut!
           </div>
-          <div className="mt-2 grid items-center gap-4 md:grid-cols-12">
+          <div className="mt-3 grid gap-4 md:grid-cols-12">
             <div className="flex justify-center md:col-span-5">
               <Image
                 src="/images/lkpd-l2-jajargenjang.png"
                 alt="Persegi panjang 16 cm dipotong pola segitiga siku-siku menjadi jajargenjang berlebar x"
                 width={337}
                 height={236}
-                className="w-full max-w-[240px] rounded-lg border border-[var(--border-subtle)] bg-white"
+                className="w-full max-w-[260px] rounded-lg border border-[var(--border-subtle)] bg-white"
               />
             </div>
-            <div className="space-y-2 md:col-span-7">
+            <div className="space-y-3 md:col-span-7">
               <p className="text-xs leading-relaxed text-[var(--ink)]">
                 {c.contextualDiskusi.jajargenjang.prompt}
               </p>
               <div className="flex items-center gap-2">
                 <label
                   htmlFor="lks2_jjg_x"
-                  className="font-mono text-xs font-bold"
+                  className="font-mono text-xs font-bold text-[var(--ink)]"
                 >
                   Nilai x =
                 </label>
@@ -613,35 +626,43 @@ export function Lks2Sheet({
                   value={answers.lks2_jjg_x ?? ""}
                   onChange={(e) => setAnswer("lks2_jjg_x", e.target.value)}
                   placeholder="cm"
-                  className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm"
+                  className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 font-mono text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
                 />
                 <span className="font-mono text-xs text-[var(--ink-muted)]">
                   cm
                 </span>
               </div>
-              <textarea
-                rows={2}
-                value={answers.lks2_jjg_work ?? ""}
-                onChange={(e) => setAnswer("lks2_jjg_work", e.target.value)}
-                placeholder="Tuliskan persamaan PLSV yang kamu temukan beserta langkah penyelesaian..."
-                className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs"
-              />
             </div>
           </div>
+          <label
+            htmlFor="lks2_jjg_work"
+            className="mt-3 block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]"
+          >
+            Persamaan PLSV &amp; himpunan penyelesaiannya
+          </label>
+          <textarea
+            id="lks2_jjg_work"
+            rows={5}
+            value={answers.lks2_jjg_work ?? ""}
+            onChange={(e) => setAnswer("lks2_jjg_work", e.target.value)}
+            placeholder="Tuliskan persamaan linear satu variabel dari gambar di atas, langkah penyelesaian, dan himpunan penyelesaiannya..."
+            style={dottedLinesStyle}
+            className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 pb-0 pt-[7px] text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+          />
         </div>
 
-        {/* Soal 3: Bank Sampah Lestari */}
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/40 p-4 space-y-2">
+        {/* Soal 3: Bank Sampah Lestari (dokumen hal. 172) */}
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="font-display text-sm font-bold text-[var(--ink)]">
             3. Bank Sampah Lestari Desa Makmur
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink)]">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--ink)]">
             {c.contextualDiskusi.bankSampah.prompt}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-2">
             <label
               htmlFor="lks2_sampah_k"
-              className="font-mono text-xs font-bold"
+              className="font-mono text-xs font-bold text-[var(--ink)]"
             >
               Banyak keluarga =
             </label>
@@ -651,10 +672,25 @@ export function Lks2Sheet({
               value={answers.lks2_sampah_k ?? ""}
               onChange={(e) => setAnswer("lks2_sampah_k", e.target.value)}
               placeholder="angka"
-              className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm"
+              className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 font-mono text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
             />
             <span className="text-xs text-[var(--ink-muted)]">keluarga</span>
           </div>
+          <label
+            htmlFor="lks2_sampah_work"
+            className="mt-3 block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]"
+          >
+            Persamaan PLSV &amp; langkah penyelesaiannya
+          </label>
+          <textarea
+            id="lks2_sampah_work"
+            rows={5}
+            value={answers.lks2_sampah_work ?? ""}
+            onChange={(e) => setAnswer("lks2_sampah_work", e.target.value)}
+            placeholder="Tuliskan persamaan linear satu variabel dari soal di atas beserta langkah penyelesaianmu..."
+            style={dottedLinesStyle}
+            className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 pb-0 pt-[7px] text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+          />
         </div>
         <GroupKirim
           groupId="diskusi"

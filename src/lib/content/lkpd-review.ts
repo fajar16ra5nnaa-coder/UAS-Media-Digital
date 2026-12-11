@@ -413,6 +413,13 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
         correctAnswer: "44 keluarga",
         pembahasan: c.contextualDiskusi.bankSampah.feedback,
       },
+      {
+        key: "lks2_sampah_work",
+        question:
+          "Tuliskan persamaan linear satu variabel dari soal Bank Sampah Lestari di atas beserta langkah penyelesaianmu!",
+        correctAnswer: "5k + (1/3) × 330 = 330  ↔  k = 44",
+        pembahasan: c.contextualDiskusi.bankSampah.feedback,
+      },
     ],
     observe: [
       {

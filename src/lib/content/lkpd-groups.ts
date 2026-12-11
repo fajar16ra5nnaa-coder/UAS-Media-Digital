@@ -131,7 +131,7 @@ export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
     {
       id: "diskusi",
       label: "Ayo Berdiskusi",
-      keys: ["lks2_jjg_x", "lks2_jjg_work", "lks2_sampah_k"],
+      keys: ["lks2_jjg_x", "lks2_jjg_work", "lks2_sampah_k", "lks2_sampah_work"],
     },
     {
       id: "observe",
@@ -307,6 +307,7 @@ function buildLks2Labels(): Record<string, string> {
     lks2_jjg_x: "Nilai x (jajargenjang)",
     lks2_jjg_work: "Persamaan PLSV jajargenjang",
     lks2_sampah_k: "Banyak keluarga (bank sampah)",
+    lks2_sampah_work: "Persamaan PLSV bank sampah",
     lks2_arctic: "PtLSV es abadi Kutub Utara",
     lks2_tri: "PtLSV segitiga",
     lks2_perim: "PtLSV keliling bangun",

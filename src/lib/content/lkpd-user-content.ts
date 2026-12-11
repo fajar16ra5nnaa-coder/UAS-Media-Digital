@@ -747,14 +747,14 @@ export const LKS2_CONTENT = {
   contextualDiskusi: {
     jajargenjang: {
       prompt:
-        "Bangun jajargenjang dengan luas 96 cm² diperoleh dari sebuah persegi panjang berukuran panjang 16 cm yang dipotong dengan pola segitiga siku-siku pada sisi atas dan bawahnya. Diketahui bahwa luas persegi panjang sebelum dipotong adalah dua kali luas jajargenjang tersebut. Temukan persamaan linear satu variabel dari gambar dan tentukan nilai x!",
+        "Bangun jajargenjang dengan luas 96 cm² diperoleh dari sebuah persegi panjang yang dipotong dengan pola segitiga siku-siku pada sisi atas dan bawahnya. Diketahui bahwa luas persegi panjang sebelum dipotong itu dua kali luas jajargenjang tersebut. Temukanlah berbagai persamaan linear satu variabel dari gambar di atas, kemudian tentukan himpunan penyelesaiannya.",
       acceptedX: ["6", "x=6"],
       feedback:
         "Luas persegi panjang = 2 × 96 = 192 cm². Karena lebar total persegi panjang terdiri dari dua bagian sama panjang (2x), maka: Alternatif 1: 16 × 2x = 192 ↔ 32x = 192 ↔ x = 6 cm; Alternatif 2: Luas jajargenjang = alas × tinggi = x × 16 = 96 ↔ x = 6 cm. Himpunan penyelesaian = {6}.",
     },
     bankSampah: {
       prompt:
-        "Bank Sampah Lestari menimbang total sampah pekan ini sebanyak 330 kg. Sepertiga dari total sampah berasal dari toko/badan usaha dan sisanya berasal dari masyarakat Desa Makmur. Jika rata-rata sampah yang disetorkan tiap keluarga adalah 5 kg, berapa jumlah keluarga yang menyetorkan sampah pada pekan tersebut?",
+        "Bank Sampah Lestari merupakan program untuk mengumpulkan, memilah, dan mengolah sampah di Desa Makmur. Masyarakat di Desa Makmur rutin menyetorkan sampah anorganik ke Bank sampah tersebut. Selain masyarakat, Bank Sampah Lestari juga mengelola sampah yang berasal dari toko atau badan usaha di sekitar desa. Setiap Hari Sabtu, pengelola Bank Sampah Lestari akan menimbang total sampah selama seminggu sebelum mengelolanya. Sepertiga dari total sampah yang disetorkan berasal dari toko atau badan usaha dan sisanya berasal dari masyarakat di Desa Makmur. Apabila total sampah pada pekan ini berjumlah 330 kg dan rata-rata sampah yang disetorkan keluarga tiap pekan adalah 5 kg. Berapakah jumlah keluarga yang menyetorkan sampah pada pekan tersebut?",
       acceptedKeluarga: ["44", "44keluarga"],
       feedback:
         "Sampah toko = (1/3) × 330 = 110 kg. Misal k = banyak keluarga, maka 5k + 110 = 330 ↔ 5k = 220 ↔ k = 44 keluarga.",

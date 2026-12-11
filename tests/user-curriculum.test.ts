@@ -202,6 +202,39 @@ describe("LKS 2 — Ayo Mengingat Kembali (sesuai dokumen hal. 170)", () => {
   });
 });
 
+describe("LKS 2 — Ayo Berdiskusi soal 2 & 3 (dokumen hal. 172)", () => {
+  it("grup diskusi memuat lks2_sampah_work untuk langkah penyelesaian bank sampah", async () => {
+    const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
+    const diskusi = LKPD_GROUPS[2].find((g) => g.id === "diskusi")!;
+    for (const k of [
+      "lks2_jjg_x",
+      "lks2_jjg_work",
+      "lks2_sampah_k",
+      "lks2_sampah_work",
+    ]) {
+      expect(diskusi.keys).toContain(k);
+    }
+    const { LKS_KEY_LABELS } = await import("../src/lib/content/lkpd-groups");
+    expect(LKS_KEY_LABELS[2]?.lks2_sampah_work).toBeTruthy();
+  });
+
+  it("review LKS 2 mencakup lks2_sampah_work sebagai tinjau manual, x & k tetap objektif", async () => {
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const groups = buildLkpdReview(2, {
+      lks2_jjg_x: "6",
+      lks2_jjg_work: "16 × 2x = 192",
+      lks2_sampah_k: "44",
+      lks2_sampah_work: "5k + 110 = 330",
+    });
+    const items = groups.flatMap((g) => g.items);
+    expect(items.find((i) => i.key === "lks2_jjg_x")?.status).toBe("correct");
+    expect(items.find((i) => i.key === "lks2_sampah_k")?.status).toBe("correct");
+    const work = items.find((i) => i.key === "lks2_sampah_work");
+    expect(work?.status).toBe("review");
+    expect(work?.correctAnswer).toContain("330");
+  });
+});
+
 describe("LKS 2 — Ayo Mencari Tahu (tabel hal. 170)", () => {
   it("grup practice memuat tahapan, penyelesaian, bukti per soal", async () => {
     const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
