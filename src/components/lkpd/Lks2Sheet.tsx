@@ -73,7 +73,9 @@ function LineMatchBlock({
     const container = containerRef.current;
     if (!container) return;
     const cRect = container.getBoundingClientRect();
-    setBox({ w: cRect.width, h: cRect.height });
+    const w = cRect.width;
+    const h = cRect.height;
+    setBox((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
     const next: { id: string; d: string }[] = [];
     for (const conn of connections) {
       const l = leftRefs.current.get(conn.leftId);
@@ -91,13 +93,20 @@ function LineMatchBlock({
         d: `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`,
       });
     }
-    setLines(next);
+    setLines((prev) =>
+      prev.length === next.length &&
+      prev.every((line, i) => line.id === next[i].id && line.d === next[i].d)
+        ? prev
+        : next,
+    );
   };
 
+  // PENTING: jangan setState tanpa dependency — render loop tak berhenti.
+  // Hanya hitung ulang saat pasangan berubah (answers) atau resize.
   useLayoutEffect(() => {
     recompute();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  });
+  }, [answers]);
 
   useEffect(() => {
     const onResize = () => recompute();
