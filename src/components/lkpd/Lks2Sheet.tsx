@@ -38,17 +38,6 @@ function GroupKirim({
 
 const ALIF_OPTIONS = ["x > 80", "x ≥ 80", "x ≤ 80", "x < 80"] as const;
 
-/**
- * Latar garis putus-putus ala buku tulis jawaban (seperti dokumen LKS 2) —
- * satu garis putus-putus horizontal tiap 30px via tile SVG 12×30px.
- */
-const dottedLinesStyle: React.CSSProperties = {
-  backgroundImage:
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='30'%3E%3Cline x1='0' y1='29' x2='7' y2='29' stroke='%23D5DDE5' stroke-width='1.5'/%3E%3C/svg%3E\")",
-  backgroundRepeat: "repeat",
-  lineHeight: "30px",
-};
-
 export function Lks2Sheet({
   answers,
   setAnswer,
@@ -644,8 +633,7 @@ export function Lks2Sheet({
             value={answers.lks2_jjg_work ?? ""}
             onChange={(e) => setAnswer("lks2_jjg_work", e.target.value)}
             placeholder="Tuliskan persamaan linear satu variabel dari gambar di atas, langkah penyelesaian, dan himpunan penyelesaiannya..."
-            style={dottedLinesStyle}
-            className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 pb-0 pt-[7px] text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+            className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
           />
         </div>
 
@@ -686,8 +674,7 @@ export function Lks2Sheet({
             value={answers.lks2_sampah_work ?? ""}
             onChange={(e) => setAnswer("lks2_sampah_work", e.target.value)}
             placeholder="Tuliskan persamaan linear satu variabel dari soal di atas beserta langkah penyelesaianmu..."
-            style={dottedLinesStyle}
-            className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 pb-0 pt-[7px] text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+            className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
           />
         </div>
         <GroupKirim
