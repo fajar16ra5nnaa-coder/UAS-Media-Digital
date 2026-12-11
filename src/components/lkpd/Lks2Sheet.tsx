@@ -12,6 +12,7 @@ import {
   LKS2_CONTENT,
 } from "@/lib/content/lkpd-user-content";
 import {
+  HintLadder,
   NumberLineInput,
   ReflectionBlock,
   SectionBadge,
@@ -48,6 +49,69 @@ function GroupKirim({
  * Garis bezier digambar via SVG overlay; hasil dipetakan ke answers[alifN]
  * agar alur Kirim / Panel Guru tidak berubah.
  */
+const PLSV_AUDIT_HINTS = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Ingat sifat operasi pada persamaan",
+    body: "Menambah atau mengurangi kedua ruas dengan bilangan yang sama, dan mengalikan atau membagi kedua ruas dengan bilangan yang sama (bukan nol), tidak mengubah penyelesaian. Cocokkan setiap langkah dengan salah satu sifat ini.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Menelusuri langkah demi langkah",
+    body: "Sederhanakan ruas kiri dan kanan dari satu baris ke baris berikutnya. Jika suatu suku pindah ruas melewati tanda “=”, tandanya berbalik (+ jadi − dan sebaliknya). Tandai baris yang perubahannya tidak sesuai sifat operasi.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Soal Kontekstual",
+    title: "Dari cerita ke persamaan",
+    body: "Pilih satu huruf untuk hal yang belum diketahui, susun kalimat matematika dari cerita, selesaikan dengan operasi yang sama pada kedua ruas, lalu periksa jawabanmu dengan mensubstitusikan kembali ke cerita awal.",
+  },
+] as const;
+
+const ALIF_HINTS = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Kata kunci pembanding",
+    body: "Tandai kata kunci pada tiap kalimat: lebih dari → >, kurang dari → <, lebih dari/sama dengan (minimal, tidak kurang dari) → ≥, dan kurang dari/sama dengan (maksimal, paling banyak) → ≤.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Menentukan himpunan penyelesaian",
+    body: "Cocokkan kalimat dengan simbolnya, lalu tuliskan HP: untuk ≥ dan ≤ batas IKUT menjadi anggota (bulatan penuh), untuk > dan < batas TIDAK termasuk (bulatan kosong). Daftarkan beberapa anggota awal HP.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Memeriksa Jawaban",
+    title: "Uji kembali tulisan HP-mu",
+    body: "Pastikan anggota HP sesuai dengan tanda (misal untuk x ≥ 80, batas 80 ikut dan anggota setelahnya 81, 82, …) dan jenis titik pada garis bilangan cocok dengan tanda ≥/≤ atau >/<.",
+  },
+] as const;
+
+const PTLSV_HINTS = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Kata kunci pembanding pada cerita",
+    body: "Cari frasa pembanding pada cerita (lebih dari, kurang dari, tidak lebih dari, tidak kurang dari, dst.) — frasa itulah yang menentukan simbol pertidaksamaannya.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Dari cerita ke PtLSV",
+    body: "Pilih simbol sesuai kata kunci (ingat: “tidak lebih dari” berarti ≤ dan “tidak kurang dari” berarti ≥), ganti hal yang belum diketahui dengan huruf, lalu susun menjadi kalimat matematika.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Menyelesaikan",
+    title: "Selesaikan lalu periksa",
+    body: "Lakukan operasi yang sama pada kedua ruas dengan hati-hati. Setelah memperoleh batasnya, substitusikan kembali satu nilai ke cerita awal untuk memastikan jawabanmu masuk akal.",
+  },
+] as const;
+
 const DOC_SYMBOL_ORDER = ["x ≥ 80", "x ≤ 80", "x > 80", "x < 80"] as const;
 
 function LineMatchBlock({
@@ -913,6 +977,10 @@ export function Lks2Sheet({
             className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
           />
         </div>
+        <HintLadder
+          title="Scaffolding: Memeriksa Langkah & Masalah Kontekstual"
+          tiers={PLSV_AUDIT_HINTS}
+        />
         <GroupKirim
           groupId="diskusi"
           answers={answers}
@@ -1154,6 +1222,10 @@ export function Lks2Sheet({
           onChange={setAnswer}
           title="Menurut pengamatanmu, setujukah kalian dengan pernyataan berikut?"
         />
+        <HintLadder
+          title="Scaffolding: Kalimat, Simbol & Himpunan Penyelesaian"
+          tiers={ALIF_HINTS}
+        />
         <GroupKirim
           groupId="alif"
           answers={answers}
@@ -1322,7 +1394,10 @@ export function Lks2Sheet({
 
       {/* Ayo Berdiskusi (PtLSV) — contoh & memodelkan fenomena (dokumen hal. 175–176) */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
-        <SectionBadge label="Ayo Berdiskusi (PtLSV)" />
+        <SectionBadge
+          label="Ayo Berdiskusi (PtLSV)"
+          title="Menuliskan &amp; Memodelkan Pertidaksamaan"
+        />
 
         {/* Q1: satu contoh PtLSV */}
         <div className="space-y-2">
@@ -1415,6 +1490,10 @@ export function Lks2Sheet({
             </div>
           </div>
         </div>
+        <HintLadder
+          title="Scaffolding: Menuliskan & Memodelkan Pertidaksamaan"
+          tiers={PTLSV_HINTS}
+        />
         <GroupKirim
           groupId="geometry"
           answers={answers}
