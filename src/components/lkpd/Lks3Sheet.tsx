@@ -4,7 +4,6 @@ import React from "react";
 import Image from "next/image";
 import { Quote, Terminal } from "lucide-react";
 import { LKS3_CONTENT } from "@/lib/content/lkpd-user-content";
-import { TimbanganTelurDiagram } from "@/components/math/CurriculumDiagrams";
 import {
   HintLadder,
   ReflectionBlock,
@@ -324,10 +323,38 @@ export function Lks3Sheet({
           label="Ayo Mencari Tahu"
           title="Eksplorasi Timbangan Tradisional: 5 Butir Telur Ana"
         />
+        <p className="text-sm font-semibold leading-relaxed text-[var(--ink)]">
+          Perhatikan paragraf berikut.
+        </p>
         <p className="text-sm leading-relaxed text-[var(--ink)]">
           {c.anaEggsProblem.story}
         </p>
-        <TimbanganTelurDiagram />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <figure className="rounded-xl border border-[var(--border-subtle)] bg-white px-4 py-3">
+            <Image
+              src="/images/lkpd-l3-timbangan-250g.png"
+              alt="Timbangan tradisional: bandul 250 gram (50g, 100g, 100g) di piringan kiri, 5 butir telur di piringan kanan; sisi telur lebih rendah, artinya telur lebih berat"
+              width={535}
+              height={284}
+              className="mx-auto h-auto w-full max-w-[19rem] select-none"
+            />
+            <figcaption className="mt-2 text-center font-mono text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+              Bandul 250 g — telur lebih berat
+            </figcaption>
+          </figure>
+          <figure className="rounded-xl border border-[var(--border-subtle)] bg-white px-4 py-3">
+            <Image
+              src="/images/lkpd-l3-timbangan-260g.png"
+              alt="Timbangan tradisional: bandul 260 gram (50g, 100g, 100g ditambah 10g) di piringan kiri, 5 butir telur di piringan kanan; sisi bandul lebih rendah, artinya bandul lebih berat"
+              width={505}
+              height={257}
+              className="mx-auto h-auto w-full max-w-[19rem] select-none"
+            />
+            <figcaption className="mt-2 text-center font-mono text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+              Bandul 260 g (250 g + 10 g) — bandul lebih berat
+            </figcaption>
+          </figure>
+        </div>
         <p className="text-sm font-semibold leading-relaxed text-[var(--ink)]">
           {c.anaEggsProblem.question}
         </p>
