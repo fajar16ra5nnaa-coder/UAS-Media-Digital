@@ -98,7 +98,7 @@ export const USER_EVALUATION_PROBLEMS: readonly EvaluationProblem[] = [
     topic: "PLSV",
     title: "Penjualan Baju Hasan di Pasar Malam",
     prompt:
-      "Hasan menjual baju di pasar malam alun-alun kota. Harga jual baju tersebut adalah Rp50.000 per baju. Adapun harga beli satu baju dari produsen sebesar Rp35.000. Hasan menyimpan uang hasil jualannya dalam sebuah kotak. Setelah selesai berjualan, ia menghitung uang di kotak tersebut yang berjumlah Rp1.500.000. Dari hasil penjualan tersebut, Hasan memperoleh keuntungan sebesar Rp450.000. Sementara itu, jika Hasan ingin mendapat keuntungan Rp1.500.000 ia harus menjual 70 baju lagi. Benarkah bahwa jumlah baju yang dijual Hasan sebanyak 20 pcs? Berikan alasan atas jawaban kalian masing-masing.",
+      "Hasan menjual baju di pasar malam alun-alun kota. Harga jual baju tersebut adalah Rp50.000 per baju. Adapun harga beli satu baju dari produsen sebesar Rp35.000. Hasan menyimpan uang hasil jualannya dalam sebuah kotak. Setelah selesai berjualan, ia menghitung uang di kotak tersebut yang berjumlah Rp1.500.000. Dari hasil penjualan tersebut, Hasan memperoleh keuntungan sebesar Rp450.000. Sementara itu, jika Hasan ingin mendapat keuntungan Rp1.500.000 ia harus menjual 70 baju lagi.",
     subQuestions: [
       {
         key: "q1_work",
