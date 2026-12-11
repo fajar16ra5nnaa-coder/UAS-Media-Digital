@@ -4,10 +4,12 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import {
   BookOpenCheck,
+  Check,
   ClipboardCheck,
   Lightbulb,
   RotateCcw,
   Sparkles,
+  X,
 } from "lucide-react";
 import {
   USER_EVALUATION_PROBLEMS,
@@ -210,21 +212,26 @@ export function CreativeEvaluationTab() {
           return (
             <section
               key={problem.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+              className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm"
             >
-              {/* Soal — pola dokumen: nomor + isi soal, tanpa judul/topik */}
-              <div className="flex gap-3">
+              {/* Header soal: nomor besar + posisi */}
+              <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--cobalt-soft)]/50 px-5 py-3 sm:px-6">
                 <span
                   aria-hidden="true"
-                  className="select-none pt-0.5 font-display text-lg font-bold leading-relaxed text-[var(--cobalt)]"
+                  className="flex h-9 w-9 shrink-0 select-none items-center justify-center rounded-lg bg-[var(--cobalt)] font-display text-base font-bold text-white"
                 >
-                  {problem.number}.
+                  {problem.number}
                 </span>
-                <div className="min-w-0 flex-1">
-              {/* Problem Prompt + Optional Diagram */}
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--cobalt)]">
+                  Soal {problem.number} dari 4
+                </span>
+              </div>
+
+              <div className="p-5 sm:p-6">
+              {/* Stimulus soal + diagram opsional */}
               <div className="grid gap-4 md:grid-cols-12">
                 <p
-                  className={`text-sm leading-relaxed text-[var(--ink)] ${
+                  className={`text-[15px] leading-7 text-[var(--ink)] ${
                     problem.number === 2 || problem.number === 3
                       ? "md:col-span-7"
                       : "md:col-span-12"
@@ -253,43 +260,51 @@ export function CreativeEvaluationTab() {
               </div>
 
               {/* Sub-question inputs */}
-              <div className="mt-4 space-y-4">
+              <div className="mt-5 space-y-5">
                 {problem.subQuestions.map((sq) => (
-                  <div key={sq.key} className="space-y-2">
-                    <label
-                      htmlFor={sq.key}
-                      className="block text-sm font-semibold text-[var(--ink)]"
-                    >
-                      {sq.label}
-                    </label>
+                  <div key={sq.key}>
+                    <div className="rounded-lg border-l-4 border-[var(--cobalt)] bg-[var(--cobalt-soft)]/40 px-4 py-2.5">
+                      <label
+                        htmlFor={sq.key}
+                        className="block text-sm font-semibold leading-snug text-[var(--ink)]"
+                      >
+                        {sq.label}
+                      </label>
+                    </div>
 
                     {sq.inputKind === "yesno_reason" && (
-                      <div className="flex flex-wrap gap-2">
-                        {(["ya", "tidak"] as const).map((opt) => (
-                          <button
-                            key={opt}
-                            type="button"
-                            onClick={() =>
-                              setVerdicts((prev) => ({
-                                ...prev,
-                                [sq.key]: opt,
-                              }))
-                            }
-                            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
-                              verdicts[sq.key] === opt
-                                ? "border-[var(--cobalt)] bg-[var(--cobalt-soft)] text-[var(--cobalt)]"
-                                : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:bg-[var(--surface-muted)]"
-                            }`}
-                          >
-                            {opt === "ya" ? "Ya / Benar" : "Tidak / Tidak Benar"}
-                          </button>
-                        ))}
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {(["ya", "tidak"] as const).map((opt) => {
+                          const selected = verdicts[sq.key] === opt;
+                          const Icon = opt === "ya" ? Check : X;
+                          return (
+                            <button
+                              key={opt}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() =>
+                                setVerdicts((prev) => ({
+                                  ...prev,
+                                  [sq.key]: opt,
+                                }))
+                              }
+                              className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition ${
+                                selected
+                                  ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white shadow-sm"
+                                  : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:border-[var(--cobalt)] hover:text-[var(--cobalt)]"
+                              }`}
+                            >
+                              <Icon className="h-4 w-4" />
+                              {opt === "ya" ? "Ya / Benar" : "Tidak / Tidak Benar"}
+                            </button>
+                          );
+                        })}
                       </div>
                     )}
 
                     <textarea
                       id={sq.key}
-                      rows={3}
+                      rows={4}
                       value={responses[sq.key] ?? ""}
                       onChange={(e) =>
                         setResponses((prev) => ({
@@ -298,13 +313,11 @@ export function CreativeEvaluationTab() {
                         }))
                       }
                       placeholder={sq.placeholder}
-                      className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-sm text-[var(--ink)] focus:border-[var(--cobalt)] focus:outline-none"
+                      className="mt-2.5 w-full rounded-xl border border-[var(--border)] bg-white px-4 py-3 text-sm leading-relaxed text-[var(--ink)] shadow-sm placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none focus:ring-2 focus:ring-[var(--cobalt)]/20"
                     />
                   </div>
                 ))}
-
               </div>
-                </div>
               </div>
 
               {/* FEEDBACK PEMBAHASAN (Kunci Jawaban Multi-Alternatif — Tanpa Pedoman Penskoran) */}
