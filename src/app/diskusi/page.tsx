@@ -192,20 +192,9 @@ export default function DiskusiPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="border-b border-[var(--border)] pb-5">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-          Modul 05 · Kolaborasi Kelas Real-Time (Supabase Realtime)
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
           Ruang Diskusi Kelas PLSV
         </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[var(--ink-muted)]">
-          Diskusikan langkah penyelesaian persamaan bersama teman dan guru secara
-          langsung. Pesan dari Guru ditandai lencana{" "}
-          <span className="rounded bg-[var(--emerald)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
-            GURU
-          </span>{" "}
-          dan guru dapat memverifikasi jawaban konsep yang tepat.
-        </p>
       </div>
 
       {loading ? (
