@@ -166,6 +166,15 @@ function computeLksScore(lks: LksNumber, ans: Record<string, string>): number {
   return total > 0 ? Math.round((correct / total) * 100) : 0;
 }
 
+const LKS_STORAGE_KEY = "ruassetara.lkpd.activeLks";
+const lksStorageKey = (uid?: string | null) =>
+  uid ? `${LKS_STORAGE_KEY}.${uid}` : LKS_STORAGE_KEY;
+
+function parseLksParam(raw: string | null | undefined): LksNumber | null {
+  if (raw === "1" || raw === "2" || raw === "3") return Number(raw) as LksNumber;
+  return null;
+}
+
 export default function LkpdPage() {
   const { user } = useAuth();
   const [activeLks, setActiveLks] = useState<LksNumber>(1);
@@ -197,6 +206,50 @@ export default function LkpdPage() {
   const [sendingGroup, setSendingGroup] = useState(false);
   const [groupMessage, setGroupMessage] = useState<string | null>(null);
   const lastSavedNamesRef = useRef<string[] | null>(null);
+
+  // Pulihkan LKS terakhir yang dibuka (setelah mount — hindari beda dengan SSR).
+  // Prioritas: parameter URL ?lks= (bisa dibagikan) → localStorage.
+  useEffect(() => {
+    let fromUrl: LksNumber | null = null;
+    try {
+      fromUrl = parseLksParam(
+        new URLSearchParams(window.location.search).get("lks"),
+      );
+    } catch {
+      fromUrl = null;
+    }
+    if (fromUrl) {
+      setActiveLks(fromUrl);
+      return;
+    }
+    try {
+      const uid = user?.id;
+      const stored = parseLksParam(
+        window.localStorage.getItem(lksStorageKey(uid)) ??
+          window.localStorage.getItem(LKS_STORAGE_KEY),
+      );
+      if (stored) setActiveLks(stored);
+    } catch {
+      /* localStorage tidak tersedia */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const goToLks = (num: LksNumber) => {
+    setActiveLks(num);
+    try {
+      window.localStorage.setItem(lksStorageKey(user?.id), String(num));
+    } catch {
+      /* abaikan */
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lks", String(num));
+      window.history.replaceState(null, "", url.toString());
+    } catch {
+      /* abaikan */
+    }
+  };
 
   useEffect(() => {
     if (!user) return;
@@ -677,7 +730,7 @@ export default function LkpdPage() {
               key={tab.num}
               type="button"
               onClick={() => {
-                setActiveLks(tab.num);
+                goToLks(tab.num);
                 setSaveMessage(null);
               }}
               className={`rounded-xl border p-3.5 text-left transition ${
@@ -782,7 +835,7 @@ export default function LkpdPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      setActiveLks((activeLks + 1) as LksNumber);
+                      goToLks((activeLks + 1) as LksNumber);
                       setSaveMessage(null);
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
