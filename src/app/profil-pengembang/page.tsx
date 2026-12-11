@@ -23,7 +23,6 @@ import {
   Scale,
   GraduationCap,
   Sparkles,
-  ChevronDown,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -163,14 +162,6 @@ export default function ProfilPengembangPage() {
               >
                 Jelajahi RuasSetara
                 <ArrowDown className="h-4 w-4" />
-              </a>
-              <a
-                href="#tentang"
-                aria-label="Gulir ke bagian Tentang Saya"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-[#0B1B33] bg-white/70 px-6 py-[10px] text-sm font-bold text-[#0B1B33] backdrop-blur transition hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-              >
-                Kenali Saya Lebih Jauh
-                <ChevronDown className="h-4 w-4" />
               </a>
             </div>
           </div>
