@@ -216,7 +216,7 @@ export function ReflectionBlock({
   prefix: string;
   values: Record<string, string>;
   onChange: (key: string, val: string) => void;
-  /** Konten opsional di dalam kotak (mis. tombol Kirim), rata kiri bawah. */
+  /** Konten opsional di dalam kotak (mis. tombol Simpan Jawaban), rata kiri bawah. */
   footer?: React.ReactNode;
 }) {
   return (
@@ -347,7 +347,7 @@ export function HintLadder({
   );
 }
 
-// Tombol Kirim per bagian: aktif hanya jika semua isian bagian itu sudah diisi
+// Tombol Simpan Jawaban per bagian: aktif hanya jika semua isian bagian itu sudah diisi
 export function SendGroupButton({
   groupId,
   keys,
@@ -377,7 +377,7 @@ export function SendGroupButton({
           try {
             setMessage(await onSubmit(groupId, [...keys]));
           } catch {
-            setMessage("Jawaban gagal dikirim. Coba kirim lagi.");
+            setMessage("Jawaban gagal disimpan. Coba simpan lagi.");
           } finally {
             setBusy(false);
           }
@@ -391,12 +391,12 @@ export function SendGroupButton({
         {sent ? (
           <>
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Terkirim
+            Tersimpan
           </>
         ) : busy ? (
-          "Mengirim..."
+          "Menyimpan..."
         ) : (
-          "Kirim"
+          "Simpan Jawaban"
         )}
       </button>
       {!filled && !sent && (

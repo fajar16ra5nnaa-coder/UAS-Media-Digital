@@ -47,7 +47,7 @@ function GroupKirim({
  * Pasangkan kalimat ↔ simbol dengan cara "tarik garis" seperti di dokumen:
  * klik titik pada kalimat, lalu klik titik pada simbol (atau sebaliknya).
  * Garis bezier digambar via SVG overlay; hasil dipetakan ke answers[alifN]
- * agar alur Kirim / Panel Guru tidak berubah.
+ * agar alur Simpan Jawaban / Panel Guru tidak berubah.
  */
 const PLSV_AUDIT_HINTS = [
   {

@@ -1,9 +1,9 @@
 /**
  * Registry grup isian LKPD.
  *
- * Setiap grup = satu tombol "Kirim" di halaman LKPD. Grup hanya boleh dikirim
+ * Setiap grup = satu tombol "Simpan Jawaban" di halaman LKPD. Grup hanya boleh disimpan
  * saat semua keys terisi, dan tombol "Kumpulkan" di akhir halaman hanya aktif
- * ketika seluruh grup sudah terkirim.
+ * ketika seluruh grup sudah disimpan.
  *
  * PENTING: registry ini hanya menyimpan daftar kunci isian — tidak memuat
  * kunci jawaban maupun penilaian benar/salah. Penilaian dilakukan Guru melalui
@@ -214,7 +214,7 @@ export function groupKeys(lks: LksNumber, groupId: string): string[] {
   return LKPD_GROUPS[lks].find((g) => g.id === groupId)?.keys ?? [];
 }
 
-/** Cari grup pemilik sebuah kunci isian (dipakai untuk membatalkan status terkirim). */
+/** Cari grup pemilik sebuah kunci isian (dipakai untuk membatalkan status tersimpan). */
 export function groupOfKey(
   lks: LksNumber,
   key: string,
@@ -222,7 +222,7 @@ export function groupOfKey(
   return LKPD_GROUPS[lks].find((g) => g.keys.includes(key));
 }
 
-/** Semua grup pada satu LKS sudah ditandai terkirim. */
+/** Semua grup pada satu LKS sudah ditandai tersimpan. */
 export function allGroupsSent(
   lks: LksNumber,
   sent: Record<string, boolean>,

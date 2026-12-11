@@ -276,7 +276,7 @@ export default function LkpdPage() {
           2: {},
           3: {},
         };
-        // Grup dianggap terkirim bila seluruh isianya sudah ada di data tersimpan
+        // Grup dianggap tersimpan bila seluruh isianya sudah ada di data tersimpan
         const sent: Record<LksNumber, Record<string, boolean>> = {
           1: {},
           2: {},
@@ -364,7 +364,7 @@ export default function LkpdPage() {
       ...prev,
       [activeLks]: { ...prev[activeLks], [key]: val },
     }));
-    // Jawaban grup yang sudah terkirim berubah → status terkirim dibatalkan
+    // Jawaban grup yang sudah tersimpan berubah → status tersimpan dibatalkan
     const grp = groupOfKey(activeLks, key);
     if (grp && sentGroups[activeLks][grp.id]) {
       setSentGroups((prev) => {
@@ -394,7 +394,7 @@ export default function LkpdPage() {
     });
   }
 
-  // Kirim satu grup jawaban (per LKS) tanpa membuka kunci/benar-salah
+  // Simpan satu grup jawaban (per LKS) tanpa membuka kunci/benar-salah
   async function submitGroup(
     lks: LksNumber,
     groupId: string,
@@ -404,7 +404,7 @@ export default function LkpdPage() {
     if (!keys.every((k) => (answers[k] ?? "").trim())) {
       return "Lengkapi jawaban pada bagian ini terlebih dahulu.";
     }
-    if (!user) return "Masuk akun untuk mengirim jawabanmu kepada Guru.";
+    if (!user) return "Masuk akun untuk menyimpan jawabanmu.";
     try {
       const supabase = createClient();
       const { error } = await supabase.from("lkpd_submissions").upsert(
@@ -419,27 +419,27 @@ export default function LkpdPage() {
         },
         { onConflict: "user_id,stage_number" },
       );
-      if (error) return `Gagal mengirim: ${error.message}`;
+      if (error) return `Gagal menyimpan: ${error.message}`;
       setSentGroups((prev) => ({
         ...prev,
         [lks]: { ...prev[lks], [groupId]: true },
       }));
-      return "Terkirim.";
+      return "Tersimpan.";
     } catch {
-      return "Jawaban gagal dikirim. Coba kirim lagi.";
+      return "Jawaban gagal disimpan. Coba simpan lagi.";
     }
   }
 
   const handleSubmitGroup = (groupId: string, keys: string[]) =>
     submitGroup(activeLks, groupId, keys);
 
-  // Semua grup LKS aktif sudah terisi dan terkirim?
+  // Semua grup LKS aktif sudah terisi dan tersimpan?
   const lksComplete =
     allKeysFilled(activeLks, answersByLks[activeLks]) &&
     allGroupsSent(activeLks, sentGroups[activeLks]);
   const lksGroups = LKPD_GROUPS[activeLks];
 
-  // Kumpulkan: hanya aktif setelah seluruh bagian terisi & terkirim
+  // Kumpulkan: hanya aktif setelah seluruh bagian terisi & tersimpan
   async function handleKumpulkan() {
     if (!lksComplete) {
       setSaveMessage("Lengkapi dan kirim semua bagian LKPD terlebih dahulu.");
@@ -805,8 +805,8 @@ export default function LkpdPage() {
                 </div>
                 <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
                   {lksGroups.filter((g) => sentGroups[activeLks][g.id]).length}{" "}
-                  dari {lksGroups.length} bagian terkirim. Tombol aktif setelah
-                  seluruh bagian terisi dan dikirim.
+                  dari {lksGroups.length} bagian tersimpan. Tombol aktif setelah
+                  seluruh bagian terisi dan disimpan.
                 </p>
                 {completedLks[activeLks] && (
                   <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--emerald)]">

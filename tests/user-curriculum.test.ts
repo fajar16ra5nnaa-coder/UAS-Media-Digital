@@ -139,7 +139,7 @@ describe("Panel Guru — tinjauan LKPD lengkap (buildLkpdReview)", () => {
 });
 
 describe("LKS 2 — kelengkapan LKPD_GROUPS & review (full PDF)", () => {
-  it("registry LKS 2 memuat grup observe, intervaldiff, geometry (1 Kirim), alif HP", async () => {
+  it("registry LKS 2 memuat grup observe, intervaldiff, geometry (1 Simpan Jawaban), alif HP", async () => {
     const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
     const ids = LKPD_GROUPS[2].map((g) => g.id);
     expect(ids).toContain("observe");
@@ -221,7 +221,7 @@ describe("LKS 2 — Pernyataan tanda hubung (dokumen hal. 173)", () => {
     );
   });
 
-  it("panel pernyataan menyatu di grup alif (satu Kirim) & review Panel Guru ikut", async () => {
+  it("panel pernyataan menyatu di grup alif (satu Simpan Jawaban) & review Panel Guru ikut", async () => {
     const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
     expect(LKPD_GROUPS[2].some((g) => g.id === "signs")).toBe(false);
     const alif = LKPD_GROUPS[2].find((g) => g.id === "alif")!;
@@ -321,7 +321,7 @@ describe("LKS 2 — Latihan 3 Cara Penyajian (dokumen hal. 174)", () => {
 });
 
 describe("LKS 3 — dokumen full PDF (hal. 177–181)", () => {
-  it("grup observe = 6 informasi baris + 6 pernyataan sifat; diskusi = 4 kunci (satu Kirim)", async () => {
+  it("grup observe = 6 informasi baris + 6 pernyataan sifat; diskusi = 7 kunci (satu Simpan Jawaban)", async () => {
     const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
     const ids = LKPD_GROUPS[3].map((g) => g.id);
     expect(ids).not.toContain("properties");

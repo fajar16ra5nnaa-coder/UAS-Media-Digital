@@ -135,7 +135,7 @@ const RECALL_HINT_TIERS: {
   },
 ];
 
-// Daftar kunci tiap grup diambil dari registry agar sama dengan gating Kirim/Kumpulkan
+// Daftar kunci tiap grup diambil dari registry agar sama dengan gating Simpan Jawaban/Kumpulkan
 const RECALL_KEYS = groupKeys(1, "recall");
 const AGREEMENT1_KEYS = groupKeys(1, "agreement1");
 const TABLE1_KEYS = groupKeys(1, "table1");
