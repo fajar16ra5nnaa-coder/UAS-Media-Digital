@@ -185,7 +185,7 @@ export default function DiskusiPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-      <div className="border-b border-[var(--border)] pb-5">
+      <div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
           Ruang Diskusi Kelas PLSV
         </h1>
@@ -194,7 +194,7 @@ export default function DiskusiPage() {
       {loading ? (
         <div className="mt-6 h-80 animate-pulse rounded-xl bg-[var(--surface-muted)]" />
       ) : !user || !profile ? (
-        <div className="mt-6 max-w-xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+        <div className="mx-auto mt-6 max-w-xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--cobalt-soft)] text-[var(--cobalt)]">
             <Lock className="h-5 w-5" />
           </div>
