@@ -7,7 +7,6 @@ import {
   ArrowRight,
   GraduationCap,
   LogIn,
-  ShieldCheck,
   UserCheck,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -173,21 +172,7 @@ export default function MasukPage() {
         {showDemo && (
         <aside className="mt-4 flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--emerald)]/30 bg-[var(--emerald-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--emerald)]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Akses Pengujian Cepat
-            </div>
-            <h2 className="mt-3 font-display text-lg font-semibold text-[var(--ink)]">
-              Mode Demo 1-Klik
-            </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-              Dirancang khusus untuk memudahkan dosen pengampu atau pengamat
-              mengevaluasi fitur penuh dari perspektif Siswa dan Guru tanpa
-              perlu mendaftar ulang. Data demo terhubung langsung ke basis data
-              asli.
-            </p>
-
-            <div className="mt-5 space-y-3">
+            <div className="space-y-3">
               <button
                 type="button"
                 onClick={() => handleDemo("siswa")}
@@ -240,10 +225,6 @@ export default function MasukPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3 text-xs text-[var(--ink-muted)]">
-            <span className="font-semibold text-[var(--ink)]">Catatan:</span>{" "}
-            Lab Persamaan (PLSV) (<Link href="/sandbox" className="text-[var(--cobalt)] underline">/sandbox</Link>) juga dapat dieksplorasi secara bebas tanpa login terlebih dahulu.
-          </div>
         </aside>
         )}
       </div>
