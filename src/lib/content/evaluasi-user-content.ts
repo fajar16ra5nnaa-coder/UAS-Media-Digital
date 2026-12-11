@@ -59,7 +59,7 @@ export function normalizeEvalNumber(raw: string): string {
 
 export function evaluateCreativeSubmission(
   responses: Record<string, string>,
-  quickChecks: Record<string, string>
+  quickChecks: Record<string, string> = {}
 ): CreativeEvaluationSummary {
   let answeredProblems = 0;
   let matchedQuickChecks = 0;
