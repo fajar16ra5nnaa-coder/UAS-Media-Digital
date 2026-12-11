@@ -368,29 +368,30 @@ export const USER_EVALUATION_PROBLEMS: readonly EvaluationProblem[] = [
     topic: "PtLSV",
     title: "Batas Polutan Mesin Industri Pabrik Merdeka",
     prompt:
-      "Pabrik Merdeka menggunakan sebuah mesin dalam proses industri. Ketika memulai bekerja, mesin tersebut menghasilkan 5 kg polutan untuk menghidupkan mesin dan menghasilkan 3 kg polutan setiap jam pemakaiannya. Pabrik tersebut bisa mengelola polutan maksimal sebesar 150 kg per 5 hari kerja supaya polutan tidak mencemari lingkungan.",
+      "Dalam proses industri, penggunaan mesin merupakan hal yang tak terelakkan. Mesin-mesin ini berperan penting dalam mengubah bahan baku menjadi produk jadi. Namun, di balik efisiensi yang ditawarkan, proses industri juga tak lepas dari dampak negatif terhadap lingkungan yang berupa polutan.\n\nPabrik Merdeka menggunakan sebuah mesin dalam proses industri. Ketika memulai bekerja, mesin tersebut menghasilkan 5 kg polutan untuk menghidupkan mesin dan menghasilkan 3 kg polutan setiap jam pemakaiannya. Pabrik tersebut bisa mengelola polutan maksimal sebesar 150 kg per 5 hari kerja supaya polutan tidak mencemari lingkungan.",
     subQuestions: [
       {
         key: "q4a",
         label:
-          "a. Buatlah bentuk pertidaksamaan dari durasi penggunaan mesin per hari dan sebutkan minimal 3 himpunan penyelesaian yang memenuhi:",
+          "a. Buatlah bentuk pertidaksamaan yang menyatakan durasi waktu penggunaan mesin per hari sehingga polutan dapat dikelola dengan baik dan tidak mencemari lingkungan. Sebutkan minimal 3 himpunan pernyelesaian yang memenuhi pertidaksamaan yang telah kamu buat.",
         placeholder:
-          "Batas per hari = 150 ÷ 5 = 30 kg. Model: 5 + 3x ≤ 30 ↔ ...",
+          "Tulis bentuk pertidaksamaanmu, lalu sebutkan minimal 3 himpunan penyelesaian yang memenuhi...",
         inputKind: "textarea",
       },
       {
         key: "q4b",
         label:
-          "b. Nyatakan himpunan penyelesaian pertidaksamaan tersebut dalam 3 cara berbeda (Notasi Interval, Notasi Pembentuk Himpunan, dan Garis Bilangan):",
+          "b. Nyatakanlah himpunan penyelesaian pertidaksamaan tersebut dengan 3 cara yang berbeda.",
         placeholder:
-          "1. Notasi interval: ...\n2. Notasi pembentuk himpunan: ...\n3. Garis bilangan: ...",
+          "Tuliskan 3 cara berbeda untuk menyatakan himpunan penyelesaiannya: \n1. ... \n2. ... \n3. ...",
         inputKind: "textarea",
       },
       {
         key: "q4c",
         label:
-          "c. Apabila mesin digunakan selama 6 jam setiap harinya, apakah polutan dapat dikelola dengan baik? Tuliskan langkah pembuktian substitusi secara rinci:",
-        placeholder: "Substitusi x = 6 ke 5 + 3x ≤ 30: ...",
+          "c. Apabila penggunaan mesin tersebut berdurasi 6 jam setiap harinya, apakah polutan yang dihasilkan dapat dikelola oleh pabrik tersebut? Tuliskan langkah penyelesaianmu secara rinci.",
+        placeholder:
+          "Tuliskan langkah penyelesaianmu secara rinci...",
         inputKind: "yesno_reason",
       },
     ],

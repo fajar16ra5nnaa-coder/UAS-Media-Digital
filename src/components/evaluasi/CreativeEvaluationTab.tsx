@@ -223,7 +223,7 @@ export function CreativeEvaluationTab() {
               {/* Stimulus soal + diagram opsional */}
               <div className="grid gap-4 md:grid-cols-12">
                 <p
-                  className={`text-[15px] leading-7 text-[var(--ink)] ${
+                  className={`whitespace-pre-line text-[15px] leading-7 text-[var(--ink)] ${
                     problem.number === 2 || problem.number === 3
                       ? "md:col-span-7"
                       : "md:col-span-12"
