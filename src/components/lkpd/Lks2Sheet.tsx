@@ -1423,12 +1423,18 @@ export function Lks2Sheet({
         />
       </section>
 
-      <ReflectionBlock prefix="lks2" values={answers} onChange={setAnswer} />
-      <GroupKirim
-        groupId="reflection"
-        answers={answers}
-        onSubmitGroup={onSubmitGroup}
-        sentGroups={sentGroups}
+      <ReflectionBlock
+        prefix="lks2"
+        values={answers}
+        onChange={setAnswer}
+        footer={
+          <GroupKirim
+            groupId="reflection"
+            answers={answers}
+            onSubmitGroup={onSubmitGroup}
+            sentGroups={sentGroups}
+          />
+        }
       />
     </div>
   );

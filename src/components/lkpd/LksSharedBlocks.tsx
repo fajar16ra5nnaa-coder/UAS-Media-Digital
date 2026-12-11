@@ -211,10 +211,13 @@ export function ReflectionBlock({
   prefix,
   values,
   onChange,
+  footer,
 }: {
   prefix: string;
   values: Record<string, string>;
   onChange: (key: string, val: string) => void;
+  /** Konten opsional di dalam kotak (mis. tombol Kirim), rata kiri bawah. */
+  footer?: React.ReactNode;
 }) {
   return (
     <div className="grid gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 p-4 md:grid-cols-2">
@@ -260,6 +263,8 @@ export function ReflectionBlock({
           className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)] focus:border-[var(--cobalt)] focus:outline-none"
         />
       </div>
+
+      {footer && <div className="md:col-span-2 -mt-1">{footer}</div>}
     </div>
   );
 }
