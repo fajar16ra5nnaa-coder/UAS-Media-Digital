@@ -979,13 +979,19 @@ export const LKS3_CONTENT = {
   shortTitle: "Menyelesaikan PtLSV",
   title: "Menyelesaikan Pertidaksamaan Linear Satu Variabel (PtLSV)",
   objectives: [
-    "Siswa mampu menggunakan sifat-sifat ketidaksamaan (termasuk perkalian/pembagian bilangan negatif) untuk menyelesaikan PtLSV.",
-    "Siswa mampu menyelesaikan masalah kontekstual yang berkaitan dengan PtLSV.",
+    "Siswa mampu menggunakan sifat-sifat ketidaksamaan dalam menyelesaikan masalah pertidaksamaan",
+    "Siswa mampu menyelesaikan masalah kontekstual yang berkaitan dengan pertidaksamaan linear satu variabel",
   ],
   introContext: {
     title: "Masalah Kontekstual: Ongkos Ojek Online Bu Ani",
     story:
-      "Bu Ani ingin pergi ke pasar yang berjarak kurang dari 12 km dari rumahnya. Tarif ojek online tersebut adalah Rp6.000 untuk biaya panggil dan Rp3.500 per kilometer. Jika Bu Ani memiliki uang Rp50.000, apakah uang tersebut cukup untuk membayar tarif ojek online itu?",
+      "Bu Ani ingin pergi ke pasar yang berjarak kurang dari 12 km dari rumahnya. Ia memutuskan untuk naik ojek online. Tarif ojek online tersebut adalah Rp6.000 untuk biaya panggil dan Rp3.500 per kilometer. Jika Bu Ani memiliki uang Rp50.000, apakah uang tersebut cukup untuk membayar tarif ojek online itu?",
+    callout:
+      "Kita dapat memecahkan permasalahan di atas maupun masalah lain yang sejenis dengan menyelesaikan pertidaksamaan linear satu variabel.",
+    tahukahKalian: {
+      text: "Pertidaksamaan berperan sebagai \u201cpenjaga gerbang\u201d dalam algoritma. Mereka menentukan kapan suatu proses komputasi harus terus berjalan dan kapan harus berhenti. Ini sangat krusial karena tanpa kondisi berhenti yang jelas, sebuah algoritma bisa berjalan terus-menerus dan tidak efisien, bahkan bisa menyebabkan sistem crash.",
+      source: "Gramedia",
+    },
     feedback:
       "Karena jarak d < 12 km, biaya total = 6.000 + 3.500d < 6.000 + 3.500(12) = 6.000 + 42.000 = Rp48.000. Karena Rp48.000 < Rp50.000, uang Bu Ani CUKUP!",
   },
@@ -996,65 +1002,90 @@ export const LKS3_CONTENT = {
   observationPatterns: [
     {
       op: "Pengurangan",
-      left: "x + 8 < 5  →  x < −3",
-      right: "x + 8 > 5  →  x > −3",
+      left: "x + 8 < 5  →  x + 8 − 8 < 5 − 8  →  x < −3",
+      right: "x + 8 > 5  →  x + 8 − 8 > 5 − 8  →  x > −3",
       signChanged: false,
     },
     {
       op: "Penjumlahan",
-      left: "y − 3 < 11  →  y < 14",
-      right: "y − 3 > 11  →  y > 14",
+      left: "y − 3 < 11  →  y − 3 + 3 < 11 + 3  →  y < 14",
+      right: "y − 3 > 11  →  y − 3 + 3 > 11 + 3  →  y > 14",
       signChanged: false,
     },
     {
       op: "Pembagian Bilangan Positif",
-      left: "3z < 18  →  z < 6",
-      right: "3z > 18  →  z > 6",
+      left: "3z < 18  →  3z/3 < 18/3  →  z < 6",
+      right: "3z > 18  →  3z/3 > 18/3  →  z > 6",
       signChanged: false,
     },
     {
       op: "Perkalian Bilangan Positif",
-      left: "(1/5)j < 10  →  j < 50",
-      right: "(1/5)j > 10  →  j > 50",
+      left: "(1/5)j < 10  →  (1/5)j × 5 < 10 × 5  →  j < 50",
+      right: "(1/5)j > 10  →  (1/5)j × 5 > 10 × 5  →  j > 50",
       signChanged: false,
     },
     {
       op: "Pembagian Bilangan Negatif",
-      left: "−7k < 14  →  k > −2",
-      right: "−7k > 14  →  k < −2",
+      left: "−7k < 14  →  −7k/−7 < 14/−7  →  k > −2",
+      right: "−7k > 14  →  −7k/−7 > 14/−7  →  k < −2",
       signChanged: true,
     },
     {
       op: "Perkalian Bilangan Negatif",
-      left: "−(1/4)m < 12  →  m > −48",
-      right: "−(1/4)m > 12  →  m < −48",
+      left: "−(1/4)m < 12  →  −(1/4)m × (−4) < 12 × (−4)  →  m > −48",
+      right: "−(1/4)m > 12  →  −(1/4)m × (−4) > 12 × (−4)  →  m < −48",
       signChanged: true,
     },
   ],
   inequalityProperties: [
     {
       id: "ip1",
-      text: "Operasi pengurangan dan penjumlahan pada kedua ruas PtLSV TIDAK mengubah arah tanda pertidaksamaan.",
+      text: "Operasi pengurangan pada pertidaksamaan linear satu variabel tidak mengubah tanda pertidaksamaannya. Dengan demikian:\nJika a < b maka a − c < b − c\nJika a > b maka a − c > b − c",
       expected: "ya",
-      explanation: "Benar! Jika a < b maka a ± c < b ± c.",
+      explanation:
+        "Benar. Mengurangi kedua ruas dengan bilangan yang sama tidak mengubah arah tanda: jika a < b maka a − c < b − c.",
     },
     {
       id: "ip2",
-      text: "Operasi perkalian dan pembagian dengan bilangan POSITIF pada kedua ruas PtLSV TIDAK mengubah arah tanda pertidaksamaan.",
+      text: "Operasi penjumlahan pada pertidaksamaan linear satu variabel tidak mengubah tanda pertidaksamaannya. Dengan demikian:\nJika a < b maka a + c < b + c\nJika a > b maka a + c > b + c",
       expected: "ya",
-      explanation: "Benar! Untuk c > 0, jika a < b maka ac < bc dan a/c < b/c.",
+      explanation:
+        "Benar. Menambah kedua ruas dengan bilangan yang sama tidak mengubah arah tanda: jika a < b maka a + c < b + c.",
     },
     {
       id: "ip3",
-      text: "Operasi perkalian dan pembagian dengan bilangan NEGATIF pada kedua ruas PtLSV AKAN MEMBALIK arah tanda pertidaksamaan.",
+      text: "Operasi pembagian dengan bilangan positif pada pertidaksamaan linear satu variabel tidak mengubah tanda pertidaksamaannya. Dengan demikian:\nJika a < b maka a/c < b/c\nJika a > b maka a/c > b/c",
       expected: "ya",
       explanation:
-        "Benar! Contoh: −7k < 14 dibagi −7 menghasilkan k > −2 (tanda < berbalik menjadi >).",
+        "Benar. Membagi kedua ruas dengan bilangan positif tidak mengubah arah tanda. Contoh: 3z < 18 dibagi 3 menghasilkan z < 6.",
+    },
+    {
+      id: "ip4",
+      text: "Operasi perkalian dengan bilangan positif pada pertidaksamaan linear satu variabel tidak mengubah tanda pertidaksamaannya. Dengan demikian:\nJika a < b maka a × c < b × c\nJika a > b maka a × c > b × c",
+      expected: "ya",
+      explanation:
+        "Benar. Mengalikan kedua ruas dengan bilangan positif tidak mengubah arah tanda. Contoh: (1/5)j < 10 dikali 5 menghasilkan j < 50.",
+    },
+    {
+      id: "ip5",
+      text: "Operasi pembagian dengan bilangan negatif pada pertidaksamaan linear satu variabel akan mengubah tanda pertidaksamaannya. Dengan demikian:\nJika a < b maka a/−c > b/−c\nJika a > b maka a/−c < b/−c",
+      expected: "ya",
+      explanation:
+        "Benar. Membagi kedua ruas dengan bilangan negatif MEMBALIK arah tanda. Contoh: −7k < 14 dibagi −7 menghasilkan k > −2.",
+    },
+    {
+      id: "ip6",
+      text: "Operasi perkalian dengan bilangan negatif pada pertidaksamaan linear satu variabel akan mengubah tanda pertidaksamaannya. Dengan demikian:\nJika a < b maka a × (−c) > b × (−c)\nJika a > b maka a × (−c) < b × (−c)",
+      expected: "ya",
+      explanation:
+        "Benar. Mengalikan kedua ruas dengan bilangan negatif MEMBALIK arah tanda. Contoh: −(1/4)m < 12 dikali (−4) menghasilkan m > −48.",
     },
   ] as readonly YesNoStatement[],
   anaEggsProblem: {
     story:
-      "Ana membantu ibunya berjualan di pasar. Seorang pembeli membeli 5 butir telur. Saat Ana meletakkan bandul 250 gram (100g + 100g + 50g), ternyata timbangan telur lebih berat. Namun, ketika Ana menambahkan bandul 10 gram lagi (total 260 gram), timbangan bandul menjadi lebih berat. Berapakah kemungkinan berat 5 butir telur (dan berat rata-rata 1 butir telur) tersebut?",
+      "Ana sedang membantu ibunya berjualan di pasar. Seorang pembeli ingin membeli 5 butir telur. Ana menggunakan timbangan tradisional untuk menimbang telur tersebut. Ia memiliki bandul dengan berat 1kg, 500g, 100g, 50g, dan 10g. Saat Ana meletakkan bandul 250 gram, ternyata timbangan telur lebih berat. Namun, ketika Ana menambahkan bandul 10 gram lagi, timbangan bandulnya menjadi lebih berat.",
+    question:
+      "Berapakah kemungkinan berat dari lima butir telur tersebut? Bantulah Ana untuk menemukan jawabannya.",
     feedback:
       "Misal T = berat 5 butir telur → 250 < T < 260 gram (kemungkinan antara 250 g dan 260 g, misal 255 g). Jika t = berat 1 butir telur → 250 < 5t < 260 ↔ 50 < t < 52 gram per butir.",
   },
@@ -1068,7 +1099,7 @@ export const LKS3_CONTENT = {
     },
     pabrikBaru: {
       story:
-        "Sebuah perusahaan ingin membangun pabrik baru berbentuk persegi panjang dengan luas minimal 640 m² dan lebar 20 m. Lahan yang tersedia berbentuk persegi panjang berukuran panjang 40 m dan lebar 30 m.",
+        "Sebuah perusahaan ingin membangun pabrik baru berbentuk persegi panjang dengan luas minimal 640 m² dan lebar 20 m. Lahan yang akan digunakan untuk membangun pabrik itu berbentuk persegi panjang dengan ukuran panjang 40 m dan lebar 30 m.",
       acceptedMaxArea: ["800", "800m2"],
       feedback:
         "(a) Luas ≥ 640 ↔ 20p ≥ 640 ↔ p ≥ 32 m. Karena panjang lahan maksimal 40 m, kemungkinan panjang pabrik adalah 32 m, 33 m, ..., hingga 40 m (32 ≤ p ≤ 40). (b) Dengan lebar tetap 20 m, luas terbesar adalah 40 m × 20 m = 800 m² (catatan: jika seluruh lahan dipakai tanpa batasan lebar 20 m, luas lahan total 40 × 30 = 1.200 m²).",

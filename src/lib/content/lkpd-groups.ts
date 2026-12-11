@@ -60,6 +60,11 @@ const LKS2_OBSERVE_KEYS = [
 
 const LKS2_ALIF_HP_KEYS = LKS2_CONTENT.alifMatching.map((r) => `${r.id}_hp`);
 
+const LKS3_OBSERVE_KEYS = Array.from(
+  { length: LKS3_CONTENT.observationPatterns.length },
+  (_, i) => `lks3_obs${i + 1}`,
+);
+
 export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
   1: [
     { id: "intro", label: "Pengantar", keys: ["lks1_intro"] },
@@ -175,20 +180,23 @@ export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
     { id: "intro", label: "Pengantar", keys: ["lks3_intro"] },
     { id: "recall", label: "Ayo Mengingat Kembali", keys: ["lks3_recall"] },
     {
-      id: "properties",
-      label: "Sifat Pertidaksamaan",
-      keys: [...LKS3_CONTENT.inequalityProperties.map((s) => s.id)],
+      id: "observe",
+      label: "Ayo Mengamati (Sifat Pertidaksamaan)",
+      keys: [
+        ...LKS3_OBSERVE_KEYS,
+        ...LKS3_CONTENT.inequalityProperties.map((s) => s.id),
+      ],
     },
     { id: "eggs", label: "Timbangan Telur Ana", keys: ["lks3_eggs"] },
     {
-      id: "limbah",
-      label: "Ayo Berdiskusi: Limbah Pabrik",
-      keys: ["lks3_limbah_jam", "lks3_limbah_work"],
-    },
-    {
-      id: "pabrik",
-      label: "Ayo Berdiskusi: Pabrik Baru",
-      keys: ["lks3_pabrik_luas", "lks3_pabrik_work"],
+      id: "diskusi",
+      label: "Ayo Berdiskusi (Limbah Pabrik & Pabrik Baru)",
+      keys: [
+        "lks3_limbah_jam",
+        "lks3_limbah_work",
+        "lks3_pabrik_luas",
+        "lks3_pabrik_work",
+      ],
     },
     {
       id: "reflection",
@@ -359,8 +367,11 @@ function buildLks3Labels(): Record<string, string> {
     lks3_kesimpulan: "Kesimpulan LKS 3",
     lks3_pertanyaan: "Pertanyaan siswa",
   };
+  LKS3_CONTENT.observationPatterns.forEach((_, i) => {
+    map[`lks3_obs${i + 1}`] = `Informasi yang Diperoleh (baris ${i + 1})`;
+  });
   for (const s of LKS3_CONTENT.inequalityProperties) {
-    map[s.id] = `Setuju? ${s.text}`;
+    map[s.id] = `Setuju? ${s.text.split("\\n")[0]}`;
   }
   return map;
 }

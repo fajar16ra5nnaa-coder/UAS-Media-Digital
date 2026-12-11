@@ -590,22 +590,34 @@ function buildLks3(answers: Record<string, unknown>): LkpdReviewGroup[] {
         pembahasan: `Model jawaban: ${c.recallFeedback}`,
       },
     ],
-    properties: c.inequalityProperties.map((s) => ({
-      key: s.id,
-      question: `Setujukah kamu?\n“${s.text}”`,
-      grade: (a: string) => a.toLowerCase() === s.expected,
-      correctAnswer: formatAnswer(s.expected),
-      pembahasan: s.explanation,
-    })),
+    observe: [
+      ...c.observationPatterns.map((p, i) => ({
+        key: `lks3_obs${i + 1}`,
+        question: `Baris ${i + 1} — Tuliskan informasi yang kamu peroleh dari pengamatanmu:\n${p.left}\n${p.right}`,
+        correctAnswer: p.signChanged
+          ? "Operasi perkalian/pembagian dengan bilangan NEGATIF pada kedua ruas MEMBALIK arah tanda pertidaksamaan."
+          : "Operasi penjumlahan/pengurangan, serta perkalian/pembagian dengan bilangan POSITIF pada kedua ruas, TIDAK mengubah arah tanda pertidaksamaan.",
+        pembahasan: p.signChanged
+          ? "Amati hasilnya: −7k < 14 → k > −2 dan −(1/4)m < 12 → m > −48. Tanda berubah arah karena kedua ruas dibagi/dikali bilangan negatif."
+          : "Amati hasilnya: menambah/mengurangi (atau mengalikan/membagi dengan bilangan positif) kedua ruas dengan bilangan yang sama TIDAK mengubah arah tanda.",
+      })),
+      ...c.inequalityProperties.map((s) => ({
+        key: s.id,
+        question: `Menurut pengamatanmu, setujukah kalian dengan pernyataan berikut?\n“${s.text}”`,
+        grade: (a: string) => a.toLowerCase() === s.expected.toLowerCase(),
+        correctAnswer: formatAnswer(s.expected),
+        pembahasan: s.explanation,
+      })),
+    ],
     eggs: [
       {
         key: "lks3_eggs",
-        question: `${c.anaEggsProblem.story}`,
+        question: `${c.anaEggsProblem.story}\n${c.anaEggsProblem.question}`,
         correctAnswer: "250 < T < 260 gram (50 < t < 52 gram per butir)",
         pembahasan: `Model jawaban: ${c.anaEggsProblem.feedback}`,
       },
     ],
-    limbah: [
+    diskusi: [
       {
         key: "lks3_limbah_jam",
         question: `${c.diskusiProblems.limbahPabrik.story}\n(a) Berapa jam maksimal pabrik boleh beroperasi per hari?`,
@@ -621,11 +633,9 @@ function buildLks3(answers: Record<string, unknown>): LkpdReviewGroup[] {
         correctAnswer: "2 + 16x ≤ 82  ↔  x ≤ 5",
         pembahasan: c.diskusiProblems.limbahPabrik.feedback,
       },
-    ],
-    pabrik: [
       {
         key: "lks3_pabrik_luas",
-        question: `${c.diskusiProblems.pabrikBaru.story}\nBerapa luas terbesar pabrik baru tersebut?`,
+        question: `${c.diskusiProblems.pabrikBaru.story}\n(b) Berapa luas terbesar pabrik baru yang dapat dibangun?`,
         grade: (a: string) =>
           mathMatches(a, c.diskusiProblems.pabrikBaru.acceptedMaxArea),
         correctAnswer: "800 m² (40 m × 20 m)",
@@ -634,7 +644,7 @@ function buildLks3(answers: Record<string, unknown>): LkpdReviewGroup[] {
       {
         key: "lks3_pabrik_work",
         question:
-          "Tunjukkan cara penyelesaianmu: tentukan kemungkinan panjang pabrik baru dan luas terbesarnya!",
+          `${c.diskusiProblems.pabrikBaru.story}\n(a) Tuliskan berbagai kemungkinan ukuran panjang dari pabrik baru agar luasnya minimal 640 m² dengan ukuran lebarnya tetap 20 m.\n(b) Hitung luas terbesar yang mungkin!`,
         correctAnswer: "32 ≤ p ≤ 40 → luas terbesar 40 × 20 = 800 m²",
         pembahasan: c.diskusiProblems.pabrikBaru.feedback,
       },

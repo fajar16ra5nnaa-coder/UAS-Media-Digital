@@ -319,3 +319,43 @@ describe("LKS 2 — Latihan 3 Cara Penyajian (dokumen hal. 174)", () => {
     expect(keyLabel(2, "rep3_nb_dir")).toContain("x ≤ −15");
   });
 });
+
+describe("LKS 3 — dokumen full PDF (hal. 177–181)", () => {
+  it("grup observe = 6 informasi baris + 6 pernyataan sifat; diskusi = 4 kunci (satu Kirim)", async () => {
+    const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
+    const ids = LKPD_GROUPS[3].map((g) => g.id);
+    expect(ids).not.toContain("properties");
+    expect(ids).not.toContain("limbah");
+    expect(ids).not.toContain("pabrik");
+    const observe = LKPD_GROUPS[3].find((g) => g.id === "observe")!;
+    for (const k of ["lks3_obs1", "lks3_obs2", "lks3_obs3", "lks3_obs4", "lks3_obs5", "lks3_obs6"]) {
+      expect(observe.keys).toContain(k);
+    }
+    for (const k of ["ip1", "ip2", "ip3", "ip4", "ip5", "ip6"]) {
+      expect(observe.keys).toContain(k);
+    }
+    const diskusi = LKPD_GROUPS[3].find((g) => g.id === "diskusi")!;
+    expect(diskusi.keys).toEqual([
+      "lks3_limbah_jam",
+      "lks3_limbah_work",
+      "lks3_pabrik_luas",
+      "lks3_pabrik_work",
+    ]);
+  });
+
+  it("pernyataan sifat verbatim dokumen (6 baris, semua Ya) & Panel Guru menilainya objektif", async () => {
+    const { LKS3_CONTENT } = await import(
+      "../src/lib/content/lkpd-user-content"
+    );
+    expect(LKS3_CONTENT.inequalityProperties).toHaveLength(6);
+    expect(
+      LKS3_CONTENT.inequalityProperties.every((p) => p.expected === "ya"),
+    ).toBe(true);
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const groups = buildLkpdReview(3, { ip5: "ya", ip6: "tidak", lks3_obs1: "tanda tetap" });
+    const items = groups.flatMap((g) => g.items);
+    expect(items.find((i) => i.key === "ip5")?.status).toBe("correct");
+    expect(items.find((i) => i.key === "ip6")?.status).toBe("wrong");
+    expect(items.find((i) => i.key === "lks3_obs1")?.status).toBe("review");
+  });
+});

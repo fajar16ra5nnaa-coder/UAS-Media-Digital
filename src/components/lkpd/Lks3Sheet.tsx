@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
-import { AlertTriangle } from "lucide-react";
+import Image from "next/image";
+import { Lightbulb, Quote } from "lucide-react";
 import { LKS3_CONTENT } from "@/lib/content/lkpd-user-content";
 import { TimbanganTelurDiagram } from "@/components/math/CurriculumDiagrams";
 import {
+  HintLadder,
   ReflectionBlock,
   SectionBadge,
   SendGroupButton,
@@ -34,6 +36,69 @@ function GroupKirim({
   );
 }
 
+const OBS_HINTS = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Apa yang sama di kedua contoh?",
+    body: "Lihat contoh kiri (tanda <) dan kanan (tanda >) pada baris yang sama. Operasi apa yang dilakukan pada kedua ruas? Perhatikan bahwa operasi yang sama dilakukan pada kedua ruas.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Bandingkan langkah demi langkah",
+    body: "Untuk tiap baris, catat: (1) operasi yang dilakukan pada kedua ruas, (2) apakah arah tandanya tetap atau berbalik, (3) hasil akhirnya. Bandingkan contoh pembagian dengan bilangan positif dan dengan bilangan negatif.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Mengisi Informasi",
+    title: "Kelompokkan polanya",
+    body: "Setelah mencatat keenam baris, kelompokkan: operasi penjumlahan/pengurangan, serta perkalian/pembagian dengan bilangan POSITIF — manakah yang tidak mengubah tanda, dan manakah yang membalik tanda? Itulah informasi yang diminta.",
+  },
+] as const;
+
+const EGGS_HINTS = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Baca pengamatan pertama",
+    body: "Timbangan pertama memakai bandul 250 gram (100 g + 100 g + 50 g) dan sisi telur lebih berat — berarti berat 5 butir telur lebih dari 250 gram.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Baca pengamatan kedua",
+    body: "Setelah ditambah bandul 10 gram (total 260 gram), sisi bandul menjadi lebih berat — berarti berat 5 butir telur kurang dari 260 gram.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Menggabungkan",
+    title: "Susun pertidaksamaan ganda",
+    body: "Gabungkan kedua pengamatan menjadi satu pertidaksamaan ganda untuk berat 5 butir telur, lalu bagi semuanya dengan 5 untuk memperkirakan berat rata-rata 1 butir.",
+  },
+] as const;
+
+const DISKUSI_HINTS = [
+  {
+    level: 1,
+    tag: "Level 1 · Arahan Konseptual",
+    title: "Hitung batas per hari dulu",
+    body: "Soal limbah: jumlah limbah total tidak boleh melebihi 410 liter dalam LIMA hari kerja — hitung dulu berapa batas limbah per hari sebelum menyusun pertidaksamaan.",
+  },
+  {
+    level: 2,
+    tag: "Level 2 · Strategi Pengerjaan",
+    title: "Susun PtLSV-nya",
+    body: "Limbah per hari = limbah awal (2 liter) + 16 liter × banyak jam operasi (x). Batasnya adalah hasil bagi 410 liter dengan 5 hari. Selesaikan dengan operasi yang sama pada kedua ruas.",
+  },
+  {
+    level: 3,
+    tag: "Level 3 · Soal Pabrik Baru",
+    title: "Luas = panjang × lebar",
+    body: "Soal pabrik: luas = panjang × 20 ≥ 640, tentukan kemungkinan panjang terkecilnya — ingat, panjang tidak boleh melebihi 40 m (lebar lahan 30 m tidak dipakai). Untuk bagian (b), luas terbesar = panjang terbesar yang diizinkan × 20.",
+  },
+] as const;
+
 export function Lks3Sheet({
   answers,
   setAnswer,
@@ -45,42 +110,57 @@ export function Lks3Sheet({
   onSubmitGroup: (groupId: string, keys: string[]) => Promise<string>;
   sentGroups: Record<string, boolean>;
 }) {
+  const c = LKS3_CONTENT;
+
   return (
     <div className="space-y-7">
       {/* Header */}
       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <div className="font-mono text-xs font-bold uppercase text-[var(--cobalt)]">
-          {LKS3_CONTENT.code} · Materi Penyelesaian PtLSV
+          {c.code} · Materi Penyelesaian PtLSV
         </div>
         <h2 className="mt-1 font-display text-xl font-bold text-[var(--ink)]">
-          {LKS3_CONTENT.title}
+          {c.title}
         </h2>
         <div className="mt-3 rounded-lg bg-[var(--surface-muted)] p-3">
           <div className="font-mono text-[11px] font-bold uppercase text-[var(--ink-subtle)]">
             Tujuan Pembelajaran
           </div>
           <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[var(--ink)]">
-            {LKS3_CONTENT.objectives.map((obj) => (
+            {c.objectives.map((obj) => (
               <li key={obj}>{obj}</li>
             ))}
           </ul>
         </div>
       </div>
 
-      {/* Pengantar Ojek Online Bu Ani */}
+      {/* Pengantar — dokumen hal. 177 */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <SectionBadge
-          label="Pengantar Kontekstual"
-          title={LKS3_CONTENT.introContext.title}
+          label="Pengantar"
+          title={c.introContext.title}
         />
-        <p className="text-sm leading-relaxed text-[var(--ink)]">
-          {LKS3_CONTENT.introContext.story}
-        </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <Image
+            src="/images/lkpd-l3-buani.png"
+            alt="Bu Ani naik ojek online bersama pengemudinya"
+            width={176}
+            height={132}
+            className="h-32 w-44 shrink-0 rounded-lg border border-[var(--border-subtle)] object-cover"
+          />
+          <p className="text-sm leading-relaxed text-[var(--ink)]">
+            {c.introContext.story}
+          </p>
+        </div>
+        <div className="mt-3 rounded-lg border border-[var(--ochre-border)] bg-[var(--ochre-bg)] px-4 py-3 text-xs font-medium leading-relaxed text-[var(--ochre-ink)]">
+          {c.introContext.callout}
+        </div>
         <textarea
           rows={2}
           value={answers.lks3_intro ?? ""}
           onChange={(e) => setAnswer("lks3_intro", e.target.value)}
           placeholder="Menurutmu, apakah Rp50.000 cukup? Tuliskan alasan matematismu..."
+          aria-label="Pendapat tentang ongkos ojek online Bu Ani"
           className="mt-3 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs"
         />
         <GroupKirim
@@ -89,20 +169,41 @@ export function Lks3Sheet({
           onSubmitGroup={onSubmitGroup}
           sentGroups={sentGroups}
         />
+
+        {/* Tahukah Kalian? — dokumen hal. 177 */}
+        <div className="mt-4 flex gap-3 rounded-xl border border-[var(--border)] bg-white p-4">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--cobalt-soft)] text-[var(--cobalt)]">
+            <Lightbulb className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="font-display text-sm font-bold text-[var(--ink)]">
+              Tahukah Kalian?
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">
+              {c.introContext.tahukahKalian.text}
+            </p>
+            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-wide text-[var(--ink-subtle)]">
+              sumber: {c.introContext.tahukahKalian.source}
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* Ayo Mengingat Kembali */}
+      {/* Ayo Mengingat Kembali — dokumen hal. 178 */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
         <SectionBadge
           label="Ayo Mengingat Kembali"
           title="Menyatakan Syarat Remedial dalam 3 Cara"
         />
-        <p className="text-sm text-[var(--ink)]">{LKS3_CONTENT.recallPrompt}</p>
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          {c.recallPrompt}
+        </p>
         <textarea
           rows={3}
           value={answers.lks3_recall ?? ""}
           onChange={(e) => setAnswer("lks3_recall", e.target.value)}
           placeholder="Model PtLSV: ...\n1. Notasi interval: ...\n2. Pembentuk himpunan: ...\n3. Garis bilangan: ..."
+          aria-label="PtLSV syarat remedial dan 3 cara penyajiannya"
           className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs"
         />
         <GroupKirim
@@ -113,46 +214,64 @@ export function Lks3Sheet({
         />
       </section>
 
-      {/* Ayo Mengamati: Sifat Ketidaksamaan & Tanda Berbalik */}
+      {/* Ayo Mengamati — dokumen hal. 178–179 (tabel contoh + informasi diperolehi) */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
         <SectionBadge
           label="Ayo Mengamati"
           title="Kapan Tanda Pertidaksamaan Berubah Arah?"
         />
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          Perhatikan contoh pertidaksamaan serta penyelesaiannya di bawah ini.
+          Tuliskan informasi yang kalian peroleh berdasarkan pengamatanmu.
+        </p>
         <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-          <table className="w-full min-w-[540px] border-collapse text-left text-xs">
+          <table className="w-full min-w-[56rem] text-xs">
             <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--surface-muted)] font-mono text-[11px] uppercase text-[var(--ink-subtle)]">
-                <th className="p-2.5">Operasi Kedua Ruas</th>
-                <th className="p-2.5">Contoh Tanda &lt;</th>
-                <th className="p-2.5">Contoh Tanda &gt;</th>
-                <th className="p-2.5">Arah Tanda</th>
+              <tr className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
+                <th rowSpan={2} className="border-b border-r border-[var(--border-subtle)] px-3 py-2 text-left align-middle">
+                  Operasi Kedua Ruas
+                </th>
+                <th colSpan={2} className="border-b border-r border-[var(--border-subtle)] px-3 py-2 text-center">
+                  Penyelesaian Pertidaksamaan Linear Satu Variabel
+                </th>
+                <th rowSpan={2} className="border-b border-[var(--border-subtle)] px-3 py-2 text-left align-middle">
+                  Informasi yang Diperoleh
+                </th>
+              </tr>
+              <tr className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
+                <th className="border-b border-r border-[var(--border-subtle)] px-3 py-1.5 text-center">
+                  Contoh (tanda &lt;)
+                </th>
+                <th className="border-b border-r border-[var(--border-subtle)] px-3 py-1.5 text-center">
+                  Contoh (tanda &gt;)
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border-subtle)] bg-white font-mono">
-              {LKS3_CONTENT.observationPatterns.map((p) => (
-                <tr
-                  key={p.op}
-                  className={
-                    p.signChanged ? "bg-[var(--vermilion-soft)]/50" : ""
-                  }
-                >
-                  <td className="p-2.5 font-sans font-semibold text-[var(--ink)]">
+            <tbody className="divide-y divide-[var(--border-subtle)] bg-white">
+              {c.observationPatterns.map((p, i) => (
+                <tr key={p.op} className="align-middle">
+                  <td className="border-r border-[var(--border-subtle)] px-3 py-2 font-sans font-semibold text-[var(--ink)]">
                     {p.op}
                   </td>
-                  <td className="p-2.5">{p.left}</td>
-                  <td className="p-2.5">{p.right}</td>
-                  <td className="p-2.5">
-                    {p.signChanged ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-[var(--vermilion)] px-2 py-0.5 font-sans text-[11px] font-bold text-white">
-                        <AlertTriangle className="h-3 w-3" />
-                        BERBALIK!
-                      </span>
-                    ) : (
-                      <span className="rounded bg-[var(--emerald-soft)] px-2 py-0.5 font-sans text-[11px] font-bold text-[var(--emerald)]">
-                        Tetap
-                      </span>
-                    )}
+                  <td className="border-r border-[var(--border-subtle)] px-3 py-2 text-center font-mono leading-relaxed text-[var(--ink)]">
+                    {p.left.split("→").map((line, j) => (
+                      <div key={j}>{line.trim()}</div>
+                    ))}
+                  </td>
+                  <td className="border-r border-[var(--border-subtle)] px-3 py-2 text-center font-mono leading-relaxed text-[var(--ink)]">
+                    {p.right.split("→").map((line, j) => (
+                      <div key={j}>{line.trim()}</div>
+                    ))}
+                  </td>
+                  <td className="px-3 py-2">
+                    <textarea
+                      rows={3}
+                      value={answers[`lks3_obs${i + 1}`] ?? ""}
+                      onChange={(e) => setAnswer(`lks3_obs${i + 1}`, e.target.value)}
+                      placeholder="Tuliskan informasi / pola yang kamu peroleh..."
+                      aria-label={`Informasi yang diperolehi untuk baris ${i + 1}`}
+                      className="w-full min-w-[13rem] resize-none rounded border border-[var(--border)] px-2 py-1.5 text-[11px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                    />
                   </td>
                 </tr>
               ))}
@@ -160,35 +279,59 @@ export function Lks3Sheet({
           </table>
         </div>
 
+        {/* Pernyataan sifat ketidaksamaan — verbatim dokumen hal. 179 */}
         <YesNoChecklist
-          items={LKS3_CONTENT.inequalityProperties}
+          title="Menurut pengamatanmu, setujukah kalian dengan pernyataan berikut?"
+          items={c.inequalityProperties}
           values={answers}
           onChange={setAnswer}
         />
+        <HintLadder
+          title="Scaffolding: Mengamati Sifat Pertidaksamaan"
+          tiers={OBS_HINTS}
+        />
         <GroupKirim
-          groupId="properties"
+          groupId="observe"
           answers={answers}
           onSubmitGroup={onSubmitGroup}
           sentGroups={sentGroups}
         />
       </section>
 
-      {/* Ayo Mencari Tahu: Timbangan 5 Butir Telur Ana */}
+      {/* Ayo Mencari Tahu — dokumen hal. 179–180 (Timbangan Telur Ana) */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
         <SectionBadge
           label="Ayo Mencari Tahu"
           title="Eksplorasi Timbangan Tradisional: 5 Butir Telur Ana"
         />
         <p className="text-sm leading-relaxed text-[var(--ink)]">
-          {LKS3_CONTENT.anaEggsProblem.story}
+          {c.anaEggsProblem.story}
         </p>
         <TimbanganTelurDiagram />
+        <p className="text-sm font-semibold leading-relaxed text-[var(--ink)]">
+          {c.anaEggsProblem.question}
+        </p>
         <textarea
-          rows={2}
+          rows={3}
           value={answers.lks3_eggs ?? ""}
           onChange={(e) => setAnswer("lks3_eggs", e.target.value)}
           placeholder="Tuliskan pertidaksamaan berat 5 butir telur dan perkiraan berat 1 butir telur..."
+          aria-label="Jawaban timbangan telur Ana"
           className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs"
+        />
+        {/* Kutipan penutup dokumen hal. 180 */}
+        <figure className="rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] px-6 py-4 text-center">
+          <Quote
+            aria-hidden
+            className="mx-auto mb-1.5 h-4 w-4 text-[var(--ochre-ink)] opacity-70"
+          />
+          <blockquote className="font-display text-sm font-semibold italic leading-snug text-[var(--ochre-ink)]">
+            “Banyak hal-hal besar dalam hidup dimulai dari rasa ingin tahu.”
+          </blockquote>
+        </figure>
+        <HintLadder
+          title="Scaffolding: Menimbang 5 Butir Telur"
+          tiers={EGGS_HINTS}
         />
         <GroupKirim
           groupId="eggs"
@@ -198,7 +341,7 @@ export function Lks3Sheet({
         />
       </section>
 
-      {/* Ayo Berdiskusi: Pabrik Limbah Cair & Pabrik Baru */}
+      {/* Ayo Berdiskusi — dokumen hal. 180–181 (Limbah Pabrik & Pabrik Baru) */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
         <SectionBadge
           label="Ayo Berdiskusi"
@@ -212,37 +355,40 @@ export function Lks3Sheet({
             Hari)
           </div>
           <p className="text-xs leading-relaxed text-[var(--ink)]">
-            {LKS3_CONTENT.diskusiProblems.limbahPabrik.story}
+            {c.diskusiProblems.limbahPabrik.story}
           </p>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="space-y-1.5">
             <label
               htmlFor="lks3_limbah_jam"
-              className="font-mono text-xs font-bold"
+              className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]"
             >
-              Maksimal jam operasi per hari =
+              Maksimal jam operasi per hari
             </label>
-            <input
-              id="lks3_limbah_jam"
-              type="text"
-              value={answers.lks3_limbah_jam ?? ""}
-              onChange={(e) => setAnswer("lks3_limbah_jam", e.target.value)}
-              placeholder="angka"
-              className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm"
-            />
-            <span className="text-xs text-[var(--ink-muted)]">jam/hari</span>
+            <div className="flex items-center gap-2">
+              <input
+                id="lks3_limbah_jam"
+                type="text"
+                value={answers.lks3_limbah_jam ?? ""}
+                onChange={(e) => setAnswer("lks3_limbah_jam", e.target.value)}
+                placeholder="angka"
+                className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 font-mono text-sm"
+              />
+              <span className="text-xs text-[var(--ink-muted)]">jam/hari</span>
+            </div>
           </div>
+          <label
+            htmlFor="lks3_limbah_work"
+            className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]"
+          >
+            a) b) c) Cara penyelesaianmu
+          </label>
           <textarea
-            rows={3}
+            id="lks3_limbah_work"
+            rows={6}
             value={answers.lks3_limbah_work ?? ""}
             onChange={(e) => setAnswer("lks3_limbah_work", e.target.value)}
-            placeholder="a) Bentuk PtLSV durasi per hari...\nb) 3 cara penyajian himpunan penyelesaian...\nc) Apakah 8 jam/hari membuat kualitas air memburuk?"
-            className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs"
-          />
-          <GroupKirim
-            groupId="limbah"
-            answers={answers}
-            onSubmitGroup={onSubmitGroup}
-            sentGroups={sentGroups}
+            placeholder="a) Bentuk pertidaksamaan yang menyatakan durasi pabrik boleh operasi dalam sehari: ...&#10;b) Himpunan penyelesaian dalam 3 cara yang berbeda: ...&#10;c) Apabila beroperasi 8 jam sehari, apakah berpotensi membuat kualitas air menjadi buruk? ..."
+            className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
           />
         </div>
 
@@ -253,14 +399,28 @@ export function Lks3Sheet({
             × 30 m)
           </div>
           <p className="text-xs leading-relaxed text-[var(--ink)]">
-            {LKS3_CONTENT.diskusiProblems.pabrikBaru.story}
+            {c.diskusiProblems.pabrikBaru.story}
           </p>
+          <label
+            htmlFor="lks3_pabrik_work"
+            className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]"
+          >
+            a) b) Cara penyelesaianmu
+          </label>
+          <textarea
+            id="lks3_pabrik_work"
+            rows={5}
+            value={answers.lks3_pabrik_work ?? ""}
+            onChange={(e) => setAnswer("lks3_pabrik_work", e.target.value)}
+            placeholder="a) Tuliskan berbagai kemungkinan ukuran panjang dari pabrik baru agar luasnya minimal 640 m² dengan ukuran lebarnya tetap 20 m: ...&#10;b) Jika perusahaan menginginkan pabrik baru dengan ukuran paling luas yang dapat dibangun dari tanah tersebut, berapakah luas yang mungkin? ..."
+            className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
+          />
           <div className="flex flex-wrap items-center gap-2">
             <label
               htmlFor="lks3_pabrik_luas"
               className="font-mono text-xs font-bold"
             >
-              Luas terbesar (dengan lebar 20 m) =
+              Luas terbesar (lebar tetap 20 m) =
             </label>
             <input
               id="lks3_pabrik_luas"
@@ -274,28 +434,33 @@ export function Lks3Sheet({
               m²
             </span>
           </div>
-          <textarea
-            rows={2}
-            value={answers.lks3_pabrik_work ?? ""}
-            onChange={(e) => setAnswer("lks3_pabrik_work", e.target.value)}
-            placeholder="a) Tuliskan PtLSV & kemungkinan panjang pabrik...\nb) Hitung luas terbesar yang mungkin dibangun..."
-            className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs"
-          />
+        </div>
+
+        <HintLadder
+          title="Scaffolding: Menyelesaikan Masalah Kontekstual"
+          tiers={DISKUSI_HINTS}
+        />
+        <GroupKirim
+          groupId="diskusi"
+          answers={answers}
+          onSubmitGroup={onSubmitGroup}
+          sentGroups={sentGroups}
+        />
+      </section>
+
+      {/* Ayo Menyimpulkan & Ayo Bertanya — dokumen hal. 181 */}
+      <ReflectionBlock
+        prefix="lks3"
+        values={answers}
+        onChange={setAnswer}
+        footer={
           <GroupKirim
-            groupId="pabrik"
+            groupId="reflection"
             answers={answers}
             onSubmitGroup={onSubmitGroup}
             sentGroups={sentGroups}
           />
-        </div>
-      </section>
-
-      <ReflectionBlock prefix="lks3" values={answers} onChange={setAnswer} />
-      <GroupKirim
-        groupId="reflection"
-        answers={answers}
-        onSubmitGroup={onSubmitGroup}
-        sentGroups={sentGroups}
+        }
       />
     </div>
   );

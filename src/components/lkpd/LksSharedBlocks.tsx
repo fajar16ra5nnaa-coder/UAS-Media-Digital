@@ -63,7 +63,7 @@ export function YesNoChecklist({
           return (
             <div key={item.id} className="p-3">
               <div className="grid items-center gap-2 grid-cols-12">
-                <p className="col-span-8 text-xs leading-relaxed text-[var(--ink)] sm:col-span-9 sm:text-sm">
+                <p className="col-span-8 whitespace-pre-line text-xs leading-relaxed text-[var(--ink)] sm:col-span-9 sm:text-sm">
                   {item.text}
                 </p>
                 <div className="col-span-4 flex justify-center gap-1.5 sm:col-span-3">
