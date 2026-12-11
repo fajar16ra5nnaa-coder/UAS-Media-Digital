@@ -21,6 +21,7 @@ export default function MasukPage() {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [demoLoading, setDemoLoading] = useState<"guru" | "siswa" | null>(null);
+  const [showDemo, setShowDemo] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleEmailLogin(e: React.FormEvent) {
@@ -39,7 +40,7 @@ export default function MasukPage() {
 
       if (signInErr || !data.user) {
         setError(
-          "Email atau kata sandi belum cocok. Periksa kembali atau gunakan akun Demo di sebelah kanan."
+          "Email atau kata sandi belum cocok. Periksa kembali atau gunakan akun demo di bawah."
         );
         return;
       }
@@ -77,20 +78,6 @@ export default function MasukPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 max-w-2xl">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-          Autentikasi Dual-Path · RuasSetara
-        </p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
-          Masuk ke Ruang Belajar PLSV
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-          Gunakan akun terdaftar untuk menyimpan progres LKPD, hasil evaluasi
-          diagnostik, skor kuis, dan berdiskusi secara real-time. Untuk
-          pengujian cepat oleh dosen atau pengamat, tersedia akses Demo 1-Klik.
-        </p>
-      </div>
-
       {error && (
         <div
           role="alert"
@@ -100,9 +87,9 @@ export default function MasukPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Path 1: Real Email & Password Login */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs lg:col-span-7">
+      <div className="mx-auto max-w-2xl">
+        {/* Kartu Masuk & Daftar */}
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs">
           <div className="mb-5 flex items-center gap-2.5 border-b border-[var(--border-subtle)] pb-4">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--cobalt-soft)] text-[var(--cobalt)]">
               <KeyRound className="h-4.5 w-4.5" />
@@ -178,8 +165,21 @@ export default function MasukPage() {
           </div>
         </section>
 
-        {/* Path 2: 1-Click Demo Login for Lecturer / Evaluator */}
-        <aside className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-6 lg:col-span-5">
+        <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
+          Untuk keperluan pengujian, Anda dapat menggunakan akun demo.{" "}
+          <button
+            type="button"
+            onClick={() => setShowDemo((v) => !v)}
+            className="font-semibold text-[var(--cobalt)] underline-offset-4 hover:underline"
+          >
+            Klik di sini
+          </button>{" "}
+          untuk mengaksesnya.
+        </p>
+
+        {/* Akses pengujian cepat (disembunyikan secara default) */}
+        {showDemo && (
+        <aside className="mt-4 flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-6">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--emerald)]/30 bg-[var(--emerald-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--emerald)]">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -253,6 +253,7 @@ export default function MasukPage() {
             Lab Persamaan (PLSV) (<Link href="/sandbox" className="text-[var(--cobalt)] underline">/sandbox</Link>) juga dapat dieksplorasi secara bebas tanpa login terlebih dahulu.
           </div>
         </aside>
+        )}
       </div>
     </div>
   );
