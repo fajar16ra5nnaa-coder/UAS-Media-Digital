@@ -423,21 +423,6 @@ export function TwoTierDiagnosticTab() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-          Diagnostik Cepat 2-Tier · Taksonomi Miskonsepsi Sarla et al. (2025)
-        </span>
-        <h2 className="mt-1 font-display text-xl font-bold text-[var(--ink)]">
-          10 Butir Diagnostik Pilihan Ganda + Tingkat Keyakinan
-        </h2>
-        <p className="mt-1 text-sm text-[var(--ink-muted)]">
-          Untuk setiap soal, pilih jawaban terbaik lalu nyatakan tingkat
-          keyakinanmu (<strong>Yakin</strong> atau <strong>Ragu</strong>) agar
-          sistem dapat membedakan <em>paham konsep</em>, <em>menebak benar</em>,
-          dan <em>miskonsepsi persisten</em>.
-        </p>
-      </div>
-
       {errorMsg && (
         <div className="rounded-lg border border-[var(--vermilion)]/30 bg-[var(--vermilion-soft)] px-4 py-3 text-sm font-medium text-[var(--vermilion)]">
           {errorMsg}
@@ -450,18 +435,16 @@ export function TwoTierDiagnosticTab() {
           return (
             <div
               key={q.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
+              className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold text-[var(--cobalt)]">
-                  BUTIR {idx + 1} / {DIAGNOSTIC_QUESTIONS.length}
-                </span>
-                <span className="rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
-                  {CATEGORY_LABELS[q.category]}
+              <div className="border-b border-[var(--border-subtle)] bg-[var(--cobalt-soft)]/50 px-5 py-2.5">
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--cobalt)]">
+                  Soal {idx + 1}
                 </span>
               </div>
 
-              <p className="mt-2 text-sm font-medium leading-relaxed text-[var(--ink)]">
+              <div className="p-5">
+              <p className="text-sm font-medium leading-relaxed text-[var(--ink)]">
                 {q.prompt}
               </p>
 
@@ -502,7 +485,7 @@ export function TwoTierDiagnosticTab() {
 
               <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-3">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-subtle)]">
-                  Tingkat Keyakinan (Tier 2):
+                  Tingkat Keyakinan:
                 </span>
                 {(["yakin", "ragu"] as ConfidenceLevel[]).map((level) => (
                   <button
@@ -520,6 +503,7 @@ export function TwoTierDiagnosticTab() {
                     {level === "yakin" ? "Saya Yakin" : "Saya Masih Ragu"}
                   </button>
                 ))}
+              </div>
               </div>
             </div>
           );
