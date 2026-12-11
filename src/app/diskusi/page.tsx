@@ -208,7 +208,7 @@ export default function DiskusiPage() {
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <Link
               href="/masuk"
-              className="rounded-lg border border-[var(--border)] px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+              className="rounded-lg bg-[var(--cobalt)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
             >
               Halaman Masuk
             </Link>
