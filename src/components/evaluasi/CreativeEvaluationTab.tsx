@@ -434,13 +434,6 @@ export function CreativeEvaluationTab() {
 
         {/* Submit bar */}
         <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 shadow-sm backdrop-blur-xs">
-          <div className="text-xs text-[var(--ink-muted)]">
-            <strong className="text-[var(--ink)]">
-              Evaluasi Uraian PLSV &amp; PtLSV (4 Soal)
-            </strong>{" "}
-            — Klik tombol di samping untuk menyimpan jawaban dan membuka kunci
-            pembahasan multi-alternatif.
-          </div>
           <button
             type="submit"
             disabled={saving}
