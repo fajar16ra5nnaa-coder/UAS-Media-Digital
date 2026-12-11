@@ -40,14 +40,12 @@ const ALIF_OPTIONS = ["x > 80", "x ≥ 80", "x ≤ 80", "x < 80"] as const;
 
 /**
  * Latar garis putus-putus ala buku tulis jawaban (seperti dokumen LKS 2) —
- * garis muncul tiap 30px agar ketikan menimpa garis dengan rapi.
+ * satu garis putus-putus horizontal tiap 30px via tile SVG 12×30px.
  */
 const dottedLinesStyle: React.CSSProperties = {
   backgroundImage:
-    "repeating-linear-gradient(to right, var(--border) 0 5px, transparent 5px 10px)",
-  backgroundSize: "100% 30px",
-  backgroundPosition: "0 29px",
-  backgroundRepeat: "repeat-x",
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='30'%3E%3Cline x1='0' y1='29' x2='7' y2='29' stroke='%23D5DDE5' stroke-width='1.5'/%3E%3C/svg%3E\")",
+  backgroundRepeat: "repeat",
   lineHeight: "30px",
 };
 
