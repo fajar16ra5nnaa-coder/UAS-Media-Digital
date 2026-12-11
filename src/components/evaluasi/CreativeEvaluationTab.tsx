@@ -244,9 +244,6 @@ export function CreativeEvaluationTab() {
                 {problem.number === 3 && (
                   <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 p-3 md:col-span-5">
                     <KebunKolamDiagram />
-                    <span className="mt-2 font-mono text-[11px] text-[var(--ink-muted)]">
-                      Kolam: panjang x, lebar 8 m
-                    </span>
                   </div>
                 )}
               </div>
