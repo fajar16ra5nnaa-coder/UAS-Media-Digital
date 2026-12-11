@@ -34,7 +34,7 @@ export function LkpdPengantar({
       </div>
 
       {/* Cerita masalah */}
-      <div className="mx-4 mt-4 rounded-lg border border-[var(--border-subtle)] border-l-4 border-l-[var(--cobalt)] bg-[var(--surface-muted)]/60 px-3.5 py-3.5">
+      <div className="mx-4 mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 px-3.5 py-3.5">
         <div className="flex items-start gap-3.5">
           <Image
             src="/images/rosie-album.png"

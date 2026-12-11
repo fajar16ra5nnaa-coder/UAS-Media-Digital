@@ -464,7 +464,7 @@ export function Lks1Sheet({
           <h4 className="font-display text-sm font-bold text-[var(--ink)]">
             Perhatikan pernyataan berikut!
           </h4>
-          <p className="rounded-lg border-l-4 border-[var(--cobalt)] bg-[var(--cobalt-soft)]/40 px-3 py-2 text-sm font-medium text-[var(--ink)]">
+          <p className="pl-4 font-serif text-sm italic leading-relaxed text-[var(--ink)]">
             &ldquo;Enam dikurangi suatu bilangan x menghasilkan 2&rdquo;.
           </p>
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
@@ -1031,7 +1031,7 @@ export function Lks1Sheet({
             ) : (
               <div
                 key={st.caption}
-                className="rounded-lg border-l-4 border-[var(--cobalt)] bg-[var(--cobalt-soft)]/40 px-3.5 py-3"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 px-3.5 py-3"
               >
                 <p className="font-display text-sm font-bold text-[var(--ink)]">
                   {st.caption}

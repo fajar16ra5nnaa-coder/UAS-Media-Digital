@@ -355,7 +355,7 @@ export default function DiskusiPage() {
                           isMine
                             ? "border-[var(--cobalt)]/30 bg-[var(--cobalt-soft)]"
                             : isGuruMsg
-                            ? "border-[var(--emerald)]/40 border-l-4 border-l-[var(--emerald)] bg-white"
+                            ? "border-[var(--emerald)]/30 bg-[var(--emerald-soft)]/50"
                             : "border-[var(--border)] bg-white"
                         }`}
                       >
