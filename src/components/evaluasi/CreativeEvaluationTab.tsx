@@ -6,8 +6,6 @@ import {
   BookOpenCheck,
   ClipboardCheck,
   Lightbulb,
-  RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import {
   USER_EVALUATION_PROBLEMS,
@@ -110,48 +108,8 @@ export function CreativeEvaluationTab() {
     }
   }
 
-  function handleReset() {
-    setSubmitted(false);
-    setSummary(null);
-    setSaveNotice(null);
-    setErrorMsg(null);
-    startTimeRef.current = Date.now();
-  }
-
   return (
     <div className="space-y-6">
-      {/* Intro Banner */}
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cobalt-soft)] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-[var(--cobalt)]">
-              <Sparkles className="h-3.5 w-3.5" />4 Soal Uraian Terbuka · PLSV
-              &amp; PtLSV
-            </span>
-            <h2 className="mt-2 font-display text-xl font-bold text-[var(--ink)]">
-              Tes Evaluasi Kemampuan Berpikir Kreatif (PLSV &amp; PtLSV)
-            </h2>
-            <p className="mt-1 max-w-3xl text-sm text-[var(--ink-muted)]">
-              Kerjakan keempat soal uraian berikut dengan caramu sendiri. Setiap
-              soal dapat diselesaikan melalui <strong>lebih dari satu cara</strong>.
-              Setelah menekan tombol kumpulkan, sistem langsung membuka{" "}
-              <strong>Feedback Pembahasan Kunci Jawaban Multi-Alternatif</strong>{" "}
-              untuk bahan refleksi mandiri.
-            </p>
-          </div>
-          {submitted && (
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Edit / Kerjakan Ulang
-            </button>
-          )}
-        </div>
-      </div>
-
       {/* Post-Submit Feedback Header (No scoring rubric!) */}
       {submitted && summary && (
         <div className="rounded-xl border border-[var(--emerald)]/40 bg-[var(--emerald-soft)]/50 p-5">
