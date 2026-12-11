@@ -12,20 +12,12 @@ export default function EvaluasiPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Page Header — pola header sama dengan halaman lain (kicker mono, border-b) */}
+      {/* Page Header */}
       <div className="mb-6 border-b border-[var(--border)] pb-5">
-        <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-          Modul 03 · Evaluasi Pembelajaran PLSV &amp; PtLSV
-        </span>
-        <h1 className="mt-1 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
-          Evaluasi Berpikir Kreatif &amp; Diagnostik Miskonsepsi
+        <h1 className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
+          Evaluasi Persamaan &amp; Pertidaksamaan Linear Satu Variabel (PLSV
+          &amp; PtLSV)
         </h1>
-        <p className="mt-1 text-sm text-[var(--ink-muted)]">
-          Pilih <strong>Evaluasi Utama (4 Soal Uraian PLSV &amp; PtLSV)</strong>{" "}
-          dengan feedback pembahasan multi-alternatif, atau gunakan{" "}
-          <strong>Diagnostik Cepat 2-Tier</strong> untuk mengecek profil
-          miskonsepsi PLSV.
-        </p>
 
         {/* Tab Switcher */}
         <div
@@ -55,10 +47,7 @@ export default function EvaluasiPage() {
             </div>
             <div>
               <div className="text-sm font-bold text-[var(--ink)]">
-                Evaluasi Utama · 4 Soal Uraian
-              </div>
-              <div className="text-xs text-[var(--ink-muted)]">
-                Berpikir Kreatif PLSV &amp; PtLSV + Feedback Kunci Multi-Alternatif
+                Evaluasi · 4 Soal Uraian
               </div>
             </div>
           </button>
@@ -85,11 +74,8 @@ export default function EvaluasiPage() {
             </div>
             <div>
               <div className="flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
-                Diagnostik Cepat · 10 Soal 2-Tier
+                Evaluasi · 10 Soal Pilihan Ganda
                 <ClipboardCheck className="h-3.5 w-3.5 text-[var(--emerald)]" />
-              </div>
-              <div className="text-xs text-[var(--ink-muted)]">
-                Deteksi Miskonsepsi Klasifikasional, Korelasional &amp; Teoritikal
               </div>
             </div>
           </button>
