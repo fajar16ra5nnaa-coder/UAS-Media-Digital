@@ -1,6 +1,11 @@
 "use client";
 
-import React from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import Image from "next/image";
 import { Lightbulb } from "lucide-react";
 import {
@@ -36,7 +41,228 @@ function GroupKirim({
   );
 }
 
-const ALIF_OPTIONS = ["x > 80", "x ≥ 80", "x ≤ 80", "x < 80"] as const;
+/**
+ * Pasangkan kalimat ↔ simbol dengan cara "tarik garis" seperti di dokumen:
+ * klik titik pada kalimat, lalu klik titik pada simbol (atau sebaliknya).
+ * Garis bezier digambar via SVG overlay; hasil dipetakan ke answers[alifN]
+ * agar alur Kirim / Panel Guru tidak berubah.
+ */
+const DOC_SYMBOL_ORDER = ["x ≥ 80", "x ≤ 80", "x > 80", "x < 80"] as const;
+
+function LineMatchBlock({
+  items,
+  answers,
+  onChange,
+}: {
+  items: readonly { id: string; sentence: string }[];
+  answers: Record<string, string>;
+  onChange: (key: string, val: string) => void;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const leftRefs = useRef(new Map<string, HTMLButtonElement | null>());
+  const rightRefs = useRef(new Map<string, HTMLButtonElement | null>());
+  const [pending, setPending] = useState<{ side: "left" | "right"; id: string } | null>(null);
+  const [lines, setLines] = useState<{ id: string; d: string }[]>([]);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+
+  const connections = items
+    .map((item) => ({ leftId: item.id, symbol: answers[item.id] ?? "" }))
+    .filter((conn) => conn.symbol);
+
+  const recompute = () => {
+    const container = containerRef.current;
+    if (!container) return;
+    const cRect = container.getBoundingClientRect();
+    setBox({ w: cRect.width, h: cRect.height });
+    const next: { id: string; d: string }[] = [];
+    for (const conn of connections) {
+      const l = leftRefs.current.get(conn.leftId);
+      const r = rightRefs.current.get(conn.symbol);
+      if (!l || !r) continue;
+      const lr = l.getBoundingClientRect();
+      const rr = r.getBoundingClientRect();
+      const x1 = lr.right - cRect.left - 1;
+      const y1 = lr.top + lr.height / 2 - cRect.top;
+      const x2 = rr.left - cRect.left + 1;
+      const y2 = rr.top + rr.height / 2 - cRect.top;
+      const dx = Math.max(48, (x2 - x1) / 2);
+      next.push({
+        id: conn.leftId,
+        d: `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`,
+      });
+    }
+    setLines(next);
+  };
+
+  useLayoutEffect(() => {
+    recompute();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+
+  useEffect(() => {
+    const onResize = () => recompute();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const connect = (leftId: string, symbol: string) => {
+    if ((answers[leftId] ?? "") === symbol) {
+      onChange(leftId, "");
+      return;
+    }
+    for (const item of items) {
+      if (item.id !== leftId && (answers[item.id] ?? "") === symbol) {
+        onChange(item.id, "");
+      }
+    }
+    onChange(leftId, symbol);
+  };
+
+  const onNode = (side: "left" | "right", id: string) => {
+    if (!pending) {
+      setPending({ side, id });
+      return;
+    }
+    if (pending.side === side) {
+      setPending(pending.id === id ? null : { side, id });
+      return;
+    }
+    const leftId = side === "left" ? id : pending.id;
+    const symbol = side === "right" ? id : pending.id;
+    connect(leftId, symbol);
+    setPending(null);
+  };
+
+  const nodeClass = (active: boolean, linked: boolean) =>
+    `flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt)] ${
+      active
+        ? "border-[var(--cobalt)] bg-[var(--cobalt)]"
+        : linked
+          ? "border-[var(--cobalt)] bg-[var(--cobalt)]"
+          : "border-[var(--border-strong)] bg-white hover:border-[var(--cobalt)]"
+    }`;
+
+  const dotClass = (active: boolean, linked: boolean) =>
+    `h-2.5 w-2.5 rounded-full transition ${
+      active || linked ? "bg-white" : "bg-[var(--border-strong)]"
+    }`;
+
+  return (
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/50 p-3 sm:p-4">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
+          Klik titik pada kalimat, lalu klik titik pada simbol
+        </p>
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[10px] font-bold tabular-nums text-[var(--ink-muted)]">
+            {connections.length}/{items.length} terhubung
+          </span>
+          <button
+            type="button"
+            onClick={() => items.forEach((item) => onChange(item.id, ""))}
+            className="rounded-md border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ink-muted)] transition hover:border-[var(--cobalt)] hover:text-[var(--cobalt)]"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div ref={containerRef} className="relative">
+        {/* Garis-garis pasangan */}
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox={`0 0 ${Math.max(box.w, 1)} ${Math.max(box.h, 1)}`}
+          aria-hidden="true"
+        >
+          {lines.map((line) => (
+            <path
+              key={line.id}
+              d={line.d}
+              fill="none"
+              stroke="var(--cobalt)"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              opacity={0.9}
+            />
+          ))}
+        </svg>
+
+        <div className="relative grid grid-cols-2 gap-x-8 gap-y-2.5 sm:gap-x-16">
+          {/* Baris: kalimat kiri ↔ simbol kanan (urutan dokumen), tinggi sama */}
+          {items.map((item, rowIndex) => {
+            const symbol = DOC_SYMBOL_ORDER[rowIndex] ?? DOC_SYMBOL_ORDER[0];
+            const val = answers[item.id] ?? "";
+            const leftActive = pending?.side === "left" && pending.id === item.id;
+            const leftLinked = Boolean(val);
+            const rightActive =
+              pending?.side === "right" && pending.id === symbol;
+            const rightLinked = connections.some(
+              (conn) => conn.symbol === symbol,
+            );
+            return (
+              <React.Fragment key={item.id}>
+                {/* Kartu kalimat */}
+                <div
+                  className={`flex h-full items-center gap-2 rounded-lg border bg-white py-2 pl-3 pr-1.5 transition ${
+                    leftActive
+                      ? "border-[var(--cobalt)] ring-1 ring-[var(--cobalt)]"
+                      : leftLinked
+                        ? "border-[var(--cobalt)]/60"
+                        : "border-[var(--border)]"
+                  }`}
+                >
+                  <p className="flex-1 text-[11px] leading-snug text-[var(--ink)]">
+                    {item.sentence}
+                  </p>
+                  <button
+                    ref={(el) => {
+                      leftRefs.current.set(item.id, el);
+                    }}
+                    type="button"
+                    onClick={() => onNode("left", item.id)}
+                    aria-label={`Titik pasangan untuk: ${item.sentence}`}
+                    aria-pressed={leftLinked}
+                    className={nodeClass(leftActive, leftLinked)}
+                  >
+                    <span className={dotClass(leftActive, leftLinked)} />
+                  </button>
+                </div>
+
+                {/* Kartu simbol */}
+                <div
+                  className={`flex h-full items-center gap-2 rounded-lg border bg-white py-2 pl-1.5 pr-3 transition ${
+                    rightActive
+                      ? "border-[var(--cobalt)] ring-1 ring-[var(--cobalt)]"
+                      : rightLinked
+                        ? "border-[var(--cobalt)]/60"
+                        : "border-[var(--border)]"
+                  }`}
+                >
+                  <button
+                    ref={(el) => {
+                      rightRefs.current.set(symbol, el);
+                    }}
+                    type="button"
+                    onClick={() => onNode("right", symbol)}
+                    aria-label={`Titik pasangan untuk simbol ${symbol}`}
+                    aria-pressed={rightLinked}
+                    className={nodeClass(rightActive, rightLinked)}
+                  >
+                    <span className={dotClass(rightActive, rightLinked)} />
+                  </button>
+                  <p className="flex-1 text-center font-mono text-sm font-bold text-[var(--ink)]">
+                    {symbol}
+                  </p>
+                </div>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Lks2Sheet({
   answers,
@@ -807,31 +1033,43 @@ export function Lks2Sheet({
         />
       </section>
 
-      {/* Ayo Mencari Tahu (PtLSV) — uraian + matching Alif + HP (dokumen hal. 173) */}
+      {/* Ayo Mencari Tahu (PtLSV) — uraian + matching tarik garis + HP (dokumen hal. 173) */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
         <SectionBadge
-          label="Ayo Mencari Tahu (PtLSV)"
+          label="Ayo Mencari Tahu"
           title="Kalimat PtLSV, Simbol, &amp; Himpunan Penyelesaian"
         />
 
-        {/* Uraian contoh */}
-        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
-              <tr>
-                <th className="px-3 py-2">Kalimat</th>
-                <th className="px-3 py-2">Pertidaksamaan Linear Satu Variabel</th>
-                <th className="px-3 py-2">Himpunan Penyelesaian</th>
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          Perhatikan uraian berikut!
+        </p>
+
+        {/* Uraian contoh — grid penuh ala dokumen */}
+        <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table className="w-full min-w-[40rem] text-xs">
+            <thead className="bg-[var(--surface-muted)]">
+              <tr className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                <th className="border-b border-[var(--border)] px-3 py-2.5 text-left">
+                  Kalimat
+                </th>
+                <th className="border-b border-l border-[var(--border)] px-3 py-2.5 text-center">
+                  Pertidaksamaan Linear Satu Variabel
+                </th>
+                <th className="border-b border-l border-[var(--border)] px-3 py-2.5 text-center">
+                  Himpunan Penyelesaian
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]">
               {c.observeSentenceExamples.map((row) => (
                 <tr key={row.ptlsv}>
-                  <td className="px-3 py-2 text-[var(--ink)]">{row.sentence}</td>
-                  <td className="px-3 py-2 font-mono text-[var(--ink)]">
+                  <td className="px-3 py-2.5 leading-relaxed text-[var(--ink)]">
+                    {row.sentence}
+                  </td>
+                  <td className="border-l border-[var(--border-subtle)] px-3 py-2.5 text-center font-mono text-[13px] text-[var(--ink)]">
                     {row.ptlsv}
                   </td>
-                  <td className="px-3 py-2 font-mono text-[var(--ink-muted)]">
+                  <td className="border-l border-[var(--border-subtle)] px-3 py-2.5 text-center font-mono text-[11px] leading-relaxed text-[var(--ink-muted)]">
                     {row.hp}
                   </td>
                 </tr>
@@ -840,82 +1078,63 @@ export function Lks2Sheet({
           </table>
         </div>
 
-        {/* Matching Alif */}
-        <h4 className="font-display text-sm font-bold text-[var(--ink)]">
+        {/* Matching Alif — tarik garis ala dokumen */}
+        <h4 className="text-xs font-semibold leading-relaxed text-[var(--ink)]">
           Perhatikan kalimat-kalimat berikut, kemudian pasangkanlah kalimat
           tersebut dengan bentuk pertidaksamaan linear satu variabel yang
           sesuai.
         </h4>
-        {c.alifMatching.map((row) => {
-          const picked = answers[row.id] ?? "";
-          return (
-            <div
-              key={row.id}
-              className="rounded-lg border border-[var(--border)] bg-white p-3"
-            >
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <p className="text-xs text-[var(--ink)] sm:text-sm">
-                  {row.sentence}
-                </p>
-                <div className="flex shrink-0 flex-wrap gap-1.5">
-                  {ALIF_OPTIONS.map((sym) => (
-                    <button
-                      key={sym}
-                      type="button"
-                      onClick={() => setAnswer(row.id, sym)}
-                      className={`rounded-md border px-2.5 py-1 font-mono text-xs font-bold transition ${
-                        picked === sym
-                          ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
-                          : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink)] hover:bg-[var(--cobalt-soft)]"
-                      }`}
-                    >
-                      {sym}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          );
-        })}
+        <LineMatchBlock
+          items={c.alifMatching}
+          answers={answers}
+          onChange={setAnswer}
+        />
 
-        {/* Himpunan Penyelesaian dari pasangan Alif */}
-        <h4 className="font-display text-sm font-bold text-[var(--ink)]">
+        {/* Himpunan Penyelesaian dari pasangan Alif — grid ala dokumen */}
+        <h4 className="text-xs font-semibold leading-relaxed text-[var(--ink)]">
           Tentukan himpunan penyelesaian dari pertidaksamaan yang telah kalian
           pasangkan.
         </h4>
-        <div className="overflow-hidden rounded-lg border border-[var(--border)]">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
-                <tr>
-                  <th className="px-3 py-2">Kalimat</th>
-                  <th className="px-3 py-2">PtLSV</th>
-                  <th className="px-3 py-2">Himpunan Penyelesaian</th>
+        <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table className="w-full min-w-[40rem] text-xs">
+            <thead className="bg-[var(--surface-muted)]">
+              <tr className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                <th className="border-b border-[var(--border)] px-3 py-2.5 text-left">
+                  Kalimat
+                </th>
+                <th className="w-36 border-b border-l border-[var(--border)] px-3 py-2.5 text-center">
+                  PtLSV
+                </th>
+                <th className="w-56 border-b border-l border-[var(--border)] px-3 py-2.5 text-center">
+                  Himpunan Penyelesaian
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {c.alifMatching.map((row) => (
+                <tr key={row.id}>
+                  <td className="px-3 py-2.5 leading-relaxed text-[var(--ink)]">
+                    {row.sentence}
+                  </td>
+                  <td className="border-l border-[var(--border-subtle)] px-3 py-2.5 text-center font-mono text-[13px] font-semibold text-[var(--ink)]">
+                    {answers[row.id] || "…"}
+                  </td>
+                  <td className="border-l border-[var(--border-subtle)] px-2 py-2">
+                    <input
+                      type="text"
+                      value={answers[`${row.id}_hp`] ?? ""}
+                      onChange={(e) =>
+                        setAnswer(`${row.id}_hp`, e.target.value)
+                      }
+                      placeholder="…"
+                      aria-label={`Himpunan penyelesaian untuk: ${row.sentence}`}
+                      className="w-full rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-center font-mono text-[11px] text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                    />
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border-subtle)]">
-                {c.alifMatching.map((row) => (
-                  <tr key={row.id}>
-                    <td className="px-3 py-2 text-[var(--ink)]">
-                      {row.sentence}
-                    </td>
-                    <td className="px-3 py-2 font-mono text-[var(--ink-muted)]">
-                      {answers[row.id] || "…"}
-                    </td>
-                    <td className="px-3 py-2">
-                      <input
-                        type="text"
-                        value={answers[`${row.id}_hp`] ?? ""}
-                        onChange={(e) => setAnswer(`${row.id}_hp`, e.target.value)}
-                        placeholder="{…, 81, 82, …}"
-                        className="w-full min-w-[9rem] rounded border border-[var(--border)] bg-white px-2 py-1 font-mono text-xs"
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </div>
         <GroupKirim
           groupId="alif"
