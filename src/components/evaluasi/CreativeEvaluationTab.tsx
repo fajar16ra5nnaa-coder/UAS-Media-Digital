@@ -4,12 +4,10 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import {
   BookOpenCheck,
-  Check,
   ClipboardCheck,
   Lightbulb,
   RotateCcw,
   Sparkles,
-  X,
 } from "lucide-react";
 import {
   USER_EVALUATION_PROBLEMS,
@@ -268,7 +266,6 @@ export function CreativeEvaluationTab() {
                       <div className="mt-2.5 flex flex-wrap gap-2">
                         {(["ya", "tidak"] as const).map((opt) => {
                           const selected = verdicts[sq.key] === opt;
-                          const Icon = opt === "ya" ? Check : X;
                           return (
                             <button
                               key={opt}
@@ -280,14 +277,13 @@ export function CreativeEvaluationTab() {
                                   [sq.key]: opt,
                                 }))
                               }
-                              className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition ${
+                              className={`rounded-lg border px-4 py-2 text-sm font-semibold transition ${
                                 selected
-                                  ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white shadow-sm"
+                                  ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
                                   : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:border-[var(--cobalt)] hover:text-[var(--cobalt)]"
                               }`}
                             >
-                              <Icon className="h-4 w-4" />
-                              {opt === "ya" ? "Ya / Benar" : "Tidak / Tidak Benar"}
+                              {opt === "ya" ? "Benar" : "Tidak Benar"}
                             </button>
                           );
                         })}
