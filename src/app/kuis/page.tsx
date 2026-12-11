@@ -226,14 +226,14 @@ export default function KuisPage() {
           {/* Mode Cards */}
           <div className="space-y-4 lg:col-span-6">
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-              <div className="flex items-center justify-end">
-                <span className="font-mono text-xs text-[var(--ink-subtle)]">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="font-display text-xl font-bold text-[var(--ink)]">
+                  Mode Tantangan Cepat!
+                </h2>
+                <span className="shrink-0 font-mono text-xs text-[var(--ink-subtle)]">
                   8 soal · 45 dtk/soal
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-xl font-bold text-[var(--ink)]">
-                Mode Tantangan Cepat!
-              </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
                 Kerjakan 8 soal pilihan secara acak. Jawab dengan benar untuk
                 mengumpulkan poin dan raih posisi terbaik di papan peringkat!
@@ -249,14 +249,14 @@ export default function KuisPage() {
             </div>
 
             <div className="rounded-xl border border-[var(--emerald)]/35 bg-[var(--emerald-soft)]/40 p-5">
-              <div className="flex items-center justify-end">
-                <span className="font-mono text-xs text-[var(--emerald)]">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="font-display text-xl font-bold text-[var(--ink)]">
+                  Mode Latihan Santai
+                </h2>
+                <span className="shrink-0 font-mono text-xs text-[var(--emerald)]">
                   Tanpa batas waktu
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-xl font-bold text-[var(--ink)]">
-                Mode Latihan Santai
-              </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
                 Kerjakan 8 soal sesuai dengan kecepatan belajarmu. Tidak perlu
                 terburu-buru. Hasil latihan juga tidak ditampilkan di papan
