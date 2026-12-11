@@ -336,10 +336,13 @@ describe("LKS 3 — dokumen full PDF (hal. 177–181)", () => {
     }
     const diskusi = LKPD_GROUPS[3].find((g) => g.id === "diskusi")!;
     expect(diskusi.keys).toEqual([
+      "lks3_limbah_a",
+      "lks3_limbah_b",
       "lks3_limbah_jam",
-      "lks3_limbah_work",
+      "lks3_limbah_c",
+      "lks3_pabrik_a",
+      "lks3_pabrik_b",
       "lks3_pabrik_luas",
-      "lks3_pabrik_work",
     ]);
   });
 

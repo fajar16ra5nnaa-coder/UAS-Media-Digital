@@ -395,91 +395,154 @@ export function Lks3Sheet({
           title="Aplikasi PtLSV pada Masalah Lingkungan & Perancangan Lahan"
         />
 
-        {/* Problem 1: Limbah Cair */}
+        {/* Nomor 1 — Limbah Cair (dokumen hal. 180) */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/40 p-4 space-y-3">
-          <div className="font-display text-sm font-bold text-[var(--ink)]">
-            Masalah 1 · Pengelolaan Limbah Cair Pabrik (Maksimal 410 Liter / 5
-            Hari)
+          <div className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink)]">
+            <span className="font-display text-sm font-bold">1.</span>
+            <p>{c.diskusiProblems.limbahPabrik.story}</p>
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink)]">
-            {c.diskusiProblems.limbahPabrik.story}
-          </p>
-          <div className="space-y-1.5">
+
+          <div className="space-y-1.5 sm:pl-6">
             <label
-              htmlFor="lks3_limbah_jam"
-              className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]"
+              htmlFor="lks3_limbah_a"
+              className="block text-xs leading-relaxed text-[var(--ink)]"
             >
-              Maksimal jam operasi per hari
+              <span className="font-semibold">a.</span> Buatlah bentuk
+              pertidaksamaan yang menyatakan durasi pabrik boleh operasi dalam
+              sehari.
             </label>
-            <div className="flex items-center gap-2">
+            <textarea
+              id="lks3_limbah_a"
+              rows={3}
+              value={answers.lks3_limbah_a ?? ""}
+              onChange={(e) => setAnswer("lks3_limbah_a", e.target.value)}
+              placeholder="Tuliskan bentuk pertidaksamaannya..."
+              className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
+            />
+          </div>
+
+          <div className="space-y-1.5 sm:pl-6">
+            <label
+              htmlFor="lks3_limbah_b"
+              className="block text-xs leading-relaxed text-[var(--ink)]"
+            >
+              <span className="font-semibold">b.</span> Tentukan beberapa
+              himpunan penyelesaian dari pertidaksamaan yang telah kamu buat
+              dan nyatakan himpunan tersebut dalam 3 cara yang berbeda.
+            </label>
+            <textarea
+              id="lks3_limbah_b"
+              rows={4}
+              value={answers.lks3_limbah_b ?? ""}
+              onChange={(e) => setAnswer("lks3_limbah_b", e.target.value)}
+              placeholder={
+                "1. Notasi interval: ...\n2. Pembentuk himpunan: ...\n3. Garis bilangan: ..."
+              }
+              className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <label
+                htmlFor="lks3_limbah_jam"
+                className="text-xs text-[var(--ink-muted)]"
+              >
+                Himpunan penyelesaiannya: x ≤
+              </label>
               <input
                 id="lks3_limbah_jam"
                 type="text"
+                inputMode="decimal"
                 value={answers.lks3_limbah_jam ?? ""}
                 onChange={(e) => setAnswer("lks3_limbah_jam", e.target.value)}
                 placeholder="angka"
-                className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 font-mono text-sm"
+                className="w-20 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 font-mono text-sm"
               />
-              <span className="text-xs text-[var(--ink-muted)]">jam/hari</span>
+              <span className="text-xs text-[var(--ink-muted)]">
+                jam per hari
+              </span>
             </div>
           </div>
-          <label
-            htmlFor="lks3_limbah_work"
-            className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]"
-          >
-            a) b) c) Cara penyelesaianmu
-          </label>
-          <textarea
-            id="lks3_limbah_work"
-            rows={6}
-            value={answers.lks3_limbah_work ?? ""}
-            onChange={(e) => setAnswer("lks3_limbah_work", e.target.value)}
-            placeholder="a) Bentuk pertidaksamaan yang menyatakan durasi pabrik boleh operasi dalam sehari: ...&#10;b) Himpunan penyelesaian dalam 3 cara yang berbeda: ...&#10;c) Apabila beroperasi 8 jam sehari, apakah berpotensi membuat kualitas air menjadi buruk? ..."
-            className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
-          />
+
+          <div className="space-y-1.5 sm:pl-6">
+            <label
+              htmlFor="lks3_limbah_c"
+              className="block text-xs leading-relaxed text-[var(--ink)]"
+            >
+              <span className="font-semibold">c.</span> Apabila pabrik tersebut
+              beroperasi selama 8 jam dalam sehari, apakah berpotensi membuat
+              kualitas air menjadi buruk?
+            </label>
+            <textarea
+              id="lks3_limbah_c"
+              rows={3}
+              value={answers.lks3_limbah_c ?? ""}
+              onChange={(e) => setAnswer("lks3_limbah_c", e.target.value)}
+              placeholder="Ya / Tidak, karena ..."
+              className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
+            />
+          </div>
         </div>
 
-        {/* Problem 2: Pabrik Baru */}
+        {/* Nomor 2 — Pabrik Baru (dokumen hal. 180–181) */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/40 p-4 space-y-3">
-          <div className="font-display text-sm font-bold text-[var(--ink)]">
-            Masalah 2 · Perancangan Pabrik Baru (Luas Minimal 640 m², Lahan 40 m
-            × 30 m)
+          <div className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink)]">
+            <span className="font-display text-sm font-bold">2.</span>
+            <p>{c.diskusiProblems.pabrikBaru.story}</p>
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink)]">
-            {c.diskusiProblems.pabrikBaru.story}
-          </p>
-          <label
-            htmlFor="lks3_pabrik_work"
-            className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]"
-          >
-            a) b) Cara penyelesaianmu
-          </label>
-          <textarea
-            id="lks3_pabrik_work"
-            rows={5}
-            value={answers.lks3_pabrik_work ?? ""}
-            onChange={(e) => setAnswer("lks3_pabrik_work", e.target.value)}
-            placeholder="a) Tuliskan berbagai kemungkinan ukuran panjang dari pabrik baru agar luasnya minimal 640 m² dengan ukuran lebarnya tetap 20 m: ...&#10;b) Jika perusahaan menginginkan pabrik baru dengan ukuran paling luas yang dapat dibangun dari tanah tersebut, berapakah luas yang mungkin? ..."
-            className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
-          />
-          <div className="flex flex-wrap items-center gap-2">
+
+          <div className="space-y-1.5 sm:pl-6">
             <label
-              htmlFor="lks3_pabrik_luas"
-              className="font-mono text-xs font-bold"
+              htmlFor="lks3_pabrik_a"
+              className="block text-xs leading-relaxed text-[var(--ink)]"
             >
-              Luas terbesar (lebar tetap 20 m) =
+              <span className="font-semibold">a.</span> Tuliskan berbagai
+              kemungkinan ukuran panjang dari pabrik baru agar luasnya minimal
+              640 m² dengan ukuran lebarnya tetap 20 m.
             </label>
-            <input
-              id="lks3_pabrik_luas"
-              type="text"
-              value={answers.lks3_pabrik_luas ?? ""}
-              onChange={(e) => setAnswer("lks3_pabrik_luas", e.target.value)}
-              placeholder="angka"
-              className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1 font-mono text-sm"
+            <textarea
+              id="lks3_pabrik_a"
+              rows={4}
+              value={answers.lks3_pabrik_a ?? ""}
+              onChange={(e) => setAnswer("lks3_pabrik_a", e.target.value)}
+              placeholder="Misal p = panjang pabrik baru. Kemungkinan ukurannya: ..."
+              className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
             />
-            <span className="font-mono text-xs text-[var(--ink-muted)]">
-              m²
-            </span>
+          </div>
+
+          <div className="space-y-1.5 sm:pl-6">
+            <label
+              htmlFor="lks3_pabrik_b"
+              className="block text-xs leading-relaxed text-[var(--ink)]"
+            >
+              <span className="font-semibold">b.</span> Jika perusahaan
+              menginginkan pabrik baru dengan ukuran paling luas yang dapat
+              dibangun dari tanah tersebut, berapakah luas yang mungkin?
+            </label>
+            <textarea
+              id="lks3_pabrik_b"
+              rows={3}
+              value={answers.lks3_pabrik_b ?? ""}
+              onChange={(e) => setAnswer("lks3_pabrik_b", e.target.value)}
+              placeholder="Tuliskan alasan dan luas yang mungkin..."
+              className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <label
+                htmlFor="lks3_pabrik_luas"
+                className="text-xs text-[var(--ink-muted)]"
+              >
+                Luas terbesar:
+              </label>
+              <input
+                id="lks3_pabrik_luas"
+                type="text"
+                inputMode="decimal"
+                value={answers.lks3_pabrik_luas ?? ""}
+                onChange={(e) => setAnswer("lks3_pabrik_luas", e.target.value)}
+                placeholder="angka"
+                className="w-24 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 font-mono text-sm"
+              />
+              <span className="text-xs text-[var(--ink-muted)]">m²</span>
+            </div>
           </div>
         </div>
 

@@ -619,33 +619,60 @@ function buildLks3(answers: Record<string, unknown>): LkpdReviewGroup[] {
     ],
     diskusi: [
       {
+        key: "lks3_limbah_a",
+        question:
+          "1a. Buatlah bentuk pertidaksamaan yang menyatakan durasi pabrik boleh operasi dalam sehari.",
+        correctAnswer:
+          "Misal x = jam operasi per hari dalam 5 hari kerja → 5(2 + 16x) ≤ 410  ↔  2 + 16x ≤ 82",
+        pembahasan: c.diskusiProblems.limbahPabrik.feedback,
+      },
+      {
+        key: "lks3_limbah_b",
+        question:
+          "1b. Tentukan beberapa himpunan penyelesaian dari pertidaksamaan yang telah kamu buat dan nyatakan himpunan tersebut dalam 3 cara yang berbeda.",
+        correctAnswer:
+          "x ≤ 5 — Notasi interval: (−∞, 5]; Pembentuk himpunan: {x | x ≤ 5}; Garis bilangan: titik penuh di 5, arsir ke kiri",
+        pembahasan: c.diskusiProblems.limbahPabrik.feedback,
+      },
+      {
         key: "lks3_limbah_jam",
-        question: `${c.diskusiProblems.limbahPabrik.story}\n(a) Berapa jam maksimal pabrik boleh beroperasi per hari?`,
+        question:
+          "1b. Himpunan penyelesaian: x ≤ berapa jam per hari?",
         grade: (a: string) =>
           mathMatches(a, c.diskusiProblems.limbahPabrik.acceptedMaxHours),
         correctAnswer: "x ≤ 5 jam per hari",
         pembahasan: c.diskusiProblems.limbahPabrik.feedback,
       },
       {
-        key: "lks3_limbah_work",
+        key: "lks3_limbah_c",
         question:
-          "Tunjukkan cara penyelesaianmu: susun model PtLSV-nya, nyatakan dalam 3 cara penyajian, dan periksa apakah 8 jam/hari berpotensi menurunkan kualitas air!",
-        correctAnswer: "2 + 16x ≤ 82  ↔  x ≤ 5",
+          "1c. Apabila pabrik tersebut beroperasi selama 8 jam dalam sehari, apakah berpotensi membuat kualitas air menjadi buruk?",
+        correctAnswer:
+          "Ya. 8 > 5 jam, sehingga limbah melebihi 410 liter dalam lima hari kerja dan kualitas air berpotensi menjadi buruk.",
         pembahasan: c.diskusiProblems.limbahPabrik.feedback,
       },
       {
-        key: "lks3_pabrik_luas",
-        question: `${c.diskusiProblems.pabrikBaru.story}\n(b) Berapa luas terbesar pabrik baru yang dapat dibangun?`,
-        grade: (a: string) =>
-          mathMatches(a, c.diskusiProblems.pabrikBaru.acceptedMaxArea),
-        correctAnswer: "800 m² (40 m × 20 m)",
+        key: "lks3_pabrik_a",
+        question:
+          "2a. Tuliskan berbagai kemungkinan ukuran panjang dari pabrik baru agar luasnya minimal 640 m² dengan ukuran lebarnya tetap 20 m.",
+        correctAnswer:
+          "Misal p = panjang pabrik → 20p ≥ 640 ↔ p ≥ 32, dan p ≤ 40 (lahan) → 32 ≤ p ≤ 40 (misal p = 32, 34, 36, 38, 40 m)",
         pembahasan: c.diskusiProblems.pabrikBaru.feedback,
       },
       {
-        key: "lks3_pabrik_work",
+        key: "lks3_pabrik_b",
         question:
-          `${c.diskusiProblems.pabrikBaru.story}\n(a) Tuliskan berbagai kemungkinan ukuran panjang dari pabrik baru agar luasnya minimal 640 m² dengan ukuran lebarnya tetap 20 m.\n(b) Hitung luas terbesar yang mungkin!`,
-        correctAnswer: "32 ≤ p ≤ 40 → luas terbesar 40 × 20 = 800 m²",
+          "2b. Jika perusahaan menginginkan pabrik baru dengan ukuran paling luas yang dapat dibangun dari tanah tersebut, berapakah luas yang mungkin?",
+        correctAnswer: "Luas terbesar 40 m × 20 m = 800 m²",
+        pembahasan: c.diskusiProblems.pabrikBaru.feedback,
+      },
+      {
+        key: "lks3_pabrik_luas",
+        question:
+          "2b. Berapa luas terbesar pabrik baru yang dapat dibangun? (angka)",
+        grade: (a: string) =>
+          mathMatches(a, c.diskusiProblems.pabrikBaru.acceptedMaxArea),
+        correctAnswer: "800 m²",
         pembahasan: c.diskusiProblems.pabrikBaru.feedback,
       },
     ],
