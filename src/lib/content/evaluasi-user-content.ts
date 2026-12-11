@@ -202,12 +202,12 @@ export const USER_EVALUATION_PROBLEMS: readonly EvaluationProblem[] = [
     topic: "PLSV",
     title: "Persegi Panjang Dipotong Pola Belah Ketupat",
     prompt:
-      "Perhatikan gambar berikut ini! Sebuah persegi panjang berukuran panjang 14 cm dan lebar x dengan luas 56 cm² dipotong dengan pola belah ketupat pada bagian tengahnya. Sisa dari hasil pemotongan tersebut membentuk empat segitiga siku-siku identik dengan total luasnya adalah 28 cm².",
+      "Sebuah persegi panjang dengan luas 56 cm² dipotong dengan pola belah ketupat pada bagian tengahnya. Sisa dari hasil pemotongan tersebut membentuk empat segitiga siku siku identik dengan total luasnya adalah 28 cm².",
     subQuestions: [
       {
         key: "q2a",
         label:
-          "a. Buatlah minimal 3 persamaan linear satu variabel yang dapat dibentuk berdasarkan gambar tersebut:",
+          "a. Buatlah minimal 3 persamaan linear satu variabel yang dapat dibentuk berdasarkan gambar di atas.",
         placeholder:
           "Persamaan 1: ...\nPersamaan 2: ...\nPersamaan 3: ...",
         inputKind: "textarea",
@@ -215,7 +215,7 @@ export const USER_EVALUATION_PROBLEMS: readonly EvaluationProblem[] = [
       {
         key: "q2b",
         label:
-          "b. Tentukan nilai x yang memenuhi berdasarkan salah satu persamaan yang kamu susun:",
+          "b. Tentukan nilai x yang memenuhi berdasarkan cara dan perhitungan kalian masing masing.",
         placeholder: "Tuliskan langkah penyelesaian aljabar untuk mencari x...",
         inputKind: "number_and_work",
       },
