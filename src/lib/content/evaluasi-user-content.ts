@@ -202,7 +202,7 @@ export const USER_EVALUATION_PROBLEMS: readonly EvaluationProblem[] = [
     topic: "PLSV",
     title: "Persegi Panjang Dipotong Pola Belah Ketupat",
     prompt:
-      "Perhatikan gambar di bawah ini! Sebuah persegi panjang berukuran panjang 14 cm dan lebar x dengan luas 56 cm² dipotong dengan pola belah ketupat pada bagian tengahnya. Sisa dari hasil pemotongan tersebut membentuk empat segitiga siku-siku identik dengan total luasnya adalah 28 cm².",
+      "Perhatikan gambar berikut ini! Sebuah persegi panjang berukuran panjang 14 cm dan lebar x dengan luas 56 cm² dipotong dengan pola belah ketupat pada bagian tengahnya. Sisa dari hasil pemotongan tersebut membentuk empat segitiga siku-siku identik dengan total luasnya adalah 28 cm².",
     subQuestions: [
       {
         key: "q2a",
