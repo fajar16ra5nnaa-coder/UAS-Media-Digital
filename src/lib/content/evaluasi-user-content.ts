@@ -306,7 +306,7 @@ export const USER_EVALUATION_PROBLEMS: readonly EvaluationProblem[] = [
       {
         key: "q3a",
         label:
-          "a. Apabila lebar kolam 8 m, tuliskan PtLSV-nya dan berikan setidaknya 3 kemungkinan ukuran panjang kolam sehingga luas kolam minimal 112 m²:",
+          "a. Jika lebar kolam berbentuk persegi panjang itu 8 m, tuliskan setidaknya 3 kemungkinan ukuran panjang kolam sehingga luas kolam Pak Edi minimal 112 m².",
         placeholder:
           "Contoh: 8x ≥ 112 ↔ x ≥ 14. Karena panjang kebun 20 m, kemungkinan panjang: 14 m, 15 m, 16 m...",
         inputKind: "textarea",
@@ -314,9 +314,9 @@ export const USER_EVALUATION_PROBLEMS: readonly EvaluationProblem[] = [
       {
         key: "q3b",
         label:
-          "b. Jika Pak Edi ingin membuat kolam seluas mungkin dengan hanya mengubah ukuran panjangnya, ukuran panjang manakah yang harus dipilih dan berapa luas maksimumnya?",
+          "b. Apabila Pak Edi ingin membuat kolam seluas mungkin dengan hanya mengubah ukuran panjangnya, berapa ukuran panjang kolam yang bisa Pak Edi pakai? Tuliskan langkah penyelesaianmu dengan rinci.",
         placeholder:
-          "Tuliskan alasan memilih ukuran panjang terbesar yang muat di kebun 20 m beserta perhitungan luasnya...",
+          "Tuliskan langkah penyelesaianmu dengan rinci...",
         inputKind: "number_and_work",
       },
     ],

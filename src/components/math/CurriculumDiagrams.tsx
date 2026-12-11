@@ -405,24 +405,31 @@ export function BelahKetupatDiagram({
 export function KebunKolamDiagram() {
   return (
     <svg
-      viewBox="0 0 240 160"
-      className="h-36 w-full max-w-[240px]"
+      viewBox="0 0 360 204"
+      className="h-48 w-full max-w-[340px]"
       role="img"
-      aria-label="Kebun persegi 20 meter kali 20 meter berisi kolam persegi panjang lebar 8 meter dan panjang x"
+      aria-label="Ilustrasi kebun berbentuk persegi 20 meter kali 20 meter dengan kolam persegi panjang di tengahnya, panjang x meter dan lebar 8 meter"
     >
-      <rect x="44" y="24" width="128" height="118" fill="#E6F6F1" stroke="#0D7A5F" strokeWidth="2" rx="4" />
-      <rect x="58" y="54" width="100" height="54" fill="#EBF2FE" stroke="#1D4ED8" strokeWidth="2" rx="3" />
-      <text x="108" y="16" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0D7A5F" fontFamily="monospace">
-        Kebun 20 m
+      {/* Judul */}
+      <text x="180" y="16" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#0D7A5F" fontFamily="inherit">
+        Kebun 20 m × 20 m
       </text>
-      <text x="196" y="86" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0D7A5F" fontFamily="monospace">
-        20 m
+      {/* Kebun (luar) */}
+      <rect x="100" y="26" width="160" height="160" rx="8" fill="#EAF7F1" stroke="#0D7A5F" strokeWidth="2.5" />
+      {/* Kolam (dalam) */}
+      <rect x="124" y="68" width="112" height="64" rx="6" fill="#EBF2FE" stroke="#1D4ED8" strokeWidth="2" />
+      <text x="180" y="95" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1D4ED8">
+        Kolam
       </text>
-      <text x="108" y="78" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1D4ED8" fontFamily="monospace">
-        Kolam ≥ 112 m²
+      <text x="180" y="114" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#1D4ED8">
+        luas ≥ 112 m²
       </text>
-      <text x="108" y="96" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#1D4ED8" fontFamily="monospace">
-        panjang = x, lebar = 8 m
+      {/* Ukuran kolam: ditulis rapi di bawah kolam, di dalam kebun */}
+      <text x="180" y="152" textAnchor="middle" fontSize="11" fontWeight="600" fill="#1D4ED8">
+        panjang = x
+      </text>
+      <text x="180" y="169" textAnchor="middle" fontSize="11" fontWeight="600" fill="#1D4ED8">
+        lebar = 8 m
       </text>
     </svg>
   );
