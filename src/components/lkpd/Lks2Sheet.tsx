@@ -1145,6 +1145,14 @@ export function Lks2Sheet({
             </tbody>
           </table>
         </div>
+
+        {/* Pernyataan tanda pertidaksamaan — verbatim dokumen hal. 173 */}
+        <YesNoChecklist
+          items={c.inequalitySignChecks}
+          values={answers}
+          onChange={setAnswer}
+          title="Menurut pengamatanmu, setujukah kalian dengan pernyataan berikut?"
+        />
         <GroupKirim
           groupId="alif"
           answers={answers}
@@ -1221,18 +1229,6 @@ export function Lks2Sheet({
           sentGroups={sentGroups}
         />
 
-        {/* Pernyataan tanda pertidaksamaan */}
-        <YesNoChecklist
-          items={c.inequalitySignChecks}
-          values={answers}
-          onChange={setAnswer}
-        />
-        <GroupKirim
-          groupId="signs"
-          answers={answers}
-          onSubmitGroup={onSubmitGroup}
-          sentGroups={sentGroups}
-        />
 
         {/* Latihan 4 pertidaksamaan */}
         <h4 className="font-display text-sm font-bold text-[var(--ink)]">

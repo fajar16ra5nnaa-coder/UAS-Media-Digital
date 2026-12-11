@@ -463,6 +463,13 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
           pembahasan: `Kunci: HP ${row.hp}`,
         }),
       ),
+      ...c.inequalitySignChecks.map((s) => ({
+        key: s.id,
+        question: `Menurut pengamatanmu, setujukah kalian dengan pernyataan berikut?\n“${s.text}”`,
+        grade: (a: string) => a.toLowerCase() === s.expected.toLowerCase(),
+        correctAnswer: formatAnswer(s.expected),
+        pembahasan: s.explanation,
+      })),
     ],
     intervaldiff: [
       {
@@ -472,13 +479,6 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
         pembahasan: c.intervalDiffAnswer,
       },
     ],
-    signs: c.inequalitySignChecks.map((s) => ({
-      key: s.id,
-      question: `Setujukah kamu?\n“${s.text}”`,
-      grade: (a: string) => a.toLowerCase() === s.expected,
-      correctAnswer: formatAnswer(s.expected),
-      pembahasan: s.explanation,
-    })),
     representations: c.representationPractice.flatMap((rep): RawSpec[] => [
       {
         key: `${rep.id}_int`,

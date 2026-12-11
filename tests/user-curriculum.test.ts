@@ -31,12 +31,14 @@ describe("User-approved 3-LKS LKPD content & confirmed typo fixes", () => {
     expect(alif4?.sentence).toContain("kurang dari 80");
     expect(alif4?.expectedSymbol).toBe("x < 80");
 
-    // 4. Corrected row 4 inequality sign check to "<" for "kurang dari"
+    // 4. Pernyataan tanda baris 4: USER memilih verbatim dokumen — teks memakai
+    //    ">" dengan kalimat "kurang dari" dan kunci "tidak" (bukan koreksi "<")
     const sign4 = LKS2_CONTENT.inequalitySignChecks.find(
       (s) => s.id === "isc4"
     );
-    expect(sign4?.text).toContain("tanda <");
+    expect(sign4?.text).toContain("tanda >");
     expect(sign4?.text).toContain("kurang dari");
+    expect(sign4?.expected).toBe("tidak");
 
     // 5. Consistent variable z in LKS 3 positive division pattern
     const divPos = LKS3_CONTENT.observationPatterns.find((p) =>
@@ -199,6 +201,39 @@ describe("LKS 2 — Ayo Mengingat Kembali (sesuai dokumen hal. 170)", () => {
     expect(alasan?.status).toBe("review");
     expect(alasan?.pembahasan).toContain("Referensi alasan");
     expect(items.find((i) => i.key === "l2r1")?.status).toBe("correct");
+  });
+});
+
+describe("LKS 2 — Pernyataan tanda hubung (dokumen hal. 173)", () => {
+  it("kunci isc1–isc3 = Ya, isc4 = Tidak (verbatim dokumen: > dengan kalimat kurang dari)", async () => {
+    const { LKS2_CONTENT } = await import(
+      "../src/lib/content/lkpd-user-content"
+    );
+    expect(LKS2_CONTENT.inequalitySignChecks.map((s) => s.expected)).toEqual([
+      "ya",
+      "ya",
+      "ya",
+      "tidak",
+    ]);
+    expect(LKS2_CONTENT.inequalitySignChecks[3].text).toContain(
+      "kalimat kurang dari",
+    );
+  });
+
+  it("panel pernyataan menyatu di grup alif (satu Kirim) & review Panel Guru ikut", async () => {
+    const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
+    expect(LKPD_GROUPS[2].some((g) => g.id === "signs")).toBe(false);
+    const alif = LKPD_GROUPS[2].find((g) => g.id === "alif")!;
+    for (const k of ["isc1", "isc2", "isc3", "isc4"]) {
+      expect(alif.keys).toContain(k);
+    }
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const groups = buildLkpdReview(2, { isc4: "ya", isc1: "ya" });
+    const items = groups.flatMap((g) => g.items);
+    expect(items.find((i) => i.key === "isc4")?.status).toBe("wrong");
+    expect(items.find((i) => i.key === "isc1")?.status).toBe("correct");
+    const alifGroup = groups.find((g) => g.id === "alif")!;
+    expect(alifGroup.items.some((i) => i.key === "isc4")).toBe(true);
   });
 });
 

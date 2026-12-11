@@ -890,31 +890,31 @@ export const LKS2_CONTENT = {
   inequalitySignChecks: [
     {
       id: "isc1",
-      text: "Penggunaan tanda > biasanya ditandai dengan kalimat 'lebih dari'. Pada himpunan penyelesaian, angka batas TIDAK termasuk.",
+      text: "Penggunaan tanda > biasanya ditandai dengan kalimat lebih dari. Pada himpunan penyelesaian, angka yang menjadi batas tidak termasuk dalam himpunan penyelesaian.",
       expected: "ya",
       explanation:
-        "Benar! Pada garis bilangan digambarkan dengan bulatan kosong (○).",
+        "Benar. Tanda > ditandai kalimat “lebih dari”; angka batas tidak termasuk (bulatan kosong ○ pada garis bilangan).",
     },
     {
       id: "isc2",
-      text: "Penggunaan tanda ≥ biasanya ditandai dengan kalimat 'lebih dari sama dengan', 'minimal', atau 'tidak kurang dari'. Angka batas TERMASUK.",
+      text: "Penggunaan tanda ≥ biasanya ditandai dengan kalimat lebih dari sama dengan, minimal, atau tidak kurang dari. Pada himpunan penyelesaian, angka yang menjadi batas termasuk dalam himpunan penyelesaian.",
       expected: "ya",
       explanation:
-        "Benar! Pada garis bilangan digambarkan dengan bulatan penuh (●).",
+        "Benar. Tanda ≥ ditandai kalimat “lebih dari sama dengan”, “minimal”, atau “tidak kurang dari”; angka batas termasuk (bulatan penuh ●).",
     },
     {
       id: "isc3",
-      text: "Penggunaan tanda ≤ biasanya ditandai dengan kalimat 'kurang dari sama dengan', 'maksimal', atau 'paling banyak'. Angka batas TERMASUK.",
+      text: "Penggunaan tanda ≤ biasanya ditandai dengan kalimat kurang dari sama dengan, maksimal, atau paling banyak. Pada himpunan penyelesaian, angka yang menjadi batas termasuk dalam himpunan penyelesaian.",
       expected: "ya",
       explanation:
-        "Benar! Pada garis bilangan digambarkan dengan bulatan penuh (●).",
+        "Benar. Tanda ≤ ditandai kalimat “kurang dari sama dengan”, “maksimal”, atau “paling banyak”; angka batas termasuk (bulatan penuh ●).",
     },
     {
       id: "isc4",
-      text: "Penggunaan tanda < biasanya ditandai dengan kalimat 'kurang dari'. Pada himpunan penyelesaian, angka batas TIDAK termasuk.",
-      expected: "ya",
+      text: "Penggunaan tanda > biasanya ditandai dengan kalimat kurang dari. Pada himpunan penyelesaian, angka yang menjadi batas tidak termasuk dalam himpunan penyelesaian.",
+      expected: "tidak",
       explanation:
-        "Benar! Pada garis bilangan digambarkan dengan bulatan kosong (○).",
+        "Salah. Kalimat “kurang dari” menandai tanda <, bukan >. Batas memang tidak termasuk, tetapi pasangan simbol–kalimatnya keliru.",
     },
   ] as readonly YesNoStatement[],
   representationPractice: [

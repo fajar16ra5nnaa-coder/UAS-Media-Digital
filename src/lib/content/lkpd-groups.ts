@@ -140,21 +140,17 @@ export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
     },
     {
       id: "alif",
-      label: "Pasangkan Pernyataan Alif & Tentukan HP",
+      label: "Pasangkan Pernyataan Alif, Tentukan HP & Pernyataan Tanda",
       keys: [
         ...LKS2_CONTENT.alifMatching.map((r) => r.id),
         ...LKS2_ALIF_HP_KEYS,
+        ...LKS2_CONTENT.inequalitySignChecks.map((s) => s.id),
       ],
     },
     {
       id: "intervaldiff",
       label: "Perbedaan Tabel 3 Cara Penyajian",
       keys: ["lks2_interval_diff"],
-    },
-    {
-      id: "signs",
-      label: "Tanda Pertidaksamaan",
-      keys: [...LKS2_CONTENT.inequalitySignChecks.map((s) => s.id)],
     },
     {
       id: "representations",
