@@ -264,7 +264,7 @@ export default function DiskusiPage() {
                 <MessageSquare className="h-4.5 w-4.5 text-[var(--cobalt)]" />
                 <div>
                   <h2 className="font-display text-sm font-bold text-[var(--ink)]">
-                    #{activeChannelMeta.key} — {activeChannelMeta.label}
+                    #{activeChannelMeta.label}
                   </h2>
                 </div>
               </div>
