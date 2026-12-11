@@ -257,14 +257,12 @@ export function CreativeEvaluationTab() {
               <div className="mt-5 space-y-5">
                 {problem.subQuestions.map((sq) => (
                   <div key={sq.key}>
-                    <div className="rounded-lg border-l-4 border-[var(--cobalt)] bg-[var(--cobalt-soft)]/40 px-4 py-2.5">
-                      <label
-                        htmlFor={sq.key}
-                        className="block text-sm font-semibold leading-snug text-[var(--ink)]"
-                      >
-                        {sq.label}
-                      </label>
-                    </div>
+                    <label
+                      htmlFor={sq.key}
+                      className="block text-sm font-semibold leading-snug text-[var(--ink)]"
+                    >
+                      {sq.label}
+                    </label>
 
                     {sq.inputKind === "yesno_reason" && (
                       <div className="mt-2.5 flex flex-wrap gap-2">
