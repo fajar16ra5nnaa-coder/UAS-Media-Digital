@@ -194,7 +194,7 @@ export default function DiskusiPage() {
       {loading ? (
         <div className="mt-6 h-80 animate-pulse rounded-xl bg-[var(--surface-muted)]" />
       ) : !user || !profile ? (
-        <div className="mx-auto mt-8 max-w-xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+        <div className="mt-6 max-w-xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--cobalt-soft)] text-[var(--cobalt)]">
             <Lock className="h-5 w-5" />
           </div>
