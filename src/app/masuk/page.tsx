@@ -20,6 +20,9 @@ export default function MasukPage() {
   const [submitting, setSubmitting] = useState(false);
   const [demoLoading, setDemoLoading] = useState<"guru" | "siswa" | null>(null);
   const [showDemo, setShowDemo] = useState(false);
+  const [demoCode, setDemoCode] = useState("");
+  const [demoUnlocked, setDemoUnlocked] = useState(false);
+  const [demoCodeError, setDemoCodeError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function handleEmailLogin(e: React.FormEvent) {
@@ -57,6 +60,16 @@ export default function MasukPage() {
     } finally {
       setSubmitting(false);
     }
+  }
+
+  function handleUnlockDemo(e: React.FormEvent) {
+    e.preventDefault();
+    setDemoCodeError(null);
+    if (demoCode.trim() === "1234") {
+      setDemoUnlocked(true);
+      return;
+    }
+    setDemoCodeError("Kode salah. Periksa kembali kode akses demo.");
   }
 
   async function handleDemo(role: "guru" | "siswa") {
@@ -168,9 +181,48 @@ export default function MasukPage() {
           .
         </p>
 
-        {/* Akses pengujian cepat (disembunyikan secara default) */}
-        {showDemo && (
-        <aside className="mt-4 flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-6">
+        {/* Akses demo: gerbang kode, disembunyikan secara default */}
+        {showDemo &&
+          (!demoUnlocked ? (
+            <form
+              onSubmit={handleUnlockDemo}
+              className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
+            >
+              <label
+                htmlFor="demo-code"
+                className="mb-1.5 block text-sm font-medium text-[var(--ink)]"
+              >
+                Kode Akses Demo
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <input
+                  id="demo-code"
+                  type="password"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={demoCode}
+                  onChange={(e) => setDemoCode(e.target.value)}
+                  placeholder="Masukkan kode akses demo"
+                  className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none focus:ring-2 focus:ring-[var(--cobalt)]/20"
+                />
+                <button
+                  type="submit"
+                  className="rounded-lg bg-[var(--cobalt)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
+                >
+                  Buka Akses
+                </button>
+              </div>
+              {demoCodeError && (
+                <p
+                  role="alert"
+                  className="mt-2 text-xs font-medium text-[var(--vermilion)]"
+                >
+                  {demoCodeError}
+                </p>
+              )}
+            </form>
+          ) : (
+        <aside className="mt-4 flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-5">
           <div>
             <div className="space-y-3">
               <button
@@ -226,7 +278,7 @@ export default function MasukPage() {
           </div>
 
         </aside>
-        )}
+          ))}
       </div>
     </div>
   );
