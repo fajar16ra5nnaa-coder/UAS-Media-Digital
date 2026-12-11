@@ -185,7 +185,7 @@ export function TwoTierDiagnosticTab() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-              Laporan Diagnostik Dua Tingkat (Sarla et al., 2025)
+              Laporan Diagnostik Dua Tingkat
             </span>
             <h2 className="mt-1 font-display text-2xl font-bold text-[var(--ink)]">
               Profil Pemahaman &amp; Peta Miskonsepsi PLSV ({report.predicate})
@@ -250,9 +250,6 @@ export function TwoTierDiagnosticTab() {
               {dominantMisconception
                 ? CATEGORY_LABELS[dominantMisconception]
                 : "Tidak Ada Miskonsepsi Dominan"}
-            </div>
-            <div className="mt-1 text-xs text-[var(--ink-muted)]">
-              Berdasarkan taksonomi Sarla et al. (2025)
             </div>
           </div>
         </div>
