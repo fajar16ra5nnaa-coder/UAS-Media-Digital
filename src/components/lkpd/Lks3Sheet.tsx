@@ -218,15 +218,24 @@ export function Lks3Sheet({
           title="Menyatakan Syarat Remedial dalam 3 Cara"
         />
         <p className="text-sm leading-relaxed text-[var(--ink)]">
+          {c.recallContext}
+        </p>
+        <p className="text-sm leading-relaxed text-[var(--ink)]">
+          <span className="font-display font-bold">1. </span>
           {c.recallPrompt}
         </p>
+        <blockquote className="rounded-lg border-l-4 border-[var(--ochre-border)] bg-[var(--ochre-bg)]/60 px-4 py-2.5 font-serif text-sm italic leading-relaxed text-[var(--ink)]">
+          &ldquo;{c.recallStatement}&rdquo;
+        </blockquote>
         <textarea
-          rows={3}
+          rows={5}
           value={answers.lks3_recall ?? ""}
           onChange={(e) => setAnswer("lks3_recall", e.target.value)}
-          placeholder="Model PtLSV: ...\n1. Notasi interval: ...\n2. Pembentuk himpunan: ...\n3. Garis bilangan: ..."
+          placeholder={
+            "Model PtLSV: ...\n1. Notasi interval: ...\n2. Pembentuk himpunan: ...\n3. Garis bilangan: ..."
+          }
           aria-label="PtLSV syarat remedial dan 3 cara penyajiannya"
-          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs"
+          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs leading-relaxed"
         />
         <GroupKirim
           groupId="recall"

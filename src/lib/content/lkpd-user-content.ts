@@ -995,8 +995,12 @@ export const LKS3_CONTENT = {
     feedback:
       "Karena jarak d < 12 km, biaya total = 6.000 + 3.500d < 6.000 + 3.500(12) = 6.000 + 42.000 = Rp48.000. Karena Rp48.000 < Rp50.000, uang Bu Ani CUKUP!",
   },
+  recallContext:
+    "Kalian telah mempelajari materi konsep pertidaksamaan linear satu variabel pada pertemuan lalu. Sebelum mempelajari cara menyelesaikan pertidaksamaan linear satu variabel, jawablah pertanyaan-pertanyaan berikut!",
   recallPrompt:
-    "Buatlah PtLSV dari pernyataan: \"Siswa yang mendapatkan nilai tidak lebih dari 75 harus mengikuti remedial\", lalu nyatakan himpunan penyelesaiannya dalam 3 cara!",
+    "Buatlah pertidaksamaan linear satu variabel dari pernyataan berikut. Kemudian, tentukan himpunan penyelesaiannya dan nyatakan dalam 3 cara yang berbeda.",
+  recallStatement:
+    "Siswa yang mendapatkan nilai tidak lebih dari 75 harus mengikuti remedial",
   recallFeedback:
     "Model: x ≤ 75. (1) Notasi interval: (−∞, 75] atau dalam konteks nilai [0, 75]; (2) Notasi pembentuk himpunan: {x | x ≤ 75}; (3) Garis bilangan: titik penuh ● di 75 dengan panah ke kiri.",
   observationPatterns: [

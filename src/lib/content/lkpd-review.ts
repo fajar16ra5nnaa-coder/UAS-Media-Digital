@@ -585,7 +585,7 @@ function buildLks3(answers: Record<string, unknown>): LkpdReviewGroup[] {
     recall: [
       {
         key: "lks3_recall",
-        question: c.recallPrompt,
+        question: `1. ${c.recallPrompt}\n“${c.recallStatement}”`,
         correctAnswer: "x ≤ 75",
         pembahasan: `Model jawaban: ${c.recallFeedback}`,
       },
