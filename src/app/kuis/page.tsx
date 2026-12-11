@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Clock,
   Flame,
-  HeartHandshake,
   Medal,
   Play,
   RotateCcw,
@@ -216,18 +215,9 @@ export default function KuisPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="border-b border-[var(--border)] pb-5">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--cobalt)]">
-          Modul 04 · Gamifikasi Inklusif &amp; Etis (BAB II.4 TDPM)
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
-          Kuis Ketangkasan &amp; Papan Peringkat
+        <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
+          Ayo, Uji Kemampuanmu!
         </h1>
-        <p className="mt-1.5 max-w-3xl text-sm text-[var(--ink-muted)]">
-          Pilih <strong>Mode Kompetitif</strong> untuk masuk ke Top 10 Papan
-          Peringkat, atau pilih <strong>Mode Latihan Santai</strong> tanpa
-          timer dan tanpa peringkat publik agar belajar tetap nyaman bebas
-          kecemasan.
-        </p>
       </div>
 
       {/* LOBBY VIEW */}
@@ -236,22 +226,17 @@ export default function KuisPage() {
           {/* Mode Cards */}
           <div className="space-y-4 lg:col-span-6">
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cobalt-soft)] px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--cobalt)]">
-                  <Trophy className="h-3.5 w-3.5" />
-                  Mode Kompetitif
-                </span>
+              <div className="flex items-center justify-end">
                 <span className="font-mono text-xs text-[var(--ink-subtle)]">
-                  8 soal acak · 45 dtk/soal
+                  8 soal · 45 dtk/soal
                 </span>
               </div>
               <h2 className="mt-3 font-display text-xl font-bold text-[var(--ink)]">
-                Tantangan Waktu &amp; Papan Peringkat
+                Mode Tantangan Cepat!
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                Soal diacak dari bank 16 butir PLSV. Dapatkan bonus kecepatan
-                dan bonus <em>streak</em> beruntun. Hanya skor terbaikmu yang
-                ditampilkan di Top 10 agar persaingan tetap sehat.
+                Kerjakan 8 soal pilihan secara acak. Jawab dengan benar untuk
+                mengumpulkan poin dan raih posisi terbaik di papan peringkat!
               </p>
               <button
                 type="button"
@@ -259,26 +244,22 @@ export default function KuisPage() {
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--cobalt)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--cobalt-hover)]"
               >
                 <Play className="h-4 w-4" />
-                Mulai Kuis Kompetitif
+                Mulai Tantangan
               </button>
             </div>
 
             <div className="rounded-xl border border-[var(--emerald)]/35 bg-[var(--emerald-soft)]/40 p-5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--emerald)]">
-                  <HeartHandshake className="h-3.5 w-3.5" />
-                  Mode Inklusif · Bebas Cemas
-                </span>
+              <div className="flex items-center justify-end">
                 <span className="font-mono text-xs text-[var(--emerald)]">
-                  Tanpa Timer · Privat
+                  Tanpa batas waktu
                 </span>
               </div>
               <h2 className="mt-3 font-display text-xl font-bold text-[var(--ink)]">
                 Mode Latihan Santai
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                Berlatih 8 soal acak dengan kecepatan belajarmu sendiri. Tidak
-                ada hitung mundur dan hasil tidak dipublikasikan ke papan
+                Kerjakan 8 soal sesuai dengan kecepatan belajarmu. Tidak perlu
+                terburu-buru. Hasil latihan juga tidak ditampilkan di papan
                 peringkat.
               </p>
               <button
@@ -287,7 +268,7 @@ export default function KuisPage() {
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--emerald)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
               >
                 <Play className="h-4 w-4" />
-                Mulai Latihan Santai
+                Mulai Berlatih
               </button>
             </div>
           </div>
@@ -301,9 +282,7 @@ export default function KuisPage() {
                   Top 10 Papan Peringkat Kelas
                 </h2>
               </div>
-              <span className="font-mono text-[11px] text-[var(--ink-subtle)]">
-                Skor Terbaik per Siswa
-              </span>
+
             </div>
 
             {loadingBoard ? (
