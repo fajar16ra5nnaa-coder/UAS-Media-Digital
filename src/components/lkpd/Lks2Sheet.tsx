@@ -10,7 +10,6 @@ import {
   ReflectionBlock,
   SectionBadge,
   SendGroupButton,
-  StepAuditCard,
   YesNoChecklist,
 } from "./LksSharedBlocks";
 import { groupKeys } from "@/lib/content/lkpd-groups";
@@ -473,21 +472,107 @@ export function Lks2Sheet({
           title="Periksa Langkah Penyelesaian & Masalah Kontekstual"
         />
         <p className="text-sm leading-relaxed text-[var(--ink)]">
-          1. Perhatikan penyelesaian persamaan linear satu variabel berikut!
+          <span className="font-display font-bold">1. </span>
+          Perhatikan penyelesaian persamaan linear satu variabel berikut!
           Apakah setiap langkah penyelesaiannya benar? Jelaskan jawabanmu.
         </p>
 
-        <div className="space-y-3">
-          {c.errorAuditCases.map((ac) => (
-            <StepAuditCard
-              key={ac.id}
-              item={ac}
-              verdict={answers[`${ac.id}_v`] ?? ""}
-              reason={answers[`${ac.id}_r`] ?? ""}
-              onVerdictChange={(v) => setAnswer(`${ac.id}_v`, v)}
-              onReasonChange={(r) => setAnswer(`${ac.id}_r`, r)}
-            />
-          ))}
+        {/* Soal 1 — tabel a/b/c: persamaan (ochre) | langkah | penjelasan */}
+        <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-xs">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[44rem] text-xs">
+              <thead>
+                <tr className="bg-[var(--surface-muted)] font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
+                  <th className="w-12 px-2 py-2">Soal</th>
+                  <th className="border-l border-[var(--border-subtle)] px-3 py-2 text-center">
+                    Langkah Penyelesaian
+                  </th>
+                  <th className="w-[34%] border-l border-[var(--border-subtle)] px-3 py-2 text-center">
+                    Jelaskan Jawabanmu!
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {c.errorAuditCases.map((ac, idx) => {
+                  const letters = ["a.", "b.", "c."];
+                  const lines = ac.steps.flatMap((s) =>
+                    s.math.split(/\s*→\s*/).map((t) => t.trim()),
+                  );
+                  const rowCount = lines.length + 1;
+                  return (
+                    <React.Fragment key={ac.id}>
+                      {/* Baris persamaan (ochre) */}
+                      <tr className="align-middle">
+                        <td
+                          rowSpan={rowCount}
+                          className="px-2 py-2 text-center align-middle font-display text-sm font-bold text-[var(--ink-muted)]"
+                        >
+                          {letters[idx] ?? `${idx + 1}.`}
+                        </td>
+                        <td className="border-l border-[var(--border-subtle)] bg-[var(--ochre-bg)] px-3 py-2.5 text-center font-mono text-[12px] font-bold text-[var(--ochre-ink)]">
+                          {ac.equation}
+                        </td>
+                        <td
+                          rowSpan={rowCount}
+                          className="border-l border-[var(--border-subtle)] p-2 align-stretch"
+                        >
+                          <div className="flex h-full min-h-[11rem] flex-col gap-1.5">
+                            <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
+                              Jelaskan jawabanmu!
+                            </span>
+                            <textarea
+                              rows={7}
+                              value={answers[`${ac.id}_r`] ?? ""}
+                              onChange={(e) =>
+                                setAnswer(`${ac.id}_r`, e.target.value)
+                              }
+                              placeholder="Tuliskan penjelasanmu / langkah perbaikan jika ada kesalahan..."
+                              aria-label={`Penjelasan ${ac.title}`}
+                              className="min-h-[7rem] w-full flex-1 resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-[11px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                            />
+                            <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--ink-subtle)]">
+                              Penilaianmu
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {(
+                                [
+                                  { value: "benar", label: "Semua Langkah Benar" },
+                                  { value: "salah", label: "Ada Kesalahan Langkah" },
+                                ] as const
+                              ).map((opt) => (
+                                <button
+                                  key={opt.value}
+                                  type="button"
+                                  onClick={() =>
+                                    setAnswer(`${ac.id}_v`, opt.value)
+                                  }
+                                  className={`rounded-md border px-2 py-1 text-[10px] font-semibold transition ${
+                                    answers[`${ac.id}_v`] === opt.value
+                                      ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                                      : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:border-[var(--cobalt)] hover:text-[var(--cobalt)]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                      {/* Baris-baris langkah */}
+                      {lines.map((line, i) => (
+                        <tr key={i} className="align-middle">
+                          <td className="border-l border-[var(--border-subtle)] px-3 py-1.5 text-center font-mono text-[11px] leading-relaxed text-[var(--ink)]">
+                            {line}
+                          </td>
+                        </tr>
+                      ))}
+                    </React.Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
         <GroupKirim
           groupId="audit"
