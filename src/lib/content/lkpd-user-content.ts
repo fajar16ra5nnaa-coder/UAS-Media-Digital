@@ -989,7 +989,7 @@ export const LKS3_CONTENT = {
     callout:
       "Kita dapat memecahkan permasalahan di atas maupun masalah lain yang sejenis dengan menyelesaikan pertidaksamaan linear satu variabel.",
     tahukahKalian: {
-      text: "Pertidaksamaan berperan sebagai \u201cpenjaga gerbang\u201d dalam algoritma. Mereka menentukan kapan suatu proses komputasi harus terus berjalan dan kapan harus berhenti. Ini sangat krusial karena tanpa kondisi berhenti yang jelas, sebuah algoritma bisa berjalan terus-menerus dan tidak efisien, bahkan bisa menyebabkan sistem crash.",
+      text: "Pertidaksamaan berperan sebagai semacam \u201cpenjaga gerbang\u201d dalam algoritma. Mereka menentukan kapan suatu proses komputasi harus terus berjalan dan kapan harus berhenti. Ini sangat krusial karena tanpa kondisi berhenti yang jelas, sebuah algoritma bisa berjalan terus-menerus dan tidak efisien, bahkan bisa menyebabkan sistem crash.",
       source: "Gramedia",
     },
     feedback:

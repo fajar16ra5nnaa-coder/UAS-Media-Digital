@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Lightbulb, Quote } from "lucide-react";
+import { Quote, Terminal } from "lucide-react";
 import { LKS3_CONTENT } from "@/lib/content/lkpd-user-content";
 import { TimbanganTelurDiagram } from "@/components/math/CurriculumDiagrams";
 import {
@@ -170,21 +170,43 @@ export function Lks3Sheet({
           sentGroups={sentGroups}
         />
 
-        {/* Tahukah Kalian? — dokumen hal. 177 */}
-        <div className="mt-4 flex gap-3 rounded-xl border border-[var(--border)] bg-white p-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--cobalt-soft)] text-[var(--cobalt)]">
-            <Lightbulb className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="font-display text-sm font-bold text-[var(--ink)]">
-              Tahukah Kalian?
+        {/* Tahukah Kalian? — dokumen hal. 177 (pola diadaptasi ke desain website) */}
+        <div className="mt-4 rounded-2xl border border-[var(--ochre-border)] bg-gradient-to-br from-[#FFF6DE] via-[var(--ochre-bg)] to-[#FBE3BB] p-4 shadow-sm">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Image
+              src="/images/lkpd-l3-tahukah-kid.png"
+              alt="Ilustrasi anak penasaran dengan kaca pembesar"
+              width={130}
+              height={165}
+              className="mx-auto h-28 w-auto shrink-0 drop-shadow-sm sm:mx-0 sm:h-32"
+            />
+            <div className="min-w-0 flex-1">
+              <h4 className="font-display text-lg font-extrabold tracking-tight text-[var(--ochre-ink)]">
+                Tahukah Kalian?
+              </h4>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">
+                {c.introContext.tahukahKalian.text}
+              </p>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">
-              {c.introContext.tahukahKalian.text}
-            </p>
-            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-wide text-[var(--ink-subtle)]">
-              sumber: {c.introContext.tahukahKalian.source}
-            </p>
+            <figure className="mx-auto shrink-0 sm:mx-0">
+              <div
+                aria-hidden
+                className="rounded-xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-[#10243a] to-[#0f3a52] px-5 py-3.5 text-center shadow-inner"
+              >
+                <Terminal className="mx-auto h-4 w-4 text-emerald-400/90" />
+                <div className="mt-1 font-mono text-base font-extrabold tracking-[0.28em] text-emerald-300">
+                  ALGORITMA
+                </div>
+                <div className="mt-1.5 space-y-0.5 font-mono text-[8.5px] leading-snug text-slate-300/85">
+                  <div>if (x ≥ batas) stop()</div>
+                  <div>else lanjut()</div>
+                  <div>tanpa batas → crash</div>
+                </div>
+              </div>
+              <figcaption className="mt-1.5 text-right font-mono text-[9px] uppercase tracking-wide text-[var(--ochre-ink)]/80">
+                sumber: {c.introContext.tahukahKalian.source}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
