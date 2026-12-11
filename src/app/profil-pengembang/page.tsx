@@ -20,18 +20,9 @@ import {
   Triangle,
   Github,
   Globe,
-  Mail,
-  Instagram,
-  Facebook,
-  Linkedin,
   Scale,
   GraduationCap,
   Sparkles,
-  BadgeCheck,
-  Languages,
-  ListChecks,
-  Phone,
-  MapPin,
   ChevronDown,
 } from "lucide-react";
 
@@ -193,10 +184,10 @@ export default function ProfilPengembangPage() {
             />
             <div className="relative overflow-hidden rounded-full border-[6px] border-white bg-[#DCEEFF] shadow-2xl shadow-[#1D4ED8]/15 ring-1 ring-[#BFE0FF]">
               <Image
-                src="/images/profil-rahma.webp"
-                alt="Ilustrasi 3D Rahma Budiasti — berkaca mata bulat, cardigan kuning mustard, memegang laptop dengan kalung liontin timbangan"
-                width={1024}
-                height={1536}
+                src="/images/profil-rahma.jpg"
+                alt="Foto Rahma Budiasti — berjilbab hitam, kemeja putih, jas hitam, berlatar biru"
+                width={688}
+                height={895}
                 priority
                 className="h-auto w-full object-cover object-top"
               />
@@ -325,233 +316,6 @@ export default function ProfilPengembangPage() {
         </div>
       </section>
 
-      {/* ============ #3 · TENTANG SAYA — CV selaras palet web ============ */}
-      <section id="tentang" aria-label="Tentang Saya" className="mt-6 scroll-mt-6">
-        <div className="overflow-hidden rounded-[2rem] border border-[#E3ECF5] bg-white shadow-sm">
-          {/* ===== Identity band (gaya hero: gradien langit + titik) ===== */}
-          <div className="relative overflow-hidden border-b border-[#E3ECF5] bg-gradient-to-br from-[#EAF4FE] via-[#F2F9FF] to-[#E3F0FD]">
-            <DotGrid className="pointer-events-none absolute inset-0 h-full w-full opacity-60" />
-            <div className="relative flex flex-col items-center gap-6 px-6 py-8 text-center sm:flex-row sm:px-10 sm:py-10 sm:text-left lg:gap-9">
-              <div className="relative shrink-0">
-                <div className="pointer-events-none absolute -inset-3 rounded-[2.5rem] border-2 border-dashed border-[#9CC8F5]" aria-hidden="true" />
-                <Image
-                  src="/images/profil-rahma.webp"
-                  alt="Ilustrasi 3D Rahma Budiasti — berkaca mata bulat, cardigan kuning mustard, memegang laptop dengan kalung liontin timbangan"
-                  width={1024}
-                  height={1536}
-                  className="h-44 w-36 rounded-[1.75rem] border-4 border-white object-cover object-top shadow-xl sm:h-52 sm:w-44"
-                />
-              </div>
-              <div>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#1D4ED8]">
-                  Tentang Saya · Pengembang
-                </p>
-                <h2 className="mt-2 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#0B1B33] sm:text-5xl">
-                  Rahma Budiasti
-                </h2>
-                <p className="mt-2 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-[#5B6B86] sm:text-[11px]">
-                  Pendidikan Matematika · Pengembang Media Pembelajaran
-                </p>
-                <ul className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                  <li>
-                    <a href="mailto:rahmaasti06@gmail.com" className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE0FF] bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-[#1D4ED8] backdrop-blur transition hover:bg-white">
-                      <Mail className="h-3.5 w-3.5" />
-                      rahmaasti06@gmail.com
-                    </a>
-                  </li>
-                  <li>
-                    <a href="tel:+628884164096" className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE0FF] bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-[#1D4ED8] backdrop-blur transition hover:bg-white">
-                      <Phone className="h-3.5 w-3.5" />
-                      +62-888-4164-096
-                    </a>
-                  </li>
-                  <li>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE0FF] bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-[#3B4A63] backdrop-blur">
-                      <MapPin className="h-3.5 w-3.5" />
-                      Yogyakarta
-                    </span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <a href="https://www.linkedin.com/in/rahmabudiasti/" target="_blank" rel="noreferrer" aria-label="LinkedIn — in/rahmabudiasti" title="LinkedIn" className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#BFE0FF] bg-white/85 text-[#1D4ED8] backdrop-blur transition hover:bg-[#1D4ED8] hover:text-white">
-                      <Linkedin className="h-4 w-4" strokeWidth={1.8} />
-                    </a>
-                    <a href="https://www.instagram.com/rhm.asti/" target="_blank" rel="noreferrer" aria-label="Instagram — @rhm.asti" title="Instagram" className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#BFE0FF] bg-white/85 text-[#1D4ED8] backdrop-blur transition hover:bg-[#1D4ED8] hover:text-white">
-                      <Instagram className="h-4 w-4" strokeWidth={1.8} />
-                    </a>
-                    <a href="https://www.facebook.com/profile.php?id=100089806098536" target="_blank" rel="noreferrer" aria-label="Facebook — Rahma Budiasti" title="Facebook" className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#BFE0FF] bg-white/85 text-[#1D4ED8] backdrop-blur transition hover:bg-[#1D4ED8] hover:text-white">
-                      <Facebook className="h-4 w-4" strokeWidth={1.8} />
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* ===== Isi: 2 kolom, lapang & ringkas ===== */}
-          <div className="grid lg:grid-cols-12">
-            {/* --- Kolom utama --- */}
-            <div className="space-y-10 p-6 sm:p-10 lg:col-span-7">
-              {/* PENDIDIKAN */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DCFCE7] text-[#047857]"><GraduationCap className="h-4 w-4" /></span>
-                  Pendidikan
-                </h3>
-                <div className="mt-4 space-y-4">
-                  <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <div>
-                        <p className="text-[13px] font-bold text-[#0B1B33]">
-                          Sarjana Pendidikan Matematika
-                        </p>
-                        <p className="mt-0.5 text-[11px] font-medium text-[#5B6B86]">
-                          Universitas Negeri Yogyakarta (UNY)
-                        </p>
-                      </div>
-                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">
-                        2021 – 2025
-                      </p>
-                    </div>
-                    <p className="mt-3 text-[11px] leading-snug text-[#3B4A63]">
-                      IPK 3,84 / 4,00 · Lulusan terbaik program studi
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <div>
-                        <p className="text-[13px] font-bold text-[#0B1B33]">
-                          Magister Pendidikan Matematika
-                        </p>
-                        <p className="mt-0.5 text-[11px] font-medium text-[#5B6B86]">
-                          Universitas Negeri Yogyakarta (UNY)
-                        </p>
-                        <p className="mt-2 font-mono text-[9px] font-semibold uppercase tracking-widest text-[#3B4A63]">
-                          NIM 26031140124
-                        </p>
-                      </div>
-                      <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">
-                        2026 – Sekarang
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* PENGALAMAN */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FEF3C7] text-[#B45309]"><BookOpen className="h-3.5 w-3.5" /></span>
-                  Pengalaman
-                </h3>
-                <div className="mt-4 space-y-4">
-                  <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                      <p className="text-[13px] font-bold text-[#0B1B33]">
-                        Pengembang Media Pembelajaran RuasSetara
-                      </p>
-                      <p className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">2026</p>
-                    </div>
-                    <p className="mt-1.5 text-[11px] leading-snug text-[#5B6B86]">
-                      Project untuk mata kuliah Teknologi Digital
-                      Pembelajaran Matematika (TDPM)
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-[#E3ECF5] bg-[#F8FBFF] p-5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                      <p className="text-[13px] font-bold text-[#0B1B33]">
-                        Tentor Matematika — Privat &amp; Lembaga
-                      </p>
-                      <p className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-widest text-[#1D4ED8]">2022 – Sekarang</p>
-                    </div>
-                    <p className="mt-1.5 text-[11px] leading-snug text-[#5B6B86]">
-                      Mengajar matematika SD–SMA secara privat dan di berbagai
-                      lembaga bimbingan belajar
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* --- Sidebar terang --- */}
-            <div className="space-y-10 border-t border-[#EDF2F8] bg-[#F8FBFF] p-6 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0">
-              {/* SOROTAN AKADEMIK */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FEF3C7] text-[#B45309]"><Trophy className="h-3.5 w-3.5" /></span>
-                  Sorotan Akademik
-                </h3>
-                <ul className="mt-4 space-y-3 text-[11px] leading-snug">
-                  {[
-                    { Icon: Trophy, bg: "#FEF3C7", ink: "#B45309", t: "Pemakalah Terbaik — Seminar Nasional Universitas Papua", d: "Juni 2025" },
-                    { Icon: BookOpen, bg: "#DBEAFE", ink: "#1D4ED8", t: "International Seminar of Innovation in Mathematics and Mathematics Education", d: "Nov 2022" },
-                    { Icon: GraduationCap, bg: "#DCFCE7", ink: "#047857", t: "Awardee Beasiswa Bank Indonesia", d: "Feb 2024 – Mar 2025" },
-                  ].map((s) => (
-                    <li key={s.t} className="flex items-start gap-3 rounded-2xl border border-[#E3ECF5] bg-white p-4">
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: s.bg, color: s.ink }}>
-                        <s.Icon className="h-4 w-4" strokeWidth={1.8} />
-                      </span>
-                      <span>
-                        <span className="block font-semibold text-[#0B1B33]">{s.t}</span>
-                        <span className="mt-1 block font-mono text-[8px] font-bold uppercase tracking-widest text-[#5B6B86]">{s.d}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* SERTIFIKASI */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#CFFAFE] text-[#0E7490]"><BadgeCheck className="h-3.5 w-3.5" /></span>
-                  Sertifikasi
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-[11px] leading-snug">
-                  {[
-                    { t: "TOEFL ITP — Skor 540", d: "Nov 2025" },
-                    { t: "Pelatihan Kepenulisan", d: "Agu 2025" },
-                  ].map((c) => (
-                    <li key={c.t} className="flex items-baseline justify-between gap-3 rounded-xl border border-[#E3ECF5] bg-white px-4 py-3">
-                      <span className="font-semibold text-[#0B1B33]">{c.t}</span>
-                      <span className="shrink-0 font-mono text-[8px] font-bold uppercase tracking-widest text-[#5B6B86]">{c.d}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* BAHASA */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DCFCE7] text-[#047857]"><Languages className="h-3.5 w-3.5" /></span>
-                  Bahasa
-                </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2 text-[10px] font-semibold text-[#047857]">
-                    Indonesia
-                  </li>
-                  <li className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2 text-[10px] font-semibold text-[#047857]">
-                    Inggris
-                  </li>
-                </ul>
-              </div>
-
-              {/* KETERAMPILAN */}
-              <div>
-                <h3 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F3E8FF] text-[#7C3AED]"><ListChecks className="h-3.5 w-3.5" /></span>
-                  Keterampilan
-                </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {["Visual Studio Code", "Microsoft Office", "SPSS", "Euler Math Toolbox", "Octave"].map((skill) => (
-                    <li key={skill} className="rounded-full border border-[#E3ECF5] bg-white px-4 py-2 text-[10px] font-semibold text-[#3B4A63]">
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
