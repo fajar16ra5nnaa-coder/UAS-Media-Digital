@@ -251,45 +251,34 @@ export function Lks3Sheet({
           label="Ayo Mengamati"
           title="Kapan Tanda Pertidaksamaan Berubah Arah?"
         />
-        <p className="text-sm leading-relaxed text-[var(--ink)]">
+        <p className="text-sm font-semibold leading-relaxed text-[var(--ink)]">
           Perhatikan contoh pertidaksamaan serta penyelesaiannya di bawah ini.
           Tuliskan informasi yang kalian peroleh berdasarkan pengamatanmu.
         </p>
         <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-          <table className="w-full min-w-[56rem] text-xs">
+          <table className="w-full min-w-[48rem] border-collapse text-xs">
             <thead>
-              <tr className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
-                <th rowSpan={2} className="border-b border-r border-[var(--border-subtle)] px-3 py-2 text-left align-middle">
-                  Operasi Kedua Ruas
-                </th>
-                <th colSpan={2} className="border-b border-r border-[var(--border-subtle)] px-3 py-2 text-center">
+              <tr className="bg-[var(--surface-muted)] font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ink-subtle)]">
+                <th colSpan={2} className="border-b-2 border-r border-[var(--border-subtle)] px-3 py-2.5 text-center">
                   Penyelesaian Pertidaksamaan Linear Satu Variabel
                 </th>
-                <th rowSpan={2} className="border-b border-[var(--border-subtle)] px-3 py-2 text-left align-middle">
+                <th className="border-b-2 border-[var(--border-subtle)] px-3 py-2.5 text-center">
                   Informasi yang Diperoleh
                 </th>
               </tr>
-              <tr className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
-                <th className="border-b border-r border-[var(--border-subtle)] px-3 py-1.5 text-center">
-                  Contoh (tanda &lt;)
-                </th>
-                <th className="border-b border-r border-[var(--border-subtle)] px-3 py-1.5 text-center">
-                  Contoh (tanda &gt;)
-                </th>
-              </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border-subtle)] bg-white">
+            <tbody className="divide-y divide-[var(--border-subtle)]">
               {c.observationPatterns.map((p, i) => (
-                <tr key={p.op} className="align-middle">
-                  <td className="border-r border-[var(--border-subtle)] px-3 py-2 font-sans font-semibold text-[var(--ink)]">
-                    {p.op}
-                  </td>
-                  <td className="border-r border-[var(--border-subtle)] px-3 py-2 text-center font-mono leading-relaxed text-[var(--ink)]">
+                <tr
+                  key={i}
+                  className={`align-middle ${i % 2 === 1 ? "bg-[var(--surface-muted)]/50" : "bg-white"}`}
+                >
+                  <td className="border-r border-[var(--border-subtle)] px-3 py-2.5 text-center font-mono leading-relaxed text-[var(--ink)]">
                     {p.left.split("→").map((line, j) => (
                       <div key={j}>{line.trim()}</div>
                     ))}
                   </td>
-                  <td className="border-r border-[var(--border-subtle)] px-3 py-2 text-center font-mono leading-relaxed text-[var(--ink)]">
+                  <td className="border-r border-[var(--border-subtle)] px-3 py-2.5 text-center font-mono leading-relaxed text-[var(--ink)]">
                     {p.right.split("→").map((line, j) => (
                       <div key={j}>{line.trim()}</div>
                     ))}
@@ -301,7 +290,7 @@ export function Lks3Sheet({
                       onChange={(e) => setAnswer(`lks3_obs${i + 1}`, e.target.value)}
                       placeholder="Tuliskan informasi / pola yang kamu peroleh..."
                       aria-label={`Informasi yang diperolehi untuk baris ${i + 1}`}
-                      className="w-full min-w-[13rem] resize-none rounded border border-[var(--border)] px-2 py-1.5 text-[11px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                      className="w-full min-w-[13rem] resize-none rounded border border-[var(--border)] bg-white px-2 py-1.5 text-[11px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
                     />
                   </td>
                 </tr>

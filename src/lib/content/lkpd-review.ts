@@ -598,7 +598,7 @@ function buildLks3(answers: Record<string, unknown>): LkpdReviewGroup[] {
           ? "Operasi perkalian/pembagian dengan bilangan NEGATIF pada kedua ruas MEMBALIK arah tanda pertidaksamaan."
           : "Operasi penjumlahan/pengurangan, serta perkalian/pembagian dengan bilangan POSITIF pada kedua ruas, TIDAK mengubah arah tanda pertidaksamaan.",
         pembahasan: p.signChanged
-          ? "Amati hasilnya: −7k < 14 → k > −2 dan −(1/4)m < 12 → m > −48. Tanda berubah arah karena kedua ruas dibagi/dikali bilangan negatif."
+          ? "Amati hasilnya: −7k < 14 → k > −2 dan −1/4 m < 12 → m > −48. Tanda berubah arah karena kedua ruas dibagi/dikali bilangan negatif."
           : "Amati hasilnya: menambah/mengurangi (atau mengalikan/membagi dengan bilangan positif) kedua ruas dengan bilangan yang sama TIDAK mengubah arah tanda.",
       })),
       ...c.inequalityProperties.map((s) => ({

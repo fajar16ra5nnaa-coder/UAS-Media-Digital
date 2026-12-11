@@ -1005,39 +1005,33 @@ export const LKS3_CONTENT = {
     "Model: x ≤ 75. (1) Notasi interval: (−∞, 75] atau dalam konteks nilai [0, 75]; (2) Notasi pembentuk himpunan: {x | x ≤ 75}; (3) Garis bilangan: titik penuh ● di 75 dengan panah ke kiri.",
   observationPatterns: [
     {
-      op: "Pengurangan",
       left: "x + 8 < 5  →  x + 8 − 8 < 5 − 8  →  x < −3",
       right: "x + 8 > 5  →  x + 8 − 8 > 5 − 8  →  x > −3",
       signChanged: false,
     },
     {
-      op: "Penjumlahan",
       left: "y − 3 < 11  →  y − 3 + 3 < 11 + 3  →  y < 14",
       right: "y − 3 > 11  →  y − 3 + 3 > 11 + 3  →  y > 14",
       signChanged: false,
     },
     {
-      op: "Pembagian Bilangan Positif",
       left: "3z < 18  →  3z/3 < 18/3  →  z < 6",
       right: "3z > 18  →  3z/3 > 18/3  →  z > 6",
       signChanged: false,
     },
     {
-      op: "Perkalian Bilangan Positif",
-      left: "(1/5)j < 10  →  (1/5)j × 5 < 10 × 5  →  j < 50",
-      right: "(1/5)j > 10  →  (1/5)j × 5 > 10 × 5  →  j > 50",
+      left: "1/5 j < 10  →  1/5 j × 5 < 10 × 5  →  j < 50",
+      right: "1/5 j > 10  →  1/5 j × 5 > 10 × 5  →  j > 50",
       signChanged: false,
     },
     {
-      op: "Pembagian Bilangan Negatif",
       left: "−7k < 14  →  −7k/−7 < 14/−7  →  k > −2",
       right: "−7k > 14  →  −7k/−7 > 14/−7  →  k < −2",
       signChanged: true,
     },
     {
-      op: "Perkalian Bilangan Negatif",
-      left: "−(1/4)m < 12  →  −(1/4)m × (−4) < 12 × (−4)  →  m > −48",
-      right: "−(1/4)m > 12  →  −(1/4)m × (−4) > 12 × (−4)  →  m < −48",
+      left: "−1/4 m < 12  →  −1/4 m × (−4) < 12 × (−4)  →  m > −48",
+      right: "−1/4 m > 12  →  −1/4 m × (−4) > 12 × (−4)  →  m < −48",
       signChanged: true,
     },
   ],
