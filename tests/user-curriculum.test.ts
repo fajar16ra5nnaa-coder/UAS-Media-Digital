@@ -288,3 +288,33 @@ describe("LKS 2 — Ayo Mencari Tahu (tabel hal. 170)", () => {
     expect(items.find((i) => i.key === "l2s1_bukti")?.status).toBe("review");
   });
 });
+
+describe("LKS 2 — Latihan 3 Cara Penyajian (dokumen hal. 174)", () => {
+  it("grup kirim 'representations' memuat kunci HP, interval, pembentuk himpunan & garis bilangan", async () => {
+    const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
+    const rep = LKPD_GROUPS[2].find((g) => g.id === "representations")!;
+    for (const r of ["rep1", "rep2", "rep3", "rep4"]) {
+      for (const suffix of ["_hp", "_int", "_set", "_nb_dot", "_nb_dir"]) {
+        expect(rep.keys).toContain(`${r}${suffix}`);
+      }
+    }
+  });
+
+  it("Panel Guru menilai HP (tinjau), garis bilangan (objektif) & label kunci ada", async () => {
+    const { buildLkpdReview } = await import("../src/lib/content/lkpd-review");
+    const { keyLabel } = await import("../src/lib/content/lkpd-groups");
+    const groups = buildLkpdReview(2, {
+      rep1_hp: "{8, 9, 10, ...}",
+      rep1_nb_dot: "filled",
+      rep1_nb_dir: "right",
+      rep2_nb_dot: "filled", // salah: x > −1 → titik kosong
+      rep2_nb_dir: "right",
+    });
+    const items = groups.flatMap((g) => g.items);
+    expect(items.find((i) => i.key === "rep1_hp")?.status).toBe("review");
+    expect(items.find((i) => i.key === "rep1_nb_dot")?.status).toBe("correct");
+    expect(items.find((i) => i.key === "rep1_nb_dir")?.status).toBe("correct");
+    expect(items.find((i) => i.key === "rep2_nb_dot")?.status).toBe("wrong");
+    expect(keyLabel(2, "rep3_nb_dir")).toContain("x ≤ −15");
+  });
+});

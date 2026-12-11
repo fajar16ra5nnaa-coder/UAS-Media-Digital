@@ -7,11 +7,12 @@ import React, {
   useState,
 } from "react";
 import Image from "next/image";
-import { Lightbulb } from "lucide-react";
+import { Lightbulb, Quote } from "lucide-react";
 import {
   LKS2_CONTENT,
 } from "@/lib/content/lkpd-user-content";
 import {
+  NumberLineInput,
   ReflectionBlock,
   SectionBadge,
   SendGroupButton,
@@ -1230,55 +1231,74 @@ export function Lks2Sheet({
         />
 
 
-        {/* Latihan 4 pertidaksamaan */}
+        {/* Latihan 4 pertidaksamaan — tabel seperti dokumen: 5 kolom */}
         <h4 className="font-display text-sm font-bold text-[var(--ink)]">
           Tentukanlah himpunan penyelesaian pertidaksamaan linear satu variabel
           berikut. Kemudian, nyatakanlah himpunan penyelesaian tersebut dalam
           bentuk notasi interval, notasi pembentuk himpunan dan garis bilangan.
         </h4>
-        <div className="space-y-3">
-          {c.representationPractice.map((rep) => (
-            <div
-              key={rep.id}
-              className="grid items-center gap-3 rounded-xl border border-[var(--border)] bg-white p-3.5 md:grid-cols-12"
-            >
-              <div className="md:col-span-3">
-                <span className="inline-block rounded-md bg-[var(--cobalt-soft)] px-2.5 py-1 font-mono text-sm font-bold text-[var(--cobalt)]">
-                  {rep.inequality}
-                </span>
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2 md:col-span-9">
-                <div>
-                  <label className="block font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
-                    Notasi Interval
-                  </label>
-                  <input
-                    type="text"
-                    value={answers[`${rep.id}_int`] ?? ""}
-                    onChange={(e) =>
-                      setAnswer(`${rep.id}_int`, e.target.value)
-                    }
-                    placeholder="misal: [8, ∞)"
-                    className="mt-1 w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
-                    Pembentuk Himpunan
-                  </label>
-                  <input
-                    type="text"
-                    value={answers[`${rep.id}_set`] ?? ""}
-                    onChange={(e) =>
-                      setAnswer(`${rep.id}_set`, e.target.value)
-                    }
-                    placeholder="misal: {x | x ≥ 8}"
-                    className="mt-1 w-full rounded border border-[var(--border)] px-2 py-1 font-mono text-xs"
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+          <table className="w-full min-w-[52rem] text-xs">
+            <thead className="bg-[var(--surface-muted)] font-mono text-[10px] uppercase text-[var(--ink-subtle)]">
+              <tr>
+                <th className="px-3 py-2 text-left">Pertidaksamaan</th>
+                <th className="px-3 py-2 text-left">Himpunan Penyelesaian</th>
+                <th className="px-3 py-2 text-left">Notasi Interval</th>
+                <th className="px-3 py-2 text-left">Notasi Pembentuk Himpunan</th>
+                <th className="px-3 py-2 text-left">Garis Bilangan</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {c.representationPractice.map((rep) => (
+                <tr key={rep.id} className="align-middle">
+                  <td className="px-3 py-3">
+                    <span className="inline-block rounded-md bg-[var(--cobalt-soft)] px-2.5 py-1 font-mono text-sm font-bold text-[var(--cobalt)]">
+                      {rep.inequality}
+                    </span>
+                  </td>
+                  <td className="px-3 py-2">
+                    <input
+                      type="text"
+                      value={answers[`${rep.id}_hp`] ?? ""}
+                      onChange={(e) => setAnswer(`${rep.id}_hp`, e.target.value)}
+                      placeholder={`misal: ${rep.sampleHp}`}
+                      aria-label={`Himpunan penyelesaian untuk ${rep.inequality}`}
+                      className="w-full min-w-[9.5rem] rounded border border-[var(--border)] px-2 py-1.5 font-mono text-xs text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                    />
+                  </td>
+                  <td className="px-3 py-2">
+                    <input
+                      type="text"
+                      value={answers[`${rep.id}_int`] ?? ""}
+                      onChange={(e) => setAnswer(`${rep.id}_int`, e.target.value)}
+                      placeholder="misal: [8, ∞)"
+                      aria-label={`Notasi interval untuk ${rep.inequality}`}
+                      className="w-full min-w-[8rem] rounded border border-[var(--border)] px-2 py-1.5 font-mono text-xs text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                    />
+                  </td>
+                  <td className="px-3 py-2">
+                    <input
+                      type="text"
+                      value={answers[`${rep.id}_set`] ?? ""}
+                      onChange={(e) => setAnswer(`${rep.id}_set`, e.target.value)}
+                      placeholder="misal: {x | x ≥ 8}"
+                      aria-label={`Notasi pembentuk himpunan untuk ${rep.inequality}`}
+                      className="w-full min-w-[9.5rem] rounded border border-[var(--border)] px-2 py-1.5 font-mono text-xs text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--cobalt)] focus:outline-none"
+                    />
+                  </td>
+                  <td className="px-3 py-2">
+                    <NumberLineInput
+                      boundaryLabel={rep.boundaryLabel}
+                      dot={answers[`${rep.id}_nb_dot`] ?? ""}
+                      dir={answers[`${rep.id}_nb_dir`] ?? ""}
+                      onDotChange={(v) => setAnswer(`${rep.id}_nb_dot`, v)}
+                      onDirChange={(v) => setAnswer(`${rep.id}_nb_dir`, v)}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
         <GroupKirim
           groupId="representations"
@@ -1286,6 +1306,18 @@ export function Lks2Sheet({
           onSubmitGroup={onSubmitGroup}
           sentGroups={sentGroups}
         />
+
+        {/* Kutipan penutup dokumen hal. 174 */}
+        <figure className="rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] px-6 py-4 text-center">
+          <Quote
+            aria-hidden
+            className="mx-auto mb-1.5 h-4 w-4 text-[var(--ochre-ink)] opacity-70"
+          />
+          <blockquote className="font-display text-sm font-semibold italic leading-snug text-[var(--ochre-ink)]">
+            “Berbahagialah orang yang ingin tahu karena mereka akan memiliki
+            petualangan”
+          </blockquote>
+        </figure>
       </section>
 
       {/* Ayo Berdiskusi (PtLSV) — contoh & memodelkan fenomena (dokumen hal. 175–176) */}

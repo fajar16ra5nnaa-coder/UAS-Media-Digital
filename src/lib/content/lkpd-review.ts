@@ -481,6 +481,12 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
     ],
     representations: c.representationPractice.flatMap((rep): RawSpec[] => [
       {
+        key: `${rep.id}_hp`,
+        question: `${rep.inequality} — Tentukan himpunan penyelesaiannya!`,
+        correctAnswer: rep.sampleHp,
+        pembahasan: `Tinjau manual — model jawaban HP: ${rep.sampleHp}. Terima bentuk lain yang benar (anggota sesuai batas; batas ikut/tidak ikut sesuai tanda).`,
+      },
+      {
         key: `${rep.id}_int`,
         question: `${rep.inequality} — Sajikan himpunan penyelesaian dalam Notasi Interval!`,
         grade: (a: string) => intervalMatches(a, rep.expectedInterval),
@@ -493,6 +499,30 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
         grade: (a: string) => setBuilderMatches(a, rep.expectedSetBuilder),
         correctAnswer: rep.expectedSetBuilder,
         pembahasan: `Kunci: ${rep.expectedSetBuilder} · HP ${rep.sampleHp}`,
+      },
+      {
+        key: `${rep.id}_nb_dot`,
+        question: `${rep.inequality} — Garis bilangan: jenis titik pada batas ${rep.boundaryLabel}?`,
+        grade: (a: string) =>
+          a.trim() === (rep.op === ">=" || rep.op === "<=" ? "filled" : "open"),
+        correctAnswer:
+          rep.op === ">=" || rep.op === "<="
+            ? "Titik penuh (●, batas termasuk)"
+            : "Titik kosong (○, batas tidak termasuk)",
+        pembahasan: `Tanda ${rep.inequality.split(" ")[1]} ${
+          rep.op === ">=" || rep.op === "<="
+            ? "memakai titik PENUH (●) karena batas termasuk"
+            : "memakai titik KOSONG (○) karena batas tidak termasuk"
+        }.`,
+      },
+      {
+        key: `${rep.id}_nb_dir`,
+        question: `${rep.inequality} — Garis bilangan: arah daerah penyelesaian?`,
+        grade: (a: string) =>
+          a.trim() === (rep.op === ">=" || rep.op === ">" ? "right" : "left"),
+        correctAnswer:
+          rep.op === ">=" || rep.op === ">" ? "Ke kanan →" : "← Ke kiri",
+        pembahasan: `Arah panah mengikuti tanda: > dan ≥ mengarah ke kanan, < dan ≤ mengarah ke kiri.`,
       },
     ]),
     example: [

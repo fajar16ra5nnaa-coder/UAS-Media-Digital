@@ -45,8 +45,11 @@ const LKS2_ERROR_KEYS = LKS2_CONTENT.errorAuditCases.flatMap((c) => [
 ]);
 
 const LKS2_REP_KEYS = LKS2_CONTENT.representationPractice.flatMap((r) => [
+  `${r.id}_hp`,
   `${r.id}_int`,
   `${r.id}_set`,
+  `${r.id}_nb_dot`,
+  `${r.id}_nb_dir`,
 ]);
 
 const LKS2_OBSERVE_KEYS = [
@@ -340,8 +343,11 @@ function buildLks2Labels(): Record<string, string> {
     map[s.id] = `Setuju? ${s.text}`;
   }
   for (const rep of LKS2_CONTENT.representationPractice) {
+    map[`${rep.id}_hp`] = `${rep.inequality} — Himpunan Penyelesaian`;
     map[`${rep.id}_int`] = `${rep.inequality} — Notasi interval`;
     map[`${rep.id}_set`] = `${rep.inequality} — Pembentuk himpunan`;
+    map[`${rep.id}_nb_dot`] = `${rep.inequality} — Garis bilangan: jenis titik`;
+    map[`${rep.id}_nb_dir`] = `${rep.inequality} — Garis bilangan: arah daerah`;
   }
   return map;
 }

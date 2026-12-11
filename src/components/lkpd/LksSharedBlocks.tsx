@@ -405,3 +405,125 @@ export function SendGroupButton({
     </div>
   );
 }
+
+/**
+ * Input garis bilangan interaktif (pengganti menggambar di kertas).
+ * Siswa memilih jenis titik batas (penuh/kosong) dan arah daerah
+ * penyelesaian; pratinjau ikut tergambar langsung pada sumbu.
+ * Konsep & penggunaan sama dengan "mengarsir garis bilangan" pada dokumen,
+ * hanya bentuk medianya yang diadaptasi ke web.
+ */
+export function NumberLineInput({
+  boundaryLabel,
+  dot,
+  dir,
+  onDotChange,
+  onDirChange,
+}: {
+  boundaryLabel: string;
+  dot: string; // "" | "filled" | "open"
+  dir: string; // "" | "left" | "right"
+  onDotChange: (val: "filled" | "open") => void;
+  onDirChange: (val: "left" | "right") => void;
+}) {
+  const CX = 105;
+  const AXIS_Y = 24;
+  const arrowRight =
+    dir === "right"
+      ? `M ${CX + 6} ${AXIS_Y} L 192 ${AXIS_Y} M 186 ${AXIS_Y - 5} L 194 ${AXIS_Y} L 186 ${AXIS_Y + 5}`
+      : null;
+  const arrowLeft =
+    dir === "left"
+      ? `M ${CX - 6} ${AXIS_Y} L 18 ${AXIS_Y} M 24 ${AXIS_Y - 5} L 16 ${AXIS_Y} L 24 ${AXIS_Y + 5}`
+      : null;
+
+  return (
+    <div className="w-52 select-none">
+      <svg
+        viewBox="0 0 210 52"
+        role="img"
+        aria-label={`Pratinjau garis bilangan dengan batas ${boundaryLabel}`}
+        className="w-full"
+      >
+        {/* Sumbu dengan panah di kedua ujung */}
+        <line x1="8" y1={AXIS_Y} x2="202" y2={AXIS_Y} stroke="var(--ink)" strokeWidth="1.6" />
+        <path d="M 14 19 L 6 24 L 14 29" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M 196 19 L 204 24 L 196 29" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+        {/* Tanda tick */}
+        {[30, 68, 142, 180].map((x) => (
+          <line key={x} x1={x} y1={AXIS_Y - 5} x2={x} y2={AXIS_Y + 5} stroke="var(--ink-muted)" strokeWidth="1.2" />
+        ))}
+        {/* Daerah penyelesaian (pratinjau) */}
+        {arrowRight && (
+          <path d={arrowRight} fill="none" stroke="var(--cobalt)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+        )}
+        {arrowLeft && (
+          <path d={arrowLeft} fill="none" stroke="var(--cobalt)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+        )}
+        {/* Titik batas */}
+        {dot === "filled" && <circle cx={CX} cy={AXIS_Y} r="6.5" fill="var(--cobalt)" />}
+        {dot === "open" && (
+          <circle cx={CX} cy={AXIS_Y} r="6.5" fill="white" stroke="var(--cobalt)" strokeWidth="2.2" />
+        )}
+        {!dot && <circle cx={CX} cy={AXIS_Y} r="5.5" fill="var(--surface-muted)" stroke="var(--ink-subtle)" strokeWidth="1.4" strokeDasharray="3 2" />}
+        {/* Label batas */}
+        <text x={CX} y="46" textAnchor="middle" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700" fill="var(--ink)">
+          {boundaryLabel}
+        </text>
+      </svg>
+
+      {/* Jenis titik batas */}
+      <div className="mt-1 flex items-center gap-1">
+        <span className="font-mono text-[9px] font-bold uppercase text-[var(--ink-subtle)]">
+          Titik
+        </span>
+        {(
+          [
+            ["filled", "● Penuh"],
+            ["open", "○ Kosong"],
+          ] as const
+        ).map(([val, label]) => (
+          <button
+            key={val}
+            type="button"
+            onClick={() => onDotChange(val)}
+            aria-pressed={dot === val}
+            className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold transition ${
+              dot === val
+                ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:bg-[var(--surface-muted)]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {/* Arah daerah penyelesaian */}
+      <div className="mt-1 flex items-center gap-1">
+        <span className="font-mono text-[9px] font-bold uppercase text-[var(--ink-subtle)]">
+          Arah
+        </span>
+        {(
+          [
+            ["left", "← Kiri"],
+            ["right", "Kanan →"],
+          ] as const
+        ).map(([val, label]) => (
+          <button
+            key={val}
+            type="button"
+            onClick={() => onDirChange(val)}
+            aria-pressed={dir === val}
+            className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold transition ${
+              dir === val
+                ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-white"
+                : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:bg-[var(--surface-muted)]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
