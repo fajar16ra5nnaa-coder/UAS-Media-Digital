@@ -139,20 +139,21 @@ describe("Panel Guru — tinjauan LKPD lengkap (buildLkpdReview)", () => {
 });
 
 describe("LKS 2 — kelengkapan LKPD_GROUPS & review (full PDF)", () => {
-  it("registry LKS 2 memuat grup observe, intervaldiff, example, alif HP", async () => {
+  it("registry LKS 2 memuat grup observe, intervaldiff, geometry (1 Kirim), alif HP", async () => {
     const { LKPD_GROUPS } = await import("../src/lib/content/lkpd-groups");
     const ids = LKPD_GROUPS[2].map((g) => g.id);
     expect(ids).toContain("observe");
     expect(ids).toContain("intervaldiff");
-    expect(ids).toContain("example");
+    expect(ids).not.toContain("example");
+    expect(ids).toContain("geometry");
     expect(ids).toContain("alif");
     const alif = LKPD_GROUPS[2].find((g) => g.id === "alif")!;
     expect(alif.keys).toEqual(
       expect.arrayContaining(["alif1", "alif2", "alif3", "alif4", "alif1_hp", "alif2_hp", "alif3_hp", "alif4_hp"]),
     );
-    expect(LKPD_GROUPS[2].find((g) => g.id === "example")!.keys).toEqual([
-      "lks2_ptlsv_example",
-    ]);
+    expect(
+      LKPD_GROUPS[2].find((g) => g.id === "geometry")!.keys,
+    ).toEqual(["lks2_ptlsv_example", "lks2_arctic", "lks2_tri", "lks2_perim"]);
   });
 
   it("review LKS 2 memberi status benar/salah/tinjau yang tepat", async () => {

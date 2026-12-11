@@ -161,14 +161,9 @@ export const LKPD_GROUPS: Record<LksNumber, LksGroupDef[]> = {
       keys: LKS2_REP_KEYS,
     },
     {
-      id: "example",
-      label: "Contoh PtLSV",
-      keys: ["lks2_ptlsv_example"],
-    },
-    {
       id: "geometry",
-      label: "Konteks Arktik & Geometri",
-      keys: ["lks2_arctic", "lks2_tri", "lks2_perim"],
+      label: "Ayo Berdiskusi (PtLSV)",
+      keys: ["lks2_ptlsv_example", "lks2_arctic", "lks2_tri", "lks2_perim"],
     },
     {
       id: "reflection",

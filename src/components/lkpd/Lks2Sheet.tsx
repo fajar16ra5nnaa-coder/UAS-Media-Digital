@@ -1322,10 +1322,7 @@ export function Lks2Sheet({
 
       {/* Ayo Berdiskusi (PtLSV) — contoh & memodelkan fenomena (dokumen hal. 175–176) */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
-        <SectionBadge
-          label="Ayo Berdiskusi (PtLSV)"
-          title="Menuliskan &amp; Memodelkan Pertidaksamaan"
-        />
+        <SectionBadge label="Ayo Berdiskusi (PtLSV)" />
 
         {/* Q1: satu contoh PtLSV */}
         <div className="space-y-2">
@@ -1341,12 +1338,6 @@ export function Lks2Sheet({
             className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--ink)]"
           />
         </div>
-        <GroupKirim
-          groupId="example"
-          answers={answers}
-          onSubmitGroup={onSubmitGroup}
-          sentGroups={sentGroups}
-        />
 
         {/* Q2: Es Kutub Utara */}
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)]/50 p-4">
@@ -1385,10 +1376,7 @@ export function Lks2Sheet({
                 />
               </div>
               <div>
-                <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ink-subtle)]">
-                  Masalah — Segitiga
-                </div>
-                <p className="mt-0.5 text-xs font-medium text-[var(--ink)]">
+                              <p className="mt-0.5 text-xs font-medium text-[var(--ink)]">
                   {c.arcticAndGeometry.trianglePrompt}
                 </p>
               </div>
@@ -1413,10 +1401,7 @@ export function Lks2Sheet({
                 />
               </div>
               <div>
-                <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ink-subtle)]">
-                  Masalah — Keliling Bangun
-                </div>
-                <p className="mt-0.5 text-xs font-medium text-[var(--ink)]">
+                              <p className="mt-0.5 text-xs font-medium text-[var(--ink)]">
                   {c.arcticAndGeometry.perimeterPrompt}
                 </p>
               </div>

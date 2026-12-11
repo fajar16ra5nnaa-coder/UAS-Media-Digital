@@ -13,16 +13,18 @@ export function SectionBadge({
   title,
 }: {
   label: string;
-  title: string;
+  title?: string;
 }) {
   return (
     <div className="mb-3">
       <span className="inline-block rounded-md bg-[var(--cobalt-soft)] px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--cobalt)]">
         {label}
       </span>
-      <h3 className="mt-1 font-display text-lg font-bold text-[var(--ink)]">
-        {title}
-      </h3>
+      {title && (
+        <h3 className="mt-1 font-display text-lg font-bold text-[var(--ink)]">
+          {title}
+        </h3>
+      )}
     </div>
   );
 }

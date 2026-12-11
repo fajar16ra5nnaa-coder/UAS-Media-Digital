@@ -525,15 +525,13 @@ function buildLks2(answers: Record<string, unknown>): LkpdReviewGroup[] {
         pembahasan: `Arah panah mengikuti tanda: > dan ≥ mengarah ke kanan, < dan ≤ mengarah ke kiri.`,
       },
     ]),
-    example: [
+    geometry: [
       {
         key: "lks2_ptlsv_example",
         question: c.ptlsvExamplePrompt,
         correctAnswer: c.ptlsvExampleAnswer,
         pembahasan: c.ptlsvExampleAnswer,
       },
-    ],
-    geometry: [
       {
         key: "lks2_arctic",
         question: `${c.arcticAndGeometry.arcticStory}\nTulislah PtLSV yang terbentuk dari situasi di atas!`,
