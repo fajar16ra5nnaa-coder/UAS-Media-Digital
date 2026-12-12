@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { AccordionSection } from "./AccordionSection";
 import { LkpdReadOnly } from "./LkpdReadOnly";
+import { AnswerErrorBoundary } from "./AnswerErrorBoundary";
 import {
   buildLkpdReview,
   countReviewStatus,
@@ -330,7 +331,16 @@ function LkpdLksSection({
 }) {
   const row = rows.find((r) => Number(r.stage_number) === lks);
   const ansObj = (row?.answers ?? {}) as Record<string, unknown>;
-  const groups = row ? buildLkpdReview(lks, ansObj) : [];
+  let groups: ReturnType<typeof buildLkpdReview> = [];
+  let reviewFailed = false;
+  if (row) {
+    try {
+      groups = buildLkpdReview(lks, ansObj);
+    } catch {
+      groups = [];
+      reviewFailed = true;
+    }
+  }
   const tally = countReviewStatus(groups);
 
   return (
@@ -345,6 +355,11 @@ function LkpdLksSection({
           <LkpdReadOnly lks={lks} answers={ansObj} />
 
           <div>
+            {reviewFailed && (
+              <EmptyState>
+                Ringkasan Benar/Salah per butir tidak dapat disusun dari jawaban tersimpan. LKPD utuh di atas tetap bisa ditinjau manual.
+              </EmptyState>
+            )}
             <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
               Kunci &amp; Pembahasan per Butir
             </div>
@@ -739,24 +754,40 @@ export function StudentDetailSections({
 
   return (
     <div className="space-y-2.5">
-      <CreativeEvaluationSection attempt={creativeAttempt} />
-      <LkpdSummarySection rows={lkpdRows} />
-      <LkpdLksSection lks={1} rows={lkpdRows} />
-      <LkpdLksSection lks={2} rows={lkpdRows} />
-      <LkpdLksSection lks={3} rows={lkpdRows} />
-      <DiagnosticSection attempt={latestDiagnostic} />
-      <QuizSection
-        mode="kompetitif"
-        attempts={tantangan}
-        leaderboard={leaderboard}
-        currentUserId={currentUserId}
-      />
-      <QuizSection
-        mode="latihan"
-        attempts={santai}
-        leaderboard={leaderboard}
-        currentUserId={currentUserId}
-      />
+      <AnswerErrorBoundary label="Evaluasi Uraian">
+        <CreativeEvaluationSection attempt={creativeAttempt} />
+      </AnswerErrorBoundary>
+      <AnswerErrorBoundary label="Ringkasan LKPD">
+        <LkpdSummarySection rows={lkpdRows} />
+      </AnswerErrorBoundary>
+      <AnswerErrorBoundary label="LKPD LKS 1">
+        <LkpdLksSection lks={1} rows={lkpdRows} />
+      </AnswerErrorBoundary>
+      <AnswerErrorBoundary label="LKPD LKS 2">
+        <LkpdLksSection lks={2} rows={lkpdRows} />
+      </AnswerErrorBoundary>
+      <AnswerErrorBoundary label="LKPD LKS 3">
+        <LkpdLksSection lks={3} rows={lkpdRows} />
+      </AnswerErrorBoundary>
+      <AnswerErrorBoundary label="Hasil Diagnostik 2-Tier">
+        <DiagnosticSection attempt={latestDiagnostic} />
+      </AnswerErrorBoundary>
+      <AnswerErrorBoundary label="Kuis Mode Tantangan">
+        <QuizSection
+          mode="kompetitif"
+          attempts={tantangan}
+          leaderboard={leaderboard}
+          currentUserId={currentUserId}
+        />
+      </AnswerErrorBoundary>
+      <AnswerErrorBoundary label="Kuis Mode Santai">
+        <QuizSection
+          mode="latihan"
+          attempts={santai}
+          leaderboard={leaderboard}
+          currentUserId={currentUserId}
+        />
+      </AnswerErrorBoundary>
     </div>
   );
 }

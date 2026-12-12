@@ -4,6 +4,7 @@ import React from "react";
 import { Lks1Sheet } from "@/components/lkpd/Lks1Sheet";
 import { Lks2Sheet } from "@/components/lkpd/Lks2Sheet";
 import { Lks3Sheet } from "@/components/lkpd/Lks3Sheet";
+import { LKPD_GROUPS } from "@/lib/content/lkpd-groups";
 
 function sanitizeStringAnswers(
   answers: Record<string, unknown>,
@@ -38,10 +39,9 @@ export function LkpdReadOnly({
   const noopSubmitGroup = async () => "";
   const noopUnlock = () => {};
   // Seluruh bagian dianggap sudah tersimpan (mengikuti status pengumpulan).
-  const sentGroups: Record<string, boolean> = new Proxy(
-    {},
-    { get: () => true },
-  ) as Record<string, boolean>;
+  const sentGroups: Record<string, boolean> = Object.fromEntries(
+    (LKPD_GROUPS[lks] ?? []).map((group) => [group.id, true]),
+  );
 
   return (
     <div>
