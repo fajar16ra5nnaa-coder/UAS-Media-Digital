@@ -216,12 +216,11 @@ export default function GuruPanelPage() {
             <Lock className="h-5 w-5" />
           </div>
           <h1 className="mt-3 font-display text-2xl font-bold text-[var(--ink)]">
-            Panel Analitik Khusus Peran Guru
+            Panel Guru
           </h1>
           <p className="mt-2 text-sm text-[var(--ink-muted)]">
-            Halaman ini dilindungi oleh Row Level Security (RLS) Supabase dan
-            hanya dapat diakses menggunakan akun berperan <strong>GURU</strong>.
-            Untuk mengevaluasi dashboard ini, gunakan akses Demo Guru 1-Klik.
+            Halaman ini khusus akun berperan <strong>GURU</strong>. Masuk dengan
+            akun guru atau akun demo untuk mencobanya.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <button
@@ -229,7 +228,7 @@ export default function GuruPanelPage() {
               onClick={() => loginDemo("guru")}
               className="rounded-lg bg-[var(--emerald)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
             >
-              Masuk sebagai Guru Demo (1-Klik)
+              Masuk sebagai Guru Demo
             </button>
             <Link
               href="/masuk"
@@ -263,24 +262,24 @@ export default function GuruPanelPage() {
     [
       {
         key: "korelasional",
-        label: "Miskonsepsi Korelasional (Operasi Kedua Ruas & Tanda PtLSV)",
+        label: "Korelasional (Operasi Kedua Ruas)",
         count: misconceptionTotals.korelasional,
         action:
-          "Fokuskan apersepsi pertemuan berikutnya pada eksperimen Lab Timbangan (variabel di kedua ruas & koefisien negatif) serta audit langkah LKS 2–3.",
+          "Ulang Lab Timbangan untuk variabel di kedua ruas dan koefisien negatif pada apersepsi.",
       },
       {
         key: "teoritikal",
-        label: "Miskonsepsi Teoritikal (Sifat Distributif & Suku Sejenis)",
+        label: "Teoritikal (Sifat Distributif)",
         count: misconceptionTotals.teoritikal,
         action:
-          "Berikan penguatan contoh perkalian pecahan/distributif pada LKS 2 Soal 1b–1c (mengalikan seluruh suku di kedua ruas).",
+          "Perkuat contoh sifat distributif di LKS 2 (kalikan seluruh suku).",
       },
       {
         key: "klasifikasional",
-        label: "Miskonsepsi Klasifikasional (Identifikasi PLSV vs PtLSV)",
+        label: "Klasifikasional (PLSV vs PtLSV)",
         count: misconceptionTotals.klasifikasional,
         action:
-          "Ulangi klasifikasi LKS 1 & LKS 2 (membedakan tanda '=', '<', '>', '≤', '≥' dan syarat pangkat variabel = 1).",
+          "Ulangi klasifikasi tanda '=', '<', '>', '≤', '≥' di LKS 1–2.",
       },
     ] as const
   )
@@ -293,16 +292,13 @@ export default function GuruPanelPage() {
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 md:flex-row md:items-end">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--emerald)]">
-            Modul 06 · Panel Analitik Guru · PLSV &amp; PtLSV ·{" "}
-            {profile.full_name}
+            Panel Guru · {profile.full_name}
           </p>
           <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
-            Dashboard Intervensi, LKPD 3 LKS &amp; Evaluasi Siswa
+            Dashboard Guru
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-[var(--ink-muted)]">
-            Data agregasi real-time dari Supabase untuk memantau ketuntasan LKS
-            1–3, meninjau jawaban uraian Evaluasi Berpikir Kreatif (4 Soal), dan
-            memetakan miskonsepsi diagnostik 2-tier kelas.
+            Ringkasan progres LKPD, evaluasi, dan miskonsepsi kelas.
           </p>
         </div>
 
@@ -316,7 +312,7 @@ export default function GuruPanelPage() {
             <RefreshCw
               className={`h-3.5 w-3.5 ${fetching ? "animate-spin" : ""}`}
             />
-            Muat Ulang Data
+            Muat Ulang
           </button>
           <Link
             href="/diskusi"
@@ -339,7 +335,7 @@ export default function GuruPanelPage() {
             {students.length}
           </div>
           <div className="mt-1 text-[11px] text-[var(--ink-subtle)]">
-            Kelas VII-A &amp; VII-B · {creativeCount} kumpulkan evaluasi uraian
+            {creativeCount} evaluasi uraian masuk
           </div>
         </div>
 
@@ -355,7 +351,7 @@ export default function GuruPanelPage() {
             </span>
           </div>
           <div className="mt-1 text-[11px] text-[var(--ink-subtle)]">
-            Dari {diagScores.length} siswa yang telah tes 2-tier
+            Dari {diagScores.length} siswa tes 2-tier
           </div>
         </div>
 
@@ -368,7 +364,7 @@ export default function GuruPanelPage() {
             {totalLkpdDone}
           </div>
           <div className="mt-1 text-[11px] text-[var(--ink-subtle)]">
-            Total dari {students.length * 3} target LKS
+            Dari {students.length * 3} target LKS
           </div>
         </div>
 
@@ -381,7 +377,7 @@ export default function GuruPanelPage() {
             {chatCount}
           </div>
           <div className="mt-1 text-[11px] text-[var(--ink-subtle)]">
-            Pesan aktif di 4 kanal kelas
+            Pesan di 4 kanal kelas
           </div>
         </div>
       </div>
@@ -390,12 +386,8 @@ export default function GuruPanelPage() {
       <div className="mt-6 grid gap-5 lg:grid-cols-12">
         <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-7">
           <h2 className="font-display text-lg font-bold text-[var(--ink)]">
-            Distribusi Miskonsepsi Kelas (Sarla et al., 2025)
+            Distribusi Miskonsepsi Kelas
           </h2>
-          <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            Akumulasi indikator miskonsepsi dari Tab Diagnostik 2-Tier terbaru
-            seluruh siswa.
-          </p>
 
           <div className="mt-4 space-y-4">
             {[
@@ -441,16 +433,15 @@ export default function GuruPanelPage() {
         <aside className="rounded-xl border border-[var(--ochre-border)] bg-[var(--ochre-bg)] p-5 lg:col-span-5">
           <div className="flex items-center gap-2 font-display text-base font-bold text-[var(--ochre-ink)]">
             <AlertTriangle className="h-4.5 w-4.5" />
-            Rekomendasi Intervensi Guru
+            Rekomendasi Intervensi
           </div>
           <p className="mt-2 text-xs font-semibold text-[var(--ink)]">
-            Miskonsepsi Paling Dominan di Kelas:
+            Paling dominan:
           </p>
           <p className="mt-1 rounded-lg bg-white/85 px-3 py-2 font-display text-sm font-bold text-[var(--vermilion)]">
             {dominantClassMisc.label}
           </p>
           <p className="mt-3 text-xs leading-relaxed text-[var(--ink)]">
-            <strong>Tindakan Pedagogis Disarankan:</strong>{" "}
             {dominantClassMisc.action}
           </p>
         </aside>
@@ -460,12 +451,10 @@ export default function GuruPanelPage() {
       <section className="mt-6 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
         <div className="border-b border-[var(--border)] px-5 py-4">
           <h2 className="font-display text-lg font-bold text-[var(--ink)]">
-            Matriks Progres LKPD (3 LKS), Evaluasi Uraian &amp; Diagnostik Siswa
+            Progres Siswa
           </h2>
           <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-            Klik <strong>Lihat Jawaban</strong> pada baris siswa untuk meninjau
-            seluruh LKPD (pertanyaan lengkap, jawaban siswa, kunci &amp;
-            pembahasan), uraian Evaluasi 4 Soal, dan refleksi LKS 1–3.
+            Klik <strong>Lihat Jawaban</strong> untuk detail per siswa.
           </p>
         </div>
 
@@ -500,7 +489,7 @@ export default function GuruPanelPage() {
                         {st.profile.full_name}
                       </td>
                       <td className="px-4 py-3 font-mono text-[var(--ink-muted)]">
-                        {st.profile.class_name || "—"}
+                        {st.profile.class_name || "-"}
                       </td>
                       <td className="px-4 py-3 font-mono">
                         <span className="font-bold text-[var(--ink)]">
@@ -530,7 +519,7 @@ export default function GuruPanelPage() {
                         )}
                       </td>
                       <td className="px-4 py-3 font-mono font-bold text-[var(--cobalt)]">
-                        {score !== null ? `${score}/100` : "—"}
+                        {score !== null ? `${score}/100` : "-"}
                       </td>
                       <td className="px-4 py-3">
                         <button
@@ -563,8 +552,7 @@ export default function GuruPanelPage() {
                               {/* Creative Evaluation Responses */}
                               <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
                                 <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
-                                  Jawaban Evaluasi Uraian (4 Soal PLSV &amp;
-                                  PtLSV)
+                                  Jawaban Evaluasi Uraian
                                 </div>
                                 {creativeAns?.responses &&
                                 Object.keys(creativeAns.responses).length >
@@ -588,8 +576,7 @@ export default function GuruPanelPage() {
                                   </div>
                                 ) : (
                                   <p className="mt-2 text-xs text-[var(--ink-muted)]">
-                                    Siswa belum mengumpulkan Evaluasi Uraian 4
-                                    Soal.
+                                    Siswa belum mengumpulkan Evaluasi Uraian.
                                   </p>
                                 )}
                               </div>
@@ -607,7 +594,7 @@ export default function GuruPanelPage() {
                                         className="rounded bg-[var(--surface-muted)] p-2"
                                       >
                                         <div className="font-mono text-[11px] font-bold text-[var(--ink)]">
-                                          LKS {row.stage_number} — Capaian{" "}
+                                          LKS {row.stage_number} · Capaian{" "}
                                           {row.score ?? 0}%
                                           {row.is_completed
                                             ? " · dikumpulkan"
@@ -627,15 +614,11 @@ export default function GuruPanelPage() {
                             {/* Seluruh LKPD: pertanyaan, jawaban, kunci & pembahasan */}
                             <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
                               <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
-                                Seluruh LKPD, Jawaban Siswa &amp; Pembahasan
+                                Jawaban Siswa &amp; Pembahasan
                               </div>
                               <p className="mt-1 text-[11px] leading-snug text-[var(--ink-muted)]">
-                                Setiap pertanyaan LKPD (LKS 1–3) beserta jawaban
-                                yang diisi/dipilih siswa, kunci jawaban, dan
-                                pembahasan — lengkap dengan status{" "}
-                                <strong>benar</strong> / <strong>salah</strong>.
-                                Jawaban esai &amp; refleksi tidak dinilai
-                                otomatis (<strong>Tinjau</strong>).
+                                Kunci dan pembahasan per butir. Jawaban esai tidak dinilai otomatis{" "}
+                                (<strong>Tinjau</strong>).
                               </p>
                               {st.lkpdRows.length === 0 ? (
                                 <p className="mt-2 text-xs text-[var(--ink-muted)]">
