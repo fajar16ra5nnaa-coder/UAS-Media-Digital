@@ -165,6 +165,27 @@ export default function GuruPanelPage() {
     }
   }, [profile]);
 
+  const leaderboard = useMemo<LeaderboardEntry[]>(() => {
+    const best = new Map<string, QuizAttemptRow>();
+    for (const row of quizRows) {
+      if (row.mode !== "kompetitif") continue;
+      const cur = best.get(row.user_id);
+      if (!cur || row.score > cur.score) best.set(row.user_id, row);
+    }
+    const profMap = new Map(students.map((s) => [s.profile.id, s.profile]));
+    return Array.from(best.entries())
+      .map(([user_id, row]) => ({
+        user_id,
+        full_name: profMap.get(user_id)?.full_name ?? "Peserta",
+        class_name: profMap.get(user_id)?.class_name ?? "-",
+        best_score: row.score,
+        correct_count: row.correct_count,
+        max_streak: row.max_streak,
+      }))
+      .sort((a, b) => b.best_score - a.best_score);
+  }, [quizRows, students]);
+
+
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-10">
@@ -206,26 +227,6 @@ export default function GuruPanelPage() {
       </div>
     );
   }
-
-  const leaderboard = useMemo<LeaderboardEntry[]>(() => {
-    const best = new Map<string, QuizAttemptRow>();
-    for (const row of quizRows) {
-      if (row.mode !== "kompetitif") continue;
-      const cur = best.get(row.user_id);
-      if (!cur || row.score > cur.score) best.set(row.user_id, row);
-    }
-    const profMap = new Map(students.map((s) => [s.profile.id, s.profile]));
-    return Array.from(best.entries())
-      .map(([user_id, row]) => ({
-        user_id,
-        full_name: profMap.get(user_id)?.full_name ?? "Peserta",
-        class_name: profMap.get(user_id)?.class_name ?? "-",
-        best_score: row.score,
-        correct_count: row.correct_count,
-        max_streak: row.max_streak,
-      }))
-      .sort((a, b) => b.best_score - a.best_score);
-  }, [quizRows, students]);
 
   const diagScores = students
     .map((s) => s.latestDiagnosticScore)
