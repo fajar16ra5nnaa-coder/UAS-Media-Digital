@@ -45,11 +45,6 @@ export function LkpdReadOnly({
 
   return (
     <div>
-      <p className="mb-2 rounded-md border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-2.5 py-1.5 text-[10px] leading-snug text-[var(--ink-muted)]">
-        Tampilan baca-saja persis seperti yang dilihat siswa; jawaban siswa
-        sudah terisi. Alat interaktif seperti Neraca Lab tidak menyimpan
-        posisi yang pernah disusun siswa.
-      </p>
       <div className="lkpd-readonly max-h-[42rem] overflow-y-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--canvas)] p-2">
         {lks === 1 && (
           <Lks1Sheet

@@ -432,9 +432,6 @@ export default function GuruPanelPage() {
           <h2 className="font-display text-lg font-bold text-[var(--ink)]">
             Progres Siswa
           </h2>
-          <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-            Klik <strong>Lihat Jawaban</strong> untuk detail per siswa.
-          </p>
         </div>
 
         <div className="overflow-x-auto">

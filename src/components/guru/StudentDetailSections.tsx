@@ -190,7 +190,6 @@ function CreativeEvaluationSection({
   return (
     <AccordionSection
       title="Evaluasi Uraian"
-      subtitle="Jawaban uraian (problem posing dan kreasi soal) pada Evaluasi, 4 soal."
       badges={
         attempt ? (
           <span className="rounded-full bg-[var(--emerald-soft)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--emerald)]">
@@ -275,7 +274,6 @@ function LkpdSummarySection({ rows }: { rows: LkpdSubmissionRow[] }) {
   return (
     <AccordionSection
       title="Ringkasan LKPD"
-      subtitle="Capaian per LKS 1-3: skor, status pengumpulan, dan bantuan yang dipakai."
       badges={
         <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-muted)]">
           {rows.filter((r) => r.is_completed).length}/3 selesai
@@ -354,7 +352,6 @@ function LkpdLksSection({
   return (
     <AccordionSection
       title={`LKPD LKS ${lks}`}
-      subtitle="LKPD ditampilkan utuh seperti yang dilihat siswa (baca-saja, jawaban siswa terisi), disusul kunci dan pembahasan per butir."
       badges={row ? <TallyBadges tally={tally} /> : (
         <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-subtle)]">
           Belum dikerjakan
@@ -371,9 +368,6 @@ function LkpdLksSection({
             <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
               Kunci &amp; Pembahasan per Butir
             </div>
-            <p className="mt-0.5 text-[10px] text-[var(--ink-muted)]">
-              Jawaban esai tidak dinilai otomatis (ditandai Tinjau).
-            </p>
             <div className="mt-2 space-y-3">
               {groups.map((g) => (
                 <div
@@ -455,7 +449,6 @@ function DiagnosticSection({ attempt }: { attempt: DiagnosticAttemptRow | null }
   return (
     <AccordionSection
       title="Hasil Diagnostik 2-Tier"
-      subtitle="Percobaan diagnostik terakhir (bukan Creative Post-test). Ringkasan miskonsepsi dan detail per butir soal."
       badges={
         attempt ? (
           <span className="rounded-full bg-[var(--cobalt-soft)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--cobalt)]">
@@ -650,14 +643,10 @@ function QuizSection({
   const rank = rankIdx >= 0 ? rankIdx + 1 : null;
 
   const title = isTantangan ? "Kuis Mode Tantangan" : "Kuis Mode Santai";
-  const subtitle = isTantangan
-    ? "Mode kompetitif: skor terbaik masuk papan peringkat publik. Riwayat semua percobaan ditampilkan."
-    : "Mode latihan santai: skor tersimpan sebagai catatan pribadi dan tidak masuk papan peringkat publik.";
 
   return (
     <AccordionSection
       title={title}
-      subtitle={subtitle}
       badges={
         best ? (
           <>
@@ -728,13 +717,8 @@ function QuizSection({
 
           {isTantangan && (
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ink-subtle)]">
-                  Papan Peringkat Mode Tantangan
-                </div>
-                <div className="font-mono text-[9px] uppercase text-[var(--ink-subtle)]">
-                  Berdasar skor terbaik per siswa ({leaderboard.length} siswa)
-                </div>
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ink-subtle)]">
+                Papan Peringkat Mode Tantangan
               </div>
               <div className="mt-1.5 max-h-56 overflow-y-auto rounded-md border border-[var(--border-subtle)]">
                 {leaderboard.length === 0 ? (

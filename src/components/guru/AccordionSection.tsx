@@ -10,12 +10,10 @@ import { ChevronDown, ChevronUp } from "lucide-react";
  */
 export function AccordionSection({
   title,
-  subtitle,
   badges,
   children,
 }: {
   title: string;
-  subtitle?: string;
   badges?: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -50,11 +48,6 @@ export function AccordionSection({
           )}
         </span>
       </button>
-      {subtitle && open && (
-        <p className="border-t border-[var(--border-subtle)] px-3.5 pt-2 text-[11px] leading-snug text-[var(--ink-muted)]">
-          {subtitle}
-        </p>
-      )}
       {open && (
         <div className="border-t border-[var(--border-subtle)] px-3.5 py-3">
           {children}
