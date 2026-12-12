@@ -23,6 +23,10 @@ import {
   Scale,
   GraduationCap,
   Sparkles,
+  Mail,
+  Instagram,
+  Linkedin,
+  Facebook,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -95,6 +99,33 @@ const FEATURES = [
   },
 ] as const;
 
+const CONTACT_LINKS = [
+  {
+    label: "Email",
+    href: "mailto:rahmabudiasti.2026@student.uny.ac.id",
+    Icon: Mail,
+    title: "rahmabudiasti.2026@student.uny.ac.id",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/rhm.asti/",
+    Icon: Instagram,
+    title: "@rhm.asti",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/rahmabudiasti/",
+    Icon: Linkedin,
+    title: "linkedin.com/in/rahmabudiasti",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=100089806098536",
+    Icon: Facebook,
+    title: "Facebook Rahma Budiasti",
+  },
+] as const;
+
 function DotGrid({ className }: { className?: string }) {
   return (
     <svg className={className} aria-hidden="true">
@@ -143,9 +174,6 @@ export default function ProfilPengembangPage() {
               <span className="block text-4xl leading-[1.05] sm:text-6xl">
                 Hi, saya Rahma Budiasti
               </span>
-              <span className="mt-4 block max-w-lg text-2xl leading-snug text-[#1D4ED8] sm:text-3xl">
-                Saya suka mengeksplorasi cara baru untuk belajar matematika.
-              </span>
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-[#3B4A63] sm:text-lg">
               Sebagai pengembang Media Pembelajaran{" "}
@@ -163,6 +191,28 @@ export default function ProfilPengembangPage() {
                 Jelajahi RuasSetara
                 <ArrowDown className="h-4 w-4" />
               </a>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <span className="text-[13px] font-medium leading-snug text-[#3B4A63]">
+                Hubungi saya lebih lanjut:
+              </span>
+              <div className="flex items-center gap-2">
+                {CONTACT_LINKS.map(({ label, href, Icon, title }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    {...(href.startsWith("mailto:")
+                      ? {}
+                      : { target: "_blank", rel: "noreferrer" })}
+                    aria-label={`Hubungi Rahma Budiasti melalui ${label}`}
+                    title={title}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#BFE0FF] bg-white/90 text-[#1D4ED8] shadow-sm backdrop-blur transition hover:border-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white"
+                  >
+                    <Icon className="h-5 w-5" strokeWidth={1.9} />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
