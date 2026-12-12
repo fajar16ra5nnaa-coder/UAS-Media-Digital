@@ -291,15 +291,9 @@ export default function GuruPanelPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 md:flex-row md:items-end">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--emerald)]">
-            Panel Guru · {profile.full_name}
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)]">
             Dashboard Guru
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-[var(--ink-muted)]">
-            Ringkasan progres LKPD, evaluasi, dan miskonsepsi kelas.
-          </p>
         </div>
 
         <div className="flex items-center gap-2">
