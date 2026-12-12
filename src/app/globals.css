@@ -166,7 +166,7 @@ html {
   transform-style: preserve-3d;
 }
 
-/* RuasSetara: speech bubble komik — selaras dengan token situs */
+/* RuasSetara: speech bubble komik, selaras dengan token situs */
 .rs-bubble {
   position: relative;
   background: var(--surface);
@@ -201,4 +201,26 @@ html {
 .rs-bubble--right::before {
   left: 16px;
   transform: rotate(45deg);
+}
+
+/* Mode baca-saja LKPD untuk Panel Guru (tampilan persis seperti dilihat siswa) */
+.lkpd-readonly :is(input, textarea, select) {
+  pointer-events: none;
+  border-style: dashed;
+  background-color: var(--surface-muted);
+  color: var(--ink);
+  opacity: 1;
+}
+.lkpd-readonly button,
+.lkpd-readonly [role="button"],
+.lkpd-readonly input[type="checkbox"],
+.lkpd-readonly input[type="radio"] {
+  pointer-events: none;
+}
+.lkpd-readonly [draggable="true"] {
+  pointer-events: none;
+}
+.lkpd-readonly img {
+  -webkit-user-drag: none;
+  user-select: none;
 }

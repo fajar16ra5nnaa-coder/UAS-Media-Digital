@@ -1,34 +1,30 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
   BarChart3,
   BookOpen,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Circle,
-  Eye,
   FileText,
   Lock,
   MessageSquare,
   RefreshCw,
   Users,
-  XCircle,
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 import {
-  buildLkpdReview,
-  countReviewStatus,
-  type LkpdReviewStatus,
-} from "@/lib/content/lkpd-review";
+  StudentDetailSections,
+  type LeaderboardEntry,
+} from "@/components/guru/StudentDetailSections";
 import type {
   DiagnosticAttemptRow,
   LkpdSubmissionRow,
   Profile,
+  QuizAttemptRow,
 } from "@/lib/supabase/types";
 
 interface StudentSummary {
@@ -40,44 +36,7 @@ interface StudentSummary {
   latestDiagnosticScore: number | null;
   dominantMisconception: string | null;
   latestCreativeAttempt: DiagnosticAttemptRow | null;
-}
-
-const STATUS_BADGE: Record<
-  LkpdReviewStatus,
-  { label: string; className: string; Icon: typeof CheckCircle2 }
-> = {
-  correct: {
-    label: "Benar",
-    className: "bg-[var(--emerald-soft)] text-[var(--emerald)]",
-    Icon: CheckCircle2,
-  },
-  wrong: {
-    label: "Salah",
-    className: "bg-red-50 text-[var(--vermilion)] border border-red-200",
-    Icon: XCircle,
-  },
-  empty: {
-    label: "Kosong",
-    className: "bg-[var(--surface-muted)] text-[var(--ink-subtle)]",
-    Icon: Circle,
-  },
-  review: {
-    label: "Tinjau",
-    className: "bg-[var(--ochre-bg)] text-[var(--ochre-ink)] border border-[var(--ochre-border)]",
-    Icon: Eye,
-  },
-};
-
-function ReviewStatusBadge({ status }: { status: LkpdReviewStatus }) {
-  const { label, className, Icon } = STATUS_BADGE[status];
-  return (
-    <span
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide ${className}`}
-    >
-      <Icon className="h-3 w-3" />
-      {label}
-    </span>
-  );
+  latestDiagnosticAttempt: DiagnosticAttemptRow | null;
 }
 
 function isCreativePosttest(row: DiagnosticAttemptRow): boolean {
@@ -96,6 +55,7 @@ export default function GuruPanelPage() {
   const [expandedStudentId, setExpandedStudentId] = useState<string | null>(
     null,
   );
+  const [quizRows, setQuizRows] = useState<QuizAttemptRow[]>([]);
   const [chatCount, setChatCount] = useState(0);
   const [misconceptionTotals, setMisconceptionTotals] = useState({
     klasifikasional: 0,
@@ -107,7 +67,7 @@ export default function GuruPanelPage() {
     setFetching(true);
     try {
       const supabase = createClient();
-      const [profRes, lkpdRes, diagRes, chatRes] = await Promise.all([
+      const [profRes, lkpdRes, diagRes, chatRes, quizRes] = await Promise.all([
         supabase
           .from("profiles")
           .select("*")
@@ -121,7 +81,11 @@ export default function GuruPanelPage() {
         supabase
           .from("chat_messages")
           .select("id", { count: "exact", head: true }),
+        supabase.from("quiz_attempts").select("*"),
       ]);
+
+      const quizAll = (quizRes.data ?? []) as QuizAttemptRow[];
+      setQuizRows(quizAll);
 
       const siswaList = (profRes.data ?? []) as Profile[];
       const lkpdRows = (lkpdRes.data ?? []) as LkpdSubmissionRow[];
@@ -178,6 +142,7 @@ export default function GuruPanelPage() {
           dominantMisconception:
             latestTwoTier?.misconception_summary?.dominantType ?? null,
           latestCreativeAttempt: latestCreative,
+          latestDiagnosticAttempt: latestTwoTier ?? null,
         };
       });
 
@@ -241,6 +206,26 @@ export default function GuruPanelPage() {
       </div>
     );
   }
+
+  const leaderboard = useMemo<LeaderboardEntry[]>(() => {
+    const best = new Map<string, QuizAttemptRow>();
+    for (const row of quizRows) {
+      if (row.mode !== "kompetitif") continue;
+      const cur = best.get(row.user_id);
+      if (!cur || row.score > cur.score) best.set(row.user_id, row);
+    }
+    const profMap = new Map(students.map((s) => [s.profile.id, s.profile]));
+    return Array.from(best.entries())
+      .map(([user_id, row]) => ({
+        user_id,
+        full_name: profMap.get(user_id)?.full_name ?? "Peserta",
+        class_name: profMap.get(user_id)?.class_name ?? "-",
+        best_score: row.score,
+        correct_count: row.correct_count,
+        max_streak: row.max_streak,
+      }))
+      .sort((a, b) => b.best_score - a.best_score);
+  }, [quizRows, students]);
 
   const diagScores = students
     .map((s) => s.latestDiagnosticScore)
@@ -469,12 +454,6 @@ export default function GuruPanelPage() {
               {students.map((st) => {
                 const score = st.latestDiagnosticScore;
                 const expanded = expandedStudentId === st.profile.id;
-                const creativeAns = st.latestCreativeAttempt?.answers as
-                  | {
-                      responses?: Record<string, string>;
-                      quickChecks?: Record<string, string>;
-                    }
-                  | undefined;
 
                 return (
                   <React.Fragment key={st.profile.id}>
@@ -541,181 +520,16 @@ export default function GuruPanelPage() {
                     {expanded && (
                       <tr className="bg-[var(--surface-muted)]/40">
                         <td colSpan={7} className="px-5 py-4">
-                          <div className="space-y-4">
-                            <div className="grid gap-4 md:grid-cols-2">
-                              {/* Creative Evaluation Responses */}
-                              <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
-                                <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
-                                  Jawaban Evaluasi Uraian
-                                </div>
-                                {creativeAns?.responses &&
-                                Object.keys(creativeAns.responses).length >
-                                  0 ? (
-                                  <div className="mt-2 space-y-2 text-xs">
-                                    {Object.entries(creativeAns.responses).map(
-                                      ([k, v]) => (
-                                        <div
-                                          key={k}
-                                          className="rounded bg-[var(--surface-muted)] p-2"
-                                        >
-                                          <span className="font-mono text-[10px] font-bold uppercase text-[var(--ink-subtle)]">
-                                            {k}:
-                                          </span>
-                                          <p className="mt-0.5 whitespace-pre-wrap text-[var(--ink)]">
-                                            {v || "(kosong)"}
-                                          </p>
-                                        </div>
-                                      ),
-                                    )}
-                                  </div>
-                                ) : (
-                                  <p className="mt-2 text-xs text-[var(--ink-muted)]">
-                                    Siswa belum mengumpulkan Evaluasi Uraian.
-                                  </p>
-                                )}
-                              </div>
-
-                              {/* Ringkasan LKPD */}
-                              <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
-                                <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--emerald)]">
-                                  Ringkasan LKPD (LKS 1–3)
-                                </div>
-                                {st.lkpdRows.length > 0 ? (
-                                  <div className="mt-2 space-y-2 text-xs">
-                                    {st.lkpdRows.map((row) => (
-                                      <div
-                                        key={row.id}
-                                        className="rounded bg-[var(--surface-muted)] p-2"
-                                      >
-                                        <div className="font-mono text-[11px] font-bold text-[var(--ink)]">
-                                          LKS {row.stage_number} · Capaian{" "}
-                                          {row.score ?? 0}%
-                                          {row.is_completed
-                                            ? " · dikumpulkan"
-                                            : ""}
-                                        </div>
-                                      </div>
-                                    ))}
-                                  </div>
-                                ) : (
-                                  <p className="mt-2 text-xs text-[var(--ink-muted)]">
-                                    Belum ada pengumpulan LKS 1–3.
-                                  </p>
-                                )}
-                              </div>
-                            </div>
-
-                            {/* Seluruh LKPD: pertanyaan, jawaban, kunci & pembahasan */}
-                            <div className="rounded-lg border border-[var(--border)] bg-white p-3.5">
-                              <div className="font-display text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
-                                Jawaban Siswa &amp; Pembahasan
-                              </div>
-                              <p className="mt-1 text-[11px] leading-snug text-[var(--ink-muted)]">
-                                Kunci dan pembahasan per butir. Jawaban esai tidak dinilai otomatis{" "}
-                                (<strong>Tinjau</strong>).
-                              </p>
-                              {st.lkpdRows.length === 0 ? (
-                                <p className="mt-2 text-xs text-[var(--ink-muted)]">
-                                  Siswa belum mengirim LKPD.
-                                </p>
-                              ) : (
-                                <div className="mt-3 max-h-[30rem] space-y-4 overflow-y-auto pr-1 text-xs">
-                                  {[1, 2, 3].map((lksNum) => {
-                                    const row = st.lkpdRows.find(
-                                      (r) => Number(r.stage_number) === lksNum,
-                                    );
-                                    if (!row) return null;
-                                    const ansObj = (row.answers ??
-                                      {}) as Record<string, unknown>;
-                                    const lks = lksNum as 1 | 2 | 3;
-                                    const groups = buildLkpdReview(lks, ansObj);
-                                    const tally = countReviewStatus(groups);
-                                    return (
-                                      <div
-                                        key={lksNum}
-                                        className="overflow-hidden rounded-lg border border-[var(--border)]"
-                                      >
-                                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2">
-                                          <span className="font-display text-xs font-bold text-[var(--ink)]">
-                                            LKS {lksNum}
-                                          </span>
-                                          <span className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] font-semibold">
-                                            <span className="rounded-full bg-[var(--emerald-soft)] px-2 py-0.5 text-[var(--emerald)]">
-                                              Benar {tally.correct}
-                                            </span>
-                                            <span className="rounded-full bg-red-50 px-2 py-0.5 text-[var(--vermilion)]">
-                                              Salah {tally.wrong}
-                                            </span>
-                                            <span className="rounded-full bg-[var(--ochre-bg)] px-2 py-0.5 text-[var(--ochre-ink)]">
-                                              Tinjau {tally.review}
-                                            </span>
-                                            <span className="rounded-full bg-white px-2 py-0.5 text-[var(--ink-subtle)]">
-                                              Kosong {tally.empty}
-                                            </span>
-                                          </span>
-                                        </div>
-                                        <div>
-                                          {groups.map((g) => (
-                                            <div
-                                              key={g.id}
-                                              className="border-t border-[var(--border-subtle)] first:border-t-0"
-                                            >
-                                              <div className="border-b border-[var(--border-subtle)] bg-[var(--ochre-bg)]/40 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--ochre-ink)]">
-                                                {g.label}
-                                              </div>
-                                              <div className="divide-y divide-[var(--border-subtle)]">
-                                                {g.items.map((item) => (
-                                                  <div
-                                                    key={item.key}
-                                                    className="px-3 py-2.5"
-                                                  >
-                                                    <div className="flex items-start justify-between gap-2">
-                                                      <p className="whitespace-pre-wrap text-[11px] font-medium leading-snug text-[var(--ink)]">
-                                                        {item.question}
-                                                      </p>
-                                                      <ReviewStatusBadge
-                                                        status={item.status}
-                                                      />
-                                                    </div>
-                                                    <div className="mt-1.5 grid gap-1.5 md:grid-cols-2">
-                                                      <div className="rounded border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-2 py-1.5">
-                                                        <div className="font-mono text-[9px] font-bold uppercase tracking-wide text-[var(--ink-subtle)]">
-                                                          Jawaban siswa
-                                                        </div>
-                                                        <p className="mt-0.5 whitespace-pre-wrap text-[11px] leading-snug text-[var(--ink)]">
-                                                          {item.answer}
-                                                        </p>
-                                                      </div>
-                                                      <div className="rounded border border-[var(--emerald)]/20 bg-[var(--emerald-soft)]/40 px-2 py-1.5">
-                                                        <div className="font-mono text-[9px] font-bold uppercase tracking-wide text-[var(--emerald)]">
-                                                          Kunci &amp; pembahasan
-                                                        </div>
-                                                        {item.correctAnswer && (
-                                                          <p className="mt-0.5 text-[11px] leading-snug text-[var(--ink)]">
-                                                            <span className="font-semibold">
-                                                              Kunci:{" "}
-                                                            </span>
-                                                            {item.correctAnswer}
-                                                          </p>
-                                                        )}
-                                                        <p className="mt-0.5 whitespace-pre-wrap text-[11px] leading-snug text-[var(--ink-muted)]">
-                                                          {item.pembahasan}
-                                                        </p>
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                ))}
-                                              </div>
-                                            </div>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            </div>
-                          </div>
+                          <StudentDetailSections
+                            creativeAttempt={st.latestCreativeAttempt}
+                            lkpdRows={st.lkpdRows}
+                            latestDiagnostic={st.latestDiagnosticAttempt}
+                            quizAttempts={quizRows.filter(
+                              (r) => r.user_id === st.profile.id,
+                            )}
+                            leaderboard={leaderboard}
+                            currentUserId={st.profile.id}
+                          />
                         </td>
                       </tr>
                     )}
