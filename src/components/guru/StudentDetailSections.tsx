@@ -190,17 +190,6 @@ function CreativeEvaluationSection({
   return (
     <AccordionSection
       title="Evaluasi Uraian"
-      badges={
-        attempt ? (
-          <span className="rounded-full bg-[var(--emerald-soft)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--emerald)]">
-            Terkumpul
-          </span>
-        ) : (
-          <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-subtle)]">
-            Belum kumpul
-          </span>
-        )
-      }
     >
       {!attempt ? (
         <EmptyState>Siswa belum mengumpulkan Evaluasi Uraian.</EmptyState>
@@ -274,11 +263,6 @@ function LkpdSummarySection({ rows }: { rows: LkpdSubmissionRow[] }) {
   return (
     <AccordionSection
       title="Ringkasan LKPD"
-      badges={
-        <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-muted)]">
-          {rows.filter((r) => r.is_completed).length}/3 selesai
-        </span>
-      }
     >
       {rows.length === 0 ? (
         <EmptyState>Belum ada pengumpulan LKS 1-3.</EmptyState>
@@ -352,11 +336,7 @@ function LkpdLksSection({
   return (
     <AccordionSection
       title={`LKPD LKS ${lks}`}
-      badges={row ? <TallyBadges tally={tally} /> : (
-        <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-subtle)]">
-          Belum dikerjakan
-        </span>
-      )}
+      badges={row ? <TallyBadges tally={tally} /> : undefined}
     >
       {!row ? (
         <EmptyState>Siswa belum mengirim jawaban untuk LKS {lks}.</EmptyState>
@@ -449,17 +429,6 @@ function DiagnosticSection({ attempt }: { attempt: DiagnosticAttemptRow | null }
   return (
     <AccordionSection
       title="Hasil Diagnostik 2-Tier"
-      badges={
-        attempt ? (
-          <span className="rounded-full bg-[var(--cobalt-soft)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--cobalt)]">
-            {attempt.score}/100
-          </span>
-        ) : (
-          <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-subtle)]">
-            Belum ada
-          </span>
-        )
-      }
     >
       {!attempt ? (
         <EmptyState>Siswa belum menyelesaikan Diagnostik 2-Tier.</EmptyState>
@@ -647,27 +616,6 @@ function QuizSection({
   return (
     <AccordionSection
       title={title}
-      badges={
-        best ? (
-          <>
-            <span className="rounded-full bg-[var(--cobalt-soft)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--cobalt)]">
-              Terbaik {best.score}
-            </span>
-            <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-muted)]">
-              {attempts.length}x coba
-            </span>
-            {isTantangan && rank !== null && (
-              <span className="rounded-full bg-[var(--ochre-bg)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ochre-ink)]">
-                Peringkat #{rank}
-              </span>
-            )}
-          </>
-        ) : (
-          <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-subtle)]">
-            Belum ada
-          </span>
-        )
-      }
     >
       {attempts.length === 0 ? (
         <EmptyState>
